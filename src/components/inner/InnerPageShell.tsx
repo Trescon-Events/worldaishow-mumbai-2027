@@ -338,7 +338,7 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
                       className={`flex h-11 w-11 items-center justify-center rounded-[5px] border transition-colors ${
                         isDark
                           ? 'border-[#F4C542]/40 bg-[#F4C542]/14 group-hover:bg-[#F4C542]'
-                          : 'border-[#F4C542]/50 bg-[#071224] group-hover:bg-[#F4C542]'
+                          : 'border-[#0B1933] bg-[#0B1933] group-hover:border-[#F4C542] group-hover:bg-[#F4C542]'
                       }`}
                     >
                       {item.icon ? (
@@ -346,7 +346,7 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
                           src={assetUrl(item.icon)}
                           alt=""
                           loading="lazy"
-                          className="h-5 w-5 object-contain transition-all group-hover:brightness-0"
+                          className="h-5 w-5 object-contain brightness-0 invert opacity-95 transition-all group-hover:invert-0 group-hover:opacity-100"
                         />
                       ) : (
                         <span className="font-display text-xs font-bold text-[#F4C542] group-hover:text-[#071224]">

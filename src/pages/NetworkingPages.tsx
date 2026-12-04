@@ -417,8 +417,12 @@ export const AttendeeAppPage: React.FC = () => {
                 <div className="mt-7 space-y-6">
                   {attendeeItems.map((item) => (
                     <div key={item.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-[#071224]">
-                        <img src={assetUrl(item.icon)} alt="" className="h-5 w-5 object-contain" />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-[#0B1933]">
+                        <img
+                          src={assetUrl(item.icon)}
+                          alt=""
+                          className="h-5 w-5 object-contain brightness-0 invert opacity-95"
+                        />
                       </div>
                       <div>
                         <h4 className="font-display text-[16px] font-bold text-[#071224]">
@@ -450,8 +454,12 @@ export const AttendeeAppPage: React.FC = () => {
                 <div className="mt-7 space-y-6">
                   {sponsorItems.map((item) => (
                     <div key={item.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-[#F4C542]/35 bg-[#F4C542]/12">
-                        <img src={assetUrl(item.icon)} alt="" className="h-5 w-5 object-contain" />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-[#F4C542]/35 bg-[#F4C542]/14">
+                        <img
+                          src={assetUrl(item.icon)}
+                          alt=""
+                          className="h-5 w-5 object-contain brightness-0 invert opacity-95"
+                        />
                       </div>
                       <div>
                         <h4 className="font-display text-[16px] font-bold text-white">

@@ -678,11 +678,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                 </strong>
                 <ul className="mt-5 space-y-4">
                   <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#071224]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0B1933]">
                       <img
                         src={assetUrl('/images/agenda/icon-global.webp')}
                         alt=""
-                        className="h-4 w-4 object-contain"
+                        className="h-4 w-4 object-contain brightness-0 invert opacity-95"
                       />
                     </span>
                     <span>
@@ -690,11 +690,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#071224]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0B1933]">
                       <img
                         src={assetUrl('/images/agenda/icon-speaker.webp')}
                         alt=""
-                        className="h-4 w-4 object-contain"
+                        className="h-4 w-4 object-contain brightness-0 invert opacity-95"
                       />
                     </span>
                     <span>
@@ -702,11 +702,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#071224]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0B1933]">
                       <img
                         src={assetUrl('/images/agenda/icon-lightning.webp')}
                         alt=""
-                        className="h-4 w-4 object-contain"
+                        className="h-4 w-4 object-contain brightness-0 invert opacity-95"
                       />
                     </span>
                     <span>
