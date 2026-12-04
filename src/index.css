@@ -64,17 +64,20 @@ body {
 }
 
 .hero-video-grade {
-  filter: saturate(0.92) contrast(1.06) brightness(0.98);
+  filter: brightness(0.96) contrast(1.16) saturate(0.9);
 }
 
-.hero-fluid-video {
-  filter: brightness(0.56) contrast(3.15) saturate(1.1);
+.hero-brand-duotone {
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(50% 56% at 86% 20%, #f4c54230, #0000 66%),
+    radial-gradient(56% 62% at 62% 84%, #0091f02b, #0000 68%);
 }
 
 .hero-cinema-scrim {
   background:
-    linear-gradient(102deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 11, 20, 0.52) 42%, rgba(6, 12, 24, 0.16) 76%, rgba(6, 10, 18, 0.34) 100%),
-    linear-gradient(180deg, rgba(6, 10, 18, 0.48) 0%, rgba(6, 10, 18, 0.04) 30%, rgba(6, 10, 18, 0.08) 64%, rgba(6, 10, 18, 0.78) 100%);
+    linear-gradient(100deg, #f1f5fad1, #f1f5fa9e 38%, #f1f5fa29 66%, #f1f5fa0a),
+    linear-gradient(#f1f5fa4d, #f1f5fa00 24%, #f1f5fa00 76%, #f1f5fa5c);
 }
 
 /* Smooth CSS Grid Accordion (hides collapsed descendants from tabbing & AT) */
