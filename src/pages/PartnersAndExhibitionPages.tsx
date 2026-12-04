@@ -100,9 +100,8 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
         {activeTab === 'associations-media' && (
           <div className="space-y-12">
             <div>
-              <h3 className="mb-5 flex items-center gap-2.5 font-display text-[20px] sm:text-[22px] font-bold text-[#071224]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#D49B00]" aria-hidden="true" />
-                <span>Government &amp; Institutional Partners (India)</span>
+              <h3 className="mb-5 text-center font-display text-[20px] sm:text-[22px] font-bold text-[#071224]">
+                Government &amp; Institutional Partners (India)
               </h3>
               <div className="overflow-hidden rounded-[8px] border border-[#DCE4EE] bg-[#DCE4EE] shadow-[0_12px_34px_rgba(7,18,36,0.05)]">
                 <div className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-4">
@@ -115,9 +114,8 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
 
             {mediaPartners.length > 0 && (
               <div>
-                <h3 className="mb-5 flex items-center gap-2.5 font-display text-[20px] sm:text-[22px] font-bold text-[#071224]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#0052A8]" aria-hidden="true" />
-                  <span>Media Partners</span>
+                <h3 className="mb-5 text-center font-display text-[20px] sm:text-[22px] font-bold text-[#071224]">
+                  Media Partners
                 </h3>
                 <div className="overflow-hidden rounded-[8px] border border-[#DCE4EE] bg-[#DCE4EE] shadow-[0_12px_34px_rgba(7,18,36,0.05)]">
                   <div className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-4">
