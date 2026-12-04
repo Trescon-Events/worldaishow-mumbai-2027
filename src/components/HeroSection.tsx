@@ -85,40 +85,47 @@ export const HeroSection: React.FC = () => {
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#060A12] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between"
     >
-      {/* ================= FULL-BLEED CINEMA VIDEO BACKGROUND + LAYERED EFFECTS ================= */}
+      {/* ================= FULL-BLEED FLUID ABSTRACT MOTION VIDEO BACKGROUND + LAYERED EFFECTS ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Layer 1: Full-bleed live conference video with scroll parallax & cinema color grade */}
+        {/* Layer 0: Deep Royal Cobalt & Midnight Obsidian base canvas */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(88% 76% at 74% 38%, #0F3985 0%, #071D4B 46%, #030814 100%)',
+          }}
+        />
+
+        {/* Layer 1: Full-bleed fluid abstract lines video with scroll parallax composited into cobalt-obsidian canvas */}
         <motion.div
           style={{ y: videoY, scale: videoScale }}
-          className="absolute inset-0 h-full w-full will-change-transform"
+          className="absolute inset-0 h-full w-full mix-blend-hard-light opacity-[0.78] will-change-transform"
         >
           <video
-            key="wais-mumbai-hero-banner"
+            key="hero-fluid-lines-bg"
             ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
-            poster={assetUrl('/images/mumbai-stage-cinema.jpg')}
-            className="hero-video-grade h-full w-full object-cover object-center"
+            className="hero-fluid-video h-full w-full object-cover object-center"
           >
-            <source src={assetUrl('/videos/wais-mumbai-hero-banner.mp4')} type="video/mp4" />
-            <source
-              src="https://worldaishow.com/mumbai/enterprise/videos/wais-mumbai-hero-banner.mp4"
-              type="video/mp4"
-            />
+            <source src={assetUrl('/videos/hero-fluid-lines-bg.mp4')} type="video/mp4" />
           </video>
         </motion.div>
 
-        {/* Layer 2: Light editorial cobalt-slate wash (keeps live conference footage bright & clear) */}
-        <div className="absolute inset-0 bg-[#0A1931]/16 mix-blend-multiply" />
+        {/* Layer 2: Soft directional readability scrim (keeps left typography razor crisp while preserving luminous fluid motion) */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(102deg, rgba(3, 8, 20, 0.58) 0%, rgba(3, 10, 24, 0.36) 44%, rgba(3, 10, 24, 0.08) 76%, rgba(3, 8, 20, 0.24) 100%), linear-gradient(180deg, rgba(3, 8, 20, 0.42) 0%, rgba(3, 8, 20, 0.04) 28%, rgba(3, 8, 20, 0.08) 68%, rgba(3, 8, 20, 0.72) 100%)',
+          }}
+        />
+        {/* Mobile portrait contrast wash */}
+        <div className="absolute inset-0 bg-[#030814]/38 sm:hidden" />
 
-        {/* Layer 3: Directional readability scrim + top/bottom cinema vignette */}
-        <div className="hero-cinema-scrim absolute inset-0" />
-        {/* Mobile portrait contrast wash so text remains crisp over bright stage signage */}
-        <div className="absolute inset-0 bg-[#060A12]/55 sm:hidden" />
-
-        {/* Layer 4: Warm stage rim spotlight + subtle reactive ambient light */}
+        {/* Layer 3: Warm stage rim spotlight + subtle reactive ambient light */}
         <div
           className="absolute inset-0 transition-opacity duration-700"
           style={{
@@ -128,7 +135,7 @@ export const HeroSection: React.FC = () => {
           }}
         />
 
-        {/* Layer 5: 35mm fine cinema film grain texture */}
+        {/* Layer 4: 35mm fine cinema film grain texture */}
         <div className="hero-cinema-grain absolute inset-0" />
       </div>
 

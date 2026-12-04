@@ -52,6 +52,8 @@ export const TestimonialsSection: React.FC = () => {
 
   const shouldReduceMotion = useReducedMotion();
   const logoWallRef = useRef<HTMLDivElement>(null);
+  const partnerVideoSectionRef = useRef<HTMLDivElement>(null);
+  const partnerBgVideoRef = useRef<HTMLVideoElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const total = TESTIMONIALS.length;
 
@@ -71,6 +73,28 @@ export const TestimonialsSection: React.FC = () => {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Auto-play/pause the "What our partners say" conference background video based on viewport visibility
+  useEffect(() => {
+    const container = partnerVideoSectionRef.current;
+    if (!container || shouldReduceMotion) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = partnerBgVideoRef.current;
+        if (!video) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.1, 0.3] }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [shouldReduceMotion]);
 
   // Preload Governments & Bodies logos once near viewport so first upward slide is instant
   useEffect(() => {
@@ -132,9 +156,10 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE]"
     >
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+      {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-24">
         {/* Section Heading for Past Series Sponsors & Partners */}
         <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
           <h2 className="type-h2 text-[#071224]">
@@ -275,7 +300,7 @@ export const TestimonialsSection: React.FC = () => {
         </ScrollReveal>
 
         {/* Centered Enquire Now CTA Below Logo Wall */}
-        <ScrollReveal y={18} delay={0.06} className="mt-8 mb-14 flex justify-center">
+        <ScrollReveal y={18} delay={0.06} className="mt-8 flex justify-center">
           <a
             href={OFFICIAL_LINKS.sponsor}
             target="_blank"
@@ -286,21 +311,63 @@ export const TestimonialsSection: React.FC = () => {
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </ScrollReveal>
+      </div>
 
-        {/* ================= PART 2: 3D DEPTH COVERFLOW PARTNER TESTIMONIALS ================= */}
-        <div
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') handleStep('prev');
-            if (e.key === 'ArrowRight') handleStep('next');
-          }}
-        >
+      {/* ================= PART 2: 3D DEPTH COVERFLOW PARTNER TESTIMONIALS WITH CONFERENCE VIDEO BG ================= */}
+      <div
+        ref={partnerVideoSectionRef}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') handleStep('prev');
+          if (e.key === 'ArrowRight') handleStep('next');
+        }}
+        className="relative overflow-hidden border-t border-[#1A4B9C]/40 bg-[#060A12] py-16 sm:py-20 lg:py-24 text-white"
+      >
+        {/* Full-Bleed Existing Conference Video Background + Editorial Readability Scrim */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <video
+            key="partners-say-conference-bg"
+            ref={partnerBgVideoRef}
+            autoPlay={!shouldReduceMotion}
+            loop
+            muted
+            playsInline
+            poster={assetUrl('/images/mumbai-stage-cinema.jpg')}
+            className="hero-video-grade h-full w-full object-cover object-center opacity-[0.68]"
+          >
+            <source src={assetUrl('/videos/wais-mumbai-hero-banner.mp4')} type="video/mp4" />
+            <source
+              src="https://worldaishow.com/mumbai/enterprise/videos/wais-mumbai-hero-banner.mp4"
+              type="video/mp4"
+            />
+          </video>
+
+          {/* Editorial Midnight-Cobalt Stage Wash & Vignette */}
+          <div className="absolute inset-0 bg-[#07142B]/45 mix-blend-multiply" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(85% 70% at 50% 42%, rgba(6, 16, 38, 0.44) 0%, rgba(4, 10, 24, 0.78) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(3, 8, 20, 0.62) 0%, rgba(3, 8, 20, 0.14) 24%, rgba(3, 8, 20, 0.16) 76%, rgba(3, 8, 20, 0.72) 100%)',
+            }}
+          />
+          <div className="hero-cinema-grain absolute inset-0" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Centered Main-Style Heading */}
           <ScrollReveal y={24} className="mb-8 text-center">
-            <h3 className="type-h2 text-[#071224]">
+            <h3 className="type-h2 text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.45)]">
               What our{' '}
-              <span className="text-[#D49B00]">partners say</span>
+              <span className="text-[#F4C542]">partners say</span>
             </h3>
           </ScrollReveal>
 
@@ -376,8 +443,8 @@ export const TestimonialsSection: React.FC = () => {
                   <div
                     className={`relative flex min-h-[360px] sm:min-h-[395px] flex-col justify-between overflow-hidden rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 transition-colors duration-300 ${
                       isCenter
-                        ? 'border border-white/20 text-white shadow-[0_28px_72px_rgba(3,8,20,0.38)]'
-                        : 'border border-[#D2EAFC] bg-white/95 text-[#0B1220] shadow-[0_18px_46px_rgba(7,18,36,0.10)]'
+                        ? 'border border-[#F4C542]/30 text-white shadow-[0_28px_72px_rgba(0,0,0,0.55)]'
+                        : 'border border-white/30 bg-white/92 text-[#0B1220] shadow-[0_18px_46px_rgba(0,0,0,0.32)] backdrop-blur-md'
                     }`}
                     style={
                       isCenter
@@ -502,7 +569,7 @@ export const TestimonialsSection: React.FC = () => {
               type="button"
               onClick={() => handleStep('prev')}
               aria-label="Previous testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7E4FA] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/28 bg-[#060A12]/65 text-white backdrop-blur-md shadow-xs transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#071224] active:scale-95"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -511,7 +578,7 @@ export const TestimonialsSection: React.FC = () => {
               type="button"
               onClick={() => handleStep('next')}
               aria-label="Next testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7E4FA] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/28 bg-[#060A12]/65 text-white backdrop-blur-md shadow-xs transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#071224] active:scale-95"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>

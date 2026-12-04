@@ -67,6 +67,10 @@ body {
   filter: saturate(0.92) contrast(1.06) brightness(0.98);
 }
 
+.hero-fluid-video {
+  filter: brightness(0.56) contrast(3.15) saturate(1.1);
+}
+
 .hero-cinema-scrim {
   background:
     linear-gradient(102deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 11, 20, 0.52) 42%, rgba(6, 12, 24, 0.16) 76%, rgba(6, 10, 18, 0.34) 100%),
