@@ -1,0 +1,455 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { NAV_ITEMS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
+import { SmartImage } from './SmartImage';
+import { useRouter } from '../router/Router';
+
+interface DropdownLink {
+  label: string;
+  to: string;
+}
+
+const NAV_ROUTE_MAP: Record<string, string> = {
+  Home: '/',
+  Agenda: '/agenda',
+  Speakers: '/speakers',
+  Partners: '/partners',
+  Networking: '/networking',
+};
+
+const NAV_DROPDOWNS: Record<string, DropdownLink[]> = {
+  Agenda: [
+    { label: 'Overview', to: '/agenda' },
+    { label: 'The 2030 Vision', to: '/agenda/the-2030-vision' },
+    { label: 'Full 2-Day Agenda', to: '/agenda/agenda' },
+    { label: '5 Content Pillars', to: '/agenda/themes' },
+    { label: 'Call for Speakers', to: '/agenda/call-for-speakers' },
+  ],
+  Speakers: [
+    { label: 'Speakers Hub', to: '/speakers' },
+    { label: 'Call for Speakers', to: '/agenda/call-for-speakers' },
+    { label: 'Apply to Speak', to: '/speaker-enquiry' },
+  ],
+  Partners: [
+    { label: 'Partners Hub', to: '/partners' },
+    { label: 'Exhibition & Booths', to: '/exhibition' },
+    { label: 'Attend Overview', to: '/attend' },
+    { label: 'Delegate Pass', to: '/attend/delegate' },
+    { label: 'Commercial Standards', to: '/attend/sponsor' },
+    { label: 'Media Partner', to: '/attend/media-partner' },
+    { label: 'Association Partner', to: '/attend/association-partner' },
+  ],
+  Networking: [
+    { label: 'Overview', to: '/networking' },
+    { label: 'AI Matchmaking', to: '/networking/ai-matchmaking' },
+    { label: 'Attendee App', to: '/networking/attendee-app' },
+    { label: 'Photo Gallery', to: '/networking/photo-gallery' },
+  ],
+};
+
+export const Navbar: React.FC = () => {
+  const { pathname, navigate } = useRouter();
+  const isHome = pathname === '/';
+
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobileGroup, setExpandedMobileGroup] = useState<string | null>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  // Hysteresis scroll morph (48px engage / 24px disengage)
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled((prev) => (prev ? y > 24 : y > 48));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Scroll-spy for active section indicator (only when on Home Page)
+  useEffect(() => {
+    if (!isHome) return;
+    const ids = [
+      'home',
+      'series-highlights',
+      'our-reach',
+      'client-stories',
+      'speakers',
+      'agenda',
+      'networking',
+      'testimonials',
+      'partners',
+      'tickets',
+      'faq',
+      'aftermovie',
+    ];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: [0.1, 0.35] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  // Mobile drawer Escape & scroll lock
+  useEffect(() => {
+    if (!mobileOpen) return;
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => {
+      drawerRef.current?.focus();
+    });
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  const isNavItemActive = (label: string, href: string) => {
+    if (isHome) {
+      const id = href.replace('#', '');
+      if (id === 'home') {
+        return (
+          activeSection === 'home' ||
+          activeSection === 'series-highlights' ||
+          activeSection === 'our-reach' ||
+          activeSection === 'client-stories'
+        );
+      }
+      if (id === 'agenda') return activeSection === 'agenda';
+      if (id === 'partners') return activeSection === 'partners' || activeSection === 'testimonials';
+      return activeSection === id;
+    }
+
+    if (label === 'Home') return pathname === '/';
+    if (label === 'Agenda') return pathname.startsWith('/agenda');
+    if (label === 'Speakers') {
+      return pathname.startsWith('/speakers') || pathname.startsWith('/speaker-');
+    }
+    if (label === 'Partners') {
+      return (
+        pathname.startsWith('/partners') ||
+        pathname.startsWith('/exhibition') ||
+        pathname.startsWith('/attend') ||
+        pathname.startsWith('/sponsorship-') ||
+        pathname.startsWith('/sponsor-') ||
+        pathname.startsWith('/media-') ||
+        pathname.startsWith('/association-') ||
+        pathname.startsWith('/general-')
+      );
+    }
+    if (label === 'Networking') return pathname.startsWith('/networking');
+    return false;
+  };
+
+  const handleNavClick = (label: string) => {
+    setMobileOpen(false);
+    const targetRoute = NAV_ROUTE_MAP[label] || '/';
+    if (targetRoute === '/' && isHome) {
+      const el = document.getElementById('home');
+      if (el) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        return;
+      }
+    }
+    navigate(targetRoute);
+  };
+
+  const handleSubRouteClick = (to: string) => {
+    setMobileOpen(false);
+    navigate(to);
+  };
+
+  return (
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-[4px] focus:bg-[#F4C542] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#030814]"
+      >
+        Skip to main content
+      </a>
+
+      {/* Section 1: Sticky Nav — Full-Width 100% Solid #030814 Header */}
+      <header className="fixed inset-x-0 top-0 z-40 w-full">
+        <div
+          className={`flex w-full items-center border-b bg-[#030814] transition-all duration-300 ${
+            isScrolled
+              ? 'h-[52px] sm:h-14 xl:h-[60px] 2xl:h-16 border-white/14 shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+              : 'h-[60px] sm:h-16 xl:h-[68px] 2xl:h-[72px] border-white/10'
+          }`}
+        >
+          <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
+            {/* Brand Logo */}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('Home');
+              }}
+              className="flex shrink-0 items-center py-0.5"
+              aria-label="World AI Show: Mumbai 2027 Home"
+            >
+              <SmartImage
+                src={SITE_META.logos.heroWhite}
+                fallbackSrc={SITE_META.logos.remoteHeroWhite}
+                alt="World AI Show: The Enterprise Edition — Mumbai"
+                fallbackText="WORLD AI SHOW"
+                fallbackClassName="font-display text-sm font-bold tracking-tight text-white"
+                width={186}
+                height={64}
+                loading="eager"
+                className={`w-auto object-contain transition-all duration-300 ${
+                  isScrolled
+                    ? 'h-7 sm:h-8 lg:h-9 xl:h-10 2xl:h-11'
+                    : 'h-8 sm:h-9 lg:h-10 xl:h-11 2xl:h-12'
+                }`}
+              />
+            </a>
+
+            {/* Persistent Desktop Navigation (>=1024px — Right-Aligned Beside CTAs) */}
+            <nav aria-label="Primary navigation" className="hidden lg:flex ml-auto mr-2 xl:mr-5 items-center">
+              <ul className="flex items-center gap-0.5 xl:gap-2 2xl:gap-2.5">
+                {NAV_ITEMS.map((item) => {
+                  const active = isNavItemActive(item.label, item.href);
+                  const routeHref = NAV_ROUTE_MAP[item.label] || '/';
+                  const dropdownItems = NAV_DROPDOWNS[item.label];
+
+                  return (
+                    <li key={item.label} className="group/nav relative">
+                      <a
+                        href={routeHref}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavClick(item.label);
+                        }}
+                        className={`relative flex h-9 items-center whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
+                          active ? 'text-white' : 'text-[#B4C4DA] hover:text-white'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {active && (
+                          <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#F4C542]" />
+                        )}
+                      </a>
+
+                      {/* Subtle Hover/Focus Dropdown for Inner Pages (hidden in resting state) */}
+                      {dropdownItems && (
+                        <div className="invisible pointer-events-none absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover/nav:visible group-hover/nav:pointer-events-auto group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:pointer-events-auto group-focus-within/nav:opacity-100">
+                          <div className="min-w-[218px] overflow-hidden rounded-[6px] border border-white/14 bg-[#061124]/98 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+                            {dropdownItems.map((sub) => {
+                              const subActive = pathname === sub.to;
+                              return (
+                                <a
+                                  key={sub.to}
+                                  href={sub.to}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handleSubRouteClick(sub.to);
+                                  }}
+                                  className={`flex items-center justify-between rounded-[4px] px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                                    subActive
+                                      ? 'bg-[#F4C542]/14 text-[#F4C542]'
+                                      : 'text-[#C2D0E3] hover:bg-white/[0.06] hover:text-white'
+                                  }`}
+                                >
+                                  <span>{sub.label}</span>
+                                </a>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Primary) */}
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <a
+                href={OFFICIAL_LINKS.delegate}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/attend/delegate');
+                }}
+                className="hidden md:inline-flex h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4 text-[13px] xl:text-[13.5px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
+              >
+                <span>Book Tickets</span>
+              </a>
+
+              <a
+                href={OFFICIAL_LINKS.sponsor}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/sponsorship-enquiry');
+                }}
+                className="inline-flex h-8.5 sm:h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F4C542] px-3 sm:px-3.5 xl:px-4 text-[12.5px] sm:text-[13px] xl:text-[13.5px] font-semibold text-[#030814] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+              >
+                <span>Enquire Now</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-drawer"
+                className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-[4px] border border-white/18 bg-white/[0.04] text-[#F4F7FB] transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+              >
+                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Navigation Drawer (<1024px) */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-[70] lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          id="mobile-nav-drawer"
+        >
+          <div
+            className="absolute inset-0 bg-[#020610]/80 backdrop-blur-sm"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div
+            ref={drawerRef}
+            tabIndex={-1}
+            className="absolute right-0 top-0 flex h-[100dvh] w-[min(360px,90vw)] flex-col border-l border-white/14 bg-[#030814] shadow-2xl focus:outline-none"
+          >
+            <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
+              <span className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#F4C542]">
+                MUMBAI 2027 · NAVIGATION
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 text-[#F4F7FB] hover:border-[#F4C542]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-5 py-4">
+              <ul className="divide-y divide-white/10">
+                {NAV_ITEMS.map((item) => {
+                  const dropdownItems = NAV_DROPDOWNS[item.label];
+                  const isExpanded = expandedMobileGroup === item.label;
+                  const routeHref = NAV_ROUTE_MAP[item.label] || '/';
+
+                  return (
+                    <li key={item.label} className="py-1">
+                      <div className="flex min-h-[50px] items-center justify-between">
+                        <a
+                          href={routeHref}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavClick(item.label);
+                          }}
+                          className="flex-1 font-display text-[18px] font-semibold text-[#F4F7FB] transition-colors hover:text-[#F4C542]"
+                        >
+                          {item.label}
+                        </a>
+                        {dropdownItems ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedMobileGroup(isExpanded ? null : item.label)
+                            }
+                            aria-label={`Expand ${item.label} pages`}
+                            aria-expanded={isExpanded}
+                            className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/14 text-[#9FB0C9] hover:border-[#F4C542] hover:text-[#F4C542]"
+                          >
+                            <ChevronDown
+                              className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        ) : (
+                          <ArrowUpRight className="h-4 w-4 text-[#7E92AE]" aria-hidden="true" />
+                        )}
+                      </div>
+
+                      {dropdownItems && isExpanded && (
+                        <ul className="mb-3 ml-2 space-y-1 border-l border-white/12 pl-3">
+                          {dropdownItems.map((sub) => (
+                            <li key={sub.to}>
+                              <a
+                                href={sub.to}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleSubRouteClick(sub.to);
+                                }}
+                                className={`block py-2 text-[14px] font-medium transition-colors ${
+                                  pathname === sub.to
+                                    ? 'text-[#F4C542]'
+                                    : 'text-[#B4C4DA] hover:text-white'
+                                }`}
+                              >
+                                {sub.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="border-t border-white/10 bg-[#061124] p-5 space-y-2.5">
+              <a
+                href="/sponsorship-enquiry"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSubRouteClick('/sponsorship-enquiry');
+                }}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#F4C542] text-sm font-semibold text-[#030814]"
+              >
+                <span>Enquire Now</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/attend/delegate"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSubRouteClick('/attend/delegate');
+                }}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-white/24 text-sm font-semibold text-[#F4F7FB]"
+              >
+                <span>Book Tickets</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};

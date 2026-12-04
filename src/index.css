@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-company: "Syne", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-obsidian: #030814;
+  --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scrollbar-gutter: stable;
+  font-family: var(--font-sans);
+  background-color: var(--bg-obsidian);
+  color: #071224;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+@layer base {
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 100px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    section[id] {
+      scroll-margin-top: 112px;
+    }
+  }
+}
+
+/* Fluid Typography */
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.25rem + 2.1vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero & Card Atmospheric Textures */
+.hero-cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+.hero-video-grade {
+  filter: saturate(0.92) contrast(1.06) brightness(0.98);
+}
+
+.hero-cinema-scrim {
+  background:
+    linear-gradient(102deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 11, 20, 0.52) 42%, rgba(6, 12, 24, 0.16) 76%, rgba(6, 10, 18, 0.34) 100%),
+    linear-gradient(180deg, rgba(6, 10, 18, 0.48) 0%, rgba(6, 10, 18, 0.04) 30%, rgba(6, 10, 18, 0.08) 64%, rgba(6, 10, 18, 0.78) 100%);
+}
+
+/* Smooth CSS Grid Accordion (hides collapsed descendants from tabbing & AT) */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-executive);
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-grid > div {
+  overflow: hidden;
+  visibility: visible;
+  transition: visibility 280ms;
+}
+
+.accordion-grid[data-open="false"] > div {
+  visibility: hidden;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid #F4C542;
+  outline-offset: 3px;
+}
+
+/* Smooth GPU-accelerated infinite sector sliders */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 72s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 80s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars on horizontal sub-nav bars while keeping scrollability */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ================= INNER PAGE HUBSPOT FORM SYSTEM (Midnight Obsidian + Gold) ================= */
+.hubspot-form-container {
+  width: 100%;
+}
+
+.hubspot-form-container .hbspt-form,
+.hubspot-form-container .hs-form-private,
+.hubspot-form-container form {
+  width: 100%;
+  background: transparent !important;
+}
+
+.hubspot-form-container .hs-richtext img,
+.hubspot-form-container .hs-form img,
+.hubspot-form-container .hs-form-private img,
+.hubspot-form-container .hs-richtext:has(img) {
+  display: none !important;
+}
+
+.hubspot-form-container fieldset {
+  max-width: 100% !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 8px !important;
+}
+
+.hubspot-form-container .hs-form-field {
+  margin-bottom: 20px !important;
+}
+
+.hubspot-form-container .hs-form-field > .input {
+  width: 100% !important;
+}
+
+.hubspot-form-container .form-columns-2 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 18px !important;
+}
+
+.hubspot-form-container .form-columns-3 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  gap: 18px !important;
+}
+
+@media (max-width: 640px) {
+  .hubspot-form-container .form-columns-2,
+  .hubspot-form-container .form-columns-3 {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+}
+
+.hubspot-form-container label:not(.hs-error-msg),
+.hubspot-form-container label span,
+.hubspot-form-container legend {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #e2e8f0 !important;
+  margin-bottom: 7px !important;
+  display: block !important;
+  font-family: var(--font-sans) !important;
+}
+
+.hubspot-form-container label .hs-form-required {
+  color: #f4c542 !important;
+  margin-left: 3px !important;
+}
+
+.hubspot-form-container .hs-input,
+.hubspot-form-container input[type="text"],
+.hubspot-form-container input[type="email"],
+.hubspot-form-container input[type="tel"],
+.hubspot-form-container input[type="number"],
+.hubspot-form-container input[type="url"],
+.hubspot-form-container select,
+.hubspot-form-container textarea {
+  background: rgba(3, 8, 20, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 6px !important;
+  color: #ffffff !important;
+  padding: 12px 15px !important;
+  width: 100% !important;
+  font-size: 14.5px !important;
+  font-family: var(--font-sans) !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.hubspot-form-container .hs-input:focus,
+.hubspot-form-container input:focus,
+.hubspot-form-container select:focus,
+.hubspot-form-container textarea:focus {
+  border-color: #f4c542 !important;
+  box-shadow: 0 0 0 1px #f4c542 !important;
+}
+
+.hubspot-form-container select option {
+  background: #061124 !important;
+  color: #ffffff !important;
+}
+
+.hubspot-form-container .hs-button,
+.hubspot-form-container input[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 48px !important;
+  padding: 12px 28px !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: #f4c542 !important;
+  color: #030814 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  font-family: var(--font-sans) !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.hubspot-form-container .hs-button:hover,
+.hubspot-form-container input[type="submit"]:hover {
+  background: #fad364 !important;
+}
+
+.hubspot-form-container .hs-error-msg {
+  color: #fca5a5 !important;
+  font-size: 12.5px !important;
+  margin-top: 6px !important;
+}
+
+/* ================= PHOTO GALLERY INTERACTIVE PHONE MOCKUP ================= */
+.net-phone {
+  position: relative;
+  width: 260px;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow:
+    0 0 0 2px rgba(244, 197, 66, 0.45),
+    0 0 0 6px rgba(255, 255, 255, 0.08),
+    0 28px 64px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+}
+
+.net-phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 22px;
+  background: #ffffff;
+  border-radius: 0 0 16px 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.net-phone-notch-pill {
+  width: 52px;
+  height: 6px;
+  background: #071224;
+  border-radius: 4px;
+}
+
+.net-phone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 16px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #071224;
+}
+
+.net-phone-screen {
+  flex: 1;
+  background: #f7f8fa;
+  padding: 10px 14px 14px;
+  overflow: hidden;
+}
+
+.net-scan-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 118px;
+  background: linear-gradient(135deg, rgba(6, 29, 74, 0.08), rgba(244, 197, 66, 0.12));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.net-scan-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #d49b00;
+  border-style: solid;
+  border-width: 0;
+}
+
+.net-scan-corner.tl { top: 6px; left: 6px; border-top-width: 2px; border-left-width: 2px; border-radius: 3px 0 0 0; }
+.net-scan-corner.tr { top: 6px; right: 6px; border-top-width: 2px; border-right-width: 2px; border-radius: 0 3px 0 0; }
+.net-scan-corner.bl { bottom: 6px; left: 6px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 0 0 0 3px; }
+.net-scan-corner.br { bottom: 6px; right: 6px; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 3px 0; }
+
+.net-scan-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d49b00, transparent);
+  animation: netScanMove 1.8s ease-in-out infinite;
+  top: 20%;
+}
+
+@keyframes netScanMove {
+  0% { top: 18%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 82%; opacity: 0; }
+}
+
+.net-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.net-photo-cell {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.net-phone-home {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.net-phone-home::after {
+  content: '';
+  width: 80px;
+  height: 4px;
+  background: #071224;
+  border-radius: 3px;
+  opacity: 0.2;
+}
