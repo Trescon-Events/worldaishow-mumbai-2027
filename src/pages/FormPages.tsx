@@ -8,24 +8,24 @@ import { AppLink } from '../router/Router';
 export const EnquiryOrOnboardingPage: React.FC<{ config: FormPageConfig }> = ({ config }) => {
   return (
     <section className="relative min-h-screen w-full overflow-x-clip bg-[#030814] text-white">
-      {/* Subtle Edge-to-Edge Cobalt-Gold Ambient Backdrop + Animated Brandbook Vortex */}
+      {/* Subtle Ambient Backdrop + Animated Brandbook Vortex (No Card, No Box, No Border) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(880px circle at 14% 12%, rgba(0, 105, 184, 0.16), transparent 62%), radial-gradient(760px circle at 88% 22%, rgba(244, 197, 66, 0.08), transparent 64%)',
+              'radial-gradient(880px circle at 14% 12%, rgba(0, 105, 184, 0.14), transparent 62%), radial-gradient(760px circle at 88% 22%, rgba(244, 197, 66, 0.07), transparent 64%)',
           }}
         />
         <AnimatedVortex
           theme="dark"
           speed={1.2}
-          className="ml-auto w-[65%] max-w-[900px] translate-x-[10%] -translate-y-[6%] opacity-60"
+          className="ml-auto w-[65%] max-w-[900px] translate-x-[10%] -translate-y-[6%] opacity-55"
         />
       </div>
 
-      {/* Full-Width Edge-to-Edge Header Band */}
-      <div className="relative z-10 w-full border-b border-white/12 bg-gradient-to-b from-[#07142B]/80 via-[#040D1E]/75 to-transparent pt-[92px] sm:pt-[108px] lg:pt-[116px] pb-9 sm:pb-11 px-5 sm:px-10 lg:px-14 xl:px-16">
+      {/* Full-Width Seamless Page Content — No Box, No Card, No Border */}
+      <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 xl:px-20 pt-[96px] sm:pt-[112px] lg:pt-[120px] pb-16 sm:pb-24">
         {config.showBackHome && (
           <div className="mb-6">
             <AppLink
@@ -63,15 +63,15 @@ export const EnquiryOrOnboardingPage: React.FC<{ config: FormPageConfig }> = ({ 
         <p className="mt-3.5 max-w-[78ch] text-[15px] sm:text-[16.5px] leading-[1.66] text-[#C2D0E3]">
           {config.description}
         </p>
-      </div>
 
-      {/* Full-Width Edge-to-Edge Form Region (No Card Wrapper, No Max-Width Cap) */}
-      <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 xl:px-16 py-10 sm:py-14">
-        <HubspotFormCard
-          portalId={config.portalId}
-          formId={config.formId}
-          region={config.region}
-        />
+        {/* Form Directly in Page Flow — Zero Wrapper Box or Border */}
+        <div className="mt-10 w-full">
+          <HubspotFormCard
+            portalId={config.portalId}
+            formId={config.formId}
+            region={config.region}
+          />
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
-import { NAV_ITEMS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
+import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { useRouter } from '../router/Router';
 
@@ -9,20 +9,34 @@ interface DropdownLink {
   to: string;
 }
 
-const NAV_ROUTE_MAP: Record<string, string> = {
-  Home: '/',
-  Agenda: '/agenda',
-  Speakers: '/speakers',
-  Partners: '/partners',
-  Networking: '/networking',
-};
+interface PrimaryNavEntry {
+  label: string;
+  homeAnchor: string;
+  route: string;
+}
+
+const PRIMARY_NAV: PrimaryNavEntry[] = [
+  { label: 'Home', homeAnchor: '#home', route: '/' },
+  { label: 'Attend', homeAnchor: '#tickets', route: '/attend' },
+  { label: 'Agenda', homeAnchor: '#agenda', route: '/agenda' },
+  { label: 'Speakers', homeAnchor: '#speakers', route: '/speakers' },
+  { label: 'Partners', homeAnchor: '#partners', route: '/partners' },
+  { label: 'Networking', homeAnchor: '#networking', route: '/networking' },
+];
 
 const NAV_DROPDOWNS: Record<string, DropdownLink[]> = {
+  Attend: [
+    { label: 'Overview', to: '/attend' },
+    { label: 'Delegate', to: '/attend/delegate' },
+    { label: 'Sponsor', to: '/attend/sponsor' },
+    { label: 'Media Partner', to: '/attend/media-partner' },
+    { label: 'Association Partner', to: '/attend/association-partner' },
+  ],
   Agenda: [
     { label: 'Overview', to: '/agenda' },
     { label: 'The 2030 Vision', to: '/agenda/the-2030-vision' },
-    { label: 'Full 2-Day Agenda', to: '/agenda/agenda' },
-    { label: '5 Content Pillars', to: '/agenda/themes' },
+    { label: 'Agenda', to: '/agenda/agenda' },
+    { label: 'Themes', to: '/agenda/themes' },
     { label: 'Call for Speakers', to: '/agenda/call-for-speakers' },
   ],
   Speakers: [
@@ -33,11 +47,7 @@ const NAV_DROPDOWNS: Record<string, DropdownLink[]> = {
   Partners: [
     { label: 'Partners Hub', to: '/partners' },
     { label: 'Exhibition & Booths', to: '/exhibition' },
-    { label: 'Attend Overview', to: '/attend' },
-    { label: 'Delegate Pass', to: '/attend/delegate' },
     { label: 'Commercial Standards', to: '/attend/sponsor' },
-    { label: 'Media Partner', to: '/attend/media-partner' },
-    { label: 'Association Partner', to: '/attend/association-partner' },
   ],
   Networking: [
     { label: 'Overview', to: '/networking' },
@@ -122,9 +132,9 @@ export const Navbar: React.FC = () => {
     };
   }, [mobileOpen]);
 
-  const isNavItemActive = (label: string, href: string) => {
+  const isNavItemActive = (item: PrimaryNavEntry) => {
     if (isHome) {
-      const id = href.replace('#', '');
+      const id = item.homeAnchor.replace('#', '');
       if (id === 'home') {
         return (
           activeSection === 'home' ||
@@ -133,36 +143,40 @@ export const Navbar: React.FC = () => {
           activeSection === 'client-stories'
         );
       }
+      if (id === 'tickets') return activeSection === 'tickets';
       if (id === 'agenda') return activeSection === 'agenda';
       if (id === 'partners') return activeSection === 'partners' || activeSection === 'testimonials';
       return activeSection === id;
     }
 
-    if (label === 'Home') return pathname === '/';
-    if (label === 'Agenda') return pathname.startsWith('/agenda');
-    if (label === 'Speakers') {
+    if (item.label === 'Home') return pathname === '/';
+    if (item.label === 'Attend') {
+      return (
+        pathname.startsWith('/attend') ||
+        pathname.startsWith('/general-') ||
+        pathname.startsWith('/media-') ||
+        pathname.startsWith('/association-')
+      );
+    }
+    if (item.label === 'Agenda') return pathname.startsWith('/agenda');
+    if (item.label === 'Speakers') {
       return pathname.startsWith('/speakers') || pathname.startsWith('/speaker-');
     }
-    if (label === 'Partners') {
+    if (item.label === 'Partners') {
       return (
         pathname.startsWith('/partners') ||
         pathname.startsWith('/exhibition') ||
-        pathname.startsWith('/attend') ||
         pathname.startsWith('/sponsorship-') ||
-        pathname.startsWith('/sponsor-') ||
-        pathname.startsWith('/media-') ||
-        pathname.startsWith('/association-') ||
-        pathname.startsWith('/general-')
+        pathname.startsWith('/sponsor-')
       );
     }
-    if (label === 'Networking') return pathname.startsWith('/networking');
+    if (item.label === 'Networking') return pathname.startsWith('/networking');
     return false;
   };
 
-  const handleNavClick = (label: string) => {
+  const handleNavClick = (item: PrimaryNavEntry) => {
     setMobileOpen(false);
-    const targetRoute = NAV_ROUTE_MAP[label] || '/';
-    if (targetRoute === '/' && isHome) {
+    if (item.route === '/' && isHome) {
       const el = document.getElementById('home');
       if (el) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -170,7 +184,7 @@ export const Navbar: React.FC = () => {
         return;
       }
     }
-    navigate(targetRoute);
+    navigate(item.route);
   };
 
   const handleSubRouteClick = (to: string) => {
@@ -202,7 +216,7 @@ export const Navbar: React.FC = () => {
               href="/"
               onClick={(e) => {
                 e.preventDefault();
-                handleNavClick('Home');
+                handleNavClick(PRIMARY_NAV[0]);
               }}
               className="flex shrink-0 items-center py-0.5"
               aria-label="World AI Show: Mumbai 2027 Home"
@@ -226,32 +240,37 @@ export const Navbar: React.FC = () => {
 
             {/* Persistent Desktop Navigation (>=1024px — Right-Aligned Beside CTAs) */}
             <nav aria-label="Primary navigation" className="hidden lg:flex ml-auto mr-2 xl:mr-5 items-center">
-              <ul className="flex items-center gap-0.5 xl:gap-2 2xl:gap-2.5">
-                {NAV_ITEMS.map((item) => {
-                  const active = isNavItemActive(item.label, item.href);
-                  const routeHref = NAV_ROUTE_MAP[item.label] || '/';
+              <ul className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2">
+                {PRIMARY_NAV.map((item) => {
+                  const active = isNavItemActive(item);
                   const dropdownItems = NAV_DROPDOWNS[item.label];
 
                   return (
                     <li key={item.label} className="group/nav relative">
                       <a
-                        href={routeHref}
+                        href={item.route}
                         aria-current={active ? 'page' : undefined}
                         onClick={(e) => {
                           e.preventDefault();
-                          handleNavClick(item.label);
+                          handleNavClick(item);
                         }}
-                        className={`relative flex h-9 items-center whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
+                        className={`relative flex h-9 items-center gap-1 whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
                           active ? 'text-white' : 'text-[#B4C4DA] hover:text-white'
                         }`}
                       >
                         <span>{item.label}</span>
+                        {dropdownItems && (
+                          <ChevronDown
+                            className="h-3.5 w-3.5 opacity-65 transition-transform duration-200 group-hover/nav:rotate-180 group-hover/nav:opacity-100"
+                            aria-hidden="true"
+                          />
+                        )}
                         {active && (
                           <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#F4C542]" />
                         )}
                       </a>
 
-                      {/* Subtle Hover/Focus Dropdown for Inner Pages (hidden in resting state) */}
+                      {/* Hover/Focus Dropdown for Inner Pages */}
                       {dropdownItems && (
                         <div className="invisible pointer-events-none absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover/nav:visible group-hover/nav:pointer-events-auto group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:pointer-events-auto group-focus-within/nav:opacity-100">
                           <div className="min-w-[218px] overflow-hidden rounded-[6px] border border-white/14 bg-[#061124]/98 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
@@ -358,19 +377,18 @@ export const Navbar: React.FC = () => {
 
             <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-5 py-4">
               <ul className="divide-y divide-white/10">
-                {NAV_ITEMS.map((item) => {
+                {PRIMARY_NAV.map((item) => {
                   const dropdownItems = NAV_DROPDOWNS[item.label];
                   const isExpanded = expandedMobileGroup === item.label;
-                  const routeHref = NAV_ROUTE_MAP[item.label] || '/';
 
                   return (
                     <li key={item.label} className="py-1">
                       <div className="flex min-h-[50px] items-center justify-between">
                         <a
-                          href={routeHref}
+                          href={item.route}
                           onClick={(e) => {
                             e.preventDefault();
-                            handleNavClick(item.label);
+                            handleNavClick(item);
                           }}
                           className="flex-1 font-display text-[18px] font-semibold text-[#F4F7FB] transition-colors hover:text-[#F4C542]"
                         >

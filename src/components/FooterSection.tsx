@@ -6,13 +6,22 @@ import { SmartImage } from './SmartImage';
 import { ScrollToTopButton } from './ScrollToTopButton';
 import { useRouter } from '../router/Router';
 
-const EVENT_ROUTE_MAP: Record<string, string> = {
-  Home: '/',
-  Agenda: '/agenda',
-  Speakers: '/speakers',
-  Partners: '/partners',
-  Networking: '/networking',
-};
+const FOOTER_EVENT_ROUTES = [
+  { label: 'Home', to: '/' },
+  { label: 'Attend', to: '/attend' },
+  { label: 'Agenda', to: '/agenda' },
+  { label: 'Speakers', to: '/speakers' },
+  { label: 'Partners', to: '/partners' },
+  { label: 'Exhibition', to: '/exhibition' },
+  { label: 'Networking', to: '/networking' },
+];
+
+const FOOTER_ENQUIRY_ROUTES = [
+  { label: 'Book Tickets', to: '/attend/delegate' },
+  { label: 'Apply to Speak', to: '/speaker-enquiry' },
+  { label: 'Apply for Partnership', to: '/media-enquiry' },
+  { label: 'Enquire for Sponsorship', to: '/sponsorship-enquiry' },
+];
 
 const XLogoIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg
@@ -71,28 +80,25 @@ export const FooterSection: React.FC = () => {
                   EVENT
                 </h3>
                 <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
-                  {FOOTER_LINKS.event.map((link, index) => {
-                    const targetRoute = EVENT_ROUTE_MAP[link.label] || '/';
-                    return (
-                      <li key={link.label} className="inline-flex items-center gap-x-3">
-                        <a
-                          href={targetRoute}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigate(targetRoute);
-                          }}
-                          className="inline-flex items-center text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
-                        >
-                          {link.label}
-                        </a>
-                        {index < FOOTER_LINKS.event.length - 1 && (
-                          <span aria-hidden="true" className="select-none text-white/25">
-                            |
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
+                  {FOOTER_EVENT_ROUTES.map((link, index) => (
+                    <li key={link.label} className="inline-flex items-center gap-x-3">
+                      <a
+                        href={link.to}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(link.to);
+                        }}
+                        className="inline-flex items-center text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
+                      >
+                        {link.label}
+                      </a>
+                      {index < FOOTER_EVENT_ROUTES.length - 1 && (
+                        <span aria-hidden="true" className="select-none text-white/25">
+                          |
+                        </span>
+                      )}
+                    </li>
+                  ))}
                 </ul>
               </ScrollReveal>
 
@@ -101,18 +107,20 @@ export const FooterSection: React.FC = () => {
                   ENQUIRIES
                 </h3>
                 <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
-                  {FOOTER_LINKS.enquiries.map((item, index) => (
+                  {FOOTER_ENQUIRY_ROUTES.map((item, index) => (
                     <li key={item.label} className="inline-flex items-center gap-x-3">
                       <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={item.to}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(item.to);
+                        }}
                         className="inline-flex items-center gap-1 text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
                       >
                         <span>{item.label}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
                       </a>
-                      {index < FOOTER_LINKS.enquiries.length - 1 && (
+                      {index < FOOTER_ENQUIRY_ROUTES.length - 1 && (
                         <span aria-hidden="true" className="select-none text-white/25">
                           |
                         </span>
