@@ -19,20 +19,30 @@ import { SmartImage } from '../components/SmartImage';
 import { AppLink } from '../router/Router';
 import { assetUrl } from '../utils/assetUrl';
 
-const PartnerLogoTile: React.FC<{ item: PartnerLogoItem }> = ({ item }) => (
-  <div
-    title={item.name}
-    className="group flex h-[96px] sm:h-[108px] items-center justify-center overflow-hidden bg-white p-4 sm:p-6 transition-colors hover:bg-[#FAFBFD]"
-  >
-    <SmartImage
-      src={item.logo}
-      alt={item.name}
-      fallbackText={item.name}
-      fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-      className="max-h-[60px] sm:max-h-[68px] max-w-[82%] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.06]"
-    />
-  </div>
-);
+const PartnerLogoTile: React.FC<{ item: PartnerLogoItem }> = ({ item }) => {
+  const isLightLockup = item.name === 'Dell Technologies & Intel';
+  const isCompactMark = item.name === 'SAP' || item.name === 'UiPath';
+  return (
+    <div
+      title={item.name}
+      className="group flex h-[110px] sm:h-[124px] items-center justify-center overflow-hidden bg-white p-1.5 sm:p-3 transition-colors hover:bg-[#FAFBFD]"
+    >
+      <SmartImage
+        src={item.logo}
+        alt={item.name}
+        fallbackText={item.name}
+        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+        className={`max-h-[88px] sm:max-h-[102px] max-w-[94%] w-auto h-auto object-contain mix-blend-multiply opacity-100 transition-transform duration-300 group-hover:scale-[1.06] ${
+          isLightLockup
+            ? 'scale-[1.24] contrast-[1.38] brightness-[0.88]'
+            : isCompactMark
+            ? 'scale-[1.20] contrast-[1.08]'
+            : 'contrast-[1.06]'
+        }`}
+      />
+    </div>
+  );
+};
 
 const PastSponsorsAndPartnersGrid: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'sponsors-exhibitors' | 'associations-media'>(

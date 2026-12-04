@@ -205,28 +205,30 @@ export const PartnerWithUsSection: React.FC = () => {
             {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
-                  ? 'max-h-[14px] sm:max-h-[18px] max-w-[76%]'
+                  ? 'max-h-[26px] sm:max-h-[30px] max-w-[96%] sm:max-w-[92%] contrast-[1.2]'
                   : partner.name === 'ACN Newswire'
-                  ? 'max-h-[16px] sm:max-h-[20px] max-w-[74%]'
+                  ? 'max-h-[28px] sm:max-h-[32px] max-w-[94%] sm:max-w-[88%] contrast-[1.1]'
                   : partner.name === 'Business Standard'
-                  ? 'max-h-[15px] sm:max-h-[18px] max-w-[54%]'
+                  ? 'max-h-[28px] sm:max-h-[32px] max-w-[94%] sm:max-w-[86%] contrast-[1.12]'
                   : partner.name === 'Analytics Insight'
-                  ? 'max-h-[16px] sm:max-h-[20px] max-w-[54%]'
+                  ? 'max-h-[28px] sm:max-h-[34px] max-w-[94%] sm:max-w-[88%] contrast-[1.14]'
+                  : partner.name === 'NDTV Profit'
+                  ? 'max-h-[32px] sm:max-h-[38px] max-w-[90%] sm:max-w-[80%] contrast-[1.08]'
+                  : partner.name === 'siliconindia'
+                  ? 'max-h-[34px] sm:max-h-[40px] max-w-[86%] sm:max-w-[78%] contrast-[1.08]'
                   : partner.name === 'The CEO Magazine'
-                  ? 'max-h-[21px] sm:max-h-[26px] max-w-[45%]'
-                  : partner.name === 'TICE'
-                  ? 'max-h-[28px] sm:max-h-[34px] max-w-[50%]'
-                  : partner.name === 'ZEX PR WIRE'
-                  ? 'max-h-[28px] sm:max-h-[34px] max-w-[56%]'
+                  ? 'max-h-[36px] sm:max-h-[42px] max-w-[86%] sm:max-w-[76%] contrast-[1.1]'
+                  : partner.name === 'TICE' || partner.name === 'ZEX PR WIRE'
+                  ? 'max-h-[44px] sm:max-h-[50px] max-w-[84%] sm:max-w-[76%]'
                   : partner.name === 'MSME Reporter'
-                  ? 'max-h-[34px] sm:max-h-[42px] max-w-[46%]'
+                  ? 'max-h-[50px] sm:max-h-[56px] max-w-[78%] sm:max-w-[70%]'
                   : partner.name === 'CIO Tech Outlook' || partner.name === 'News Patrolling'
-                  ? 'max-h-[30px] sm:max-h-[38px] max-w-[54%]'
+                  ? 'max-h-[48px] sm:max-h-[54px] max-w-[84%] sm:max-w-[76%]'
                   : partner.name === 'Industry Outlook' || partner.name === 'Business Outreach'
-                  ? 'max-h-[30px] sm:max-h-[38px] max-w-[64%]'
+                  ? 'max-h-[48px] sm:max-h-[54px] max-w-[90%] sm:max-w-[82%]'
                   : partner.name === 'Dailyhunt' || partner.name === 'Metro TV'
-                  ? 'max-h-[26px] sm:max-h-[34px] max-w-[65%]'
-                  : 'max-h-[20px] sm:max-h-[26px] max-w-[50%]';
+                  ? 'max-h-[44px] sm:max-h-[48px] max-w-[88%] sm:max-w-[80%]'
+                  : 'max-h-[38px] sm:max-h-[44px] max-w-[86%] sm:max-w-[78%]';
 
               return (
                 <motion.div
@@ -236,7 +238,7 @@ export const PartnerWithUsSection: React.FC = () => {
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.48, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   title={partner.name}
-                  className="group flex h-[72px] sm:h-[82px] items-center justify-center overflow-hidden bg-white px-4 sm:px-8 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                  className="group flex h-[86px] sm:h-[98px] items-center justify-center overflow-hidden bg-white px-2 sm:px-5 py-2.5 text-center transition-colors hover:bg-[#FAFBFD]"
                 >
                   <SmartImage
                     src={partner.image}
@@ -244,7 +246,7 @@ export const PartnerWithUsSection: React.FC = () => {
                     alt={partner.name}
                     fallbackText={partner.name}
                     fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                    className={`${opticalSizeClass} w-auto h-auto object-contain opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100`}
+                    className={`${opticalSizeClass} w-auto h-auto object-contain opacity-100 transition-transform duration-300 group-hover:scale-[1.06]`}
                   />
                 </motion.div>
               );

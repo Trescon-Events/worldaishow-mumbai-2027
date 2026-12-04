@@ -21,15 +21,25 @@ const PARTNER_MONOGRAMS: Record<string, string> = {
   ddn: 'DDN',
 };
 
-// Optical weight normalization so wide/light lockups and heavy solid marks sit in visual balance
+// Optical weight normalization so wide/light lockups and heavy solid marks sit prominently and clearly
 const SPONSOR_OPTICAL_SCALE: Record<string, string> = {
-  'Dell Technologies & Intel': 'scale-[1.28] sm:scale-[1.52] contrast-[1.1] group-hover:scale-[1.36] sm:group-hover:scale-[1.60]',
-  'Google Cloud': 'scale-[1.06] group-hover:scale-[1.12]',
-  'Snowflake': 'scale-[1.04] group-hover:scale-[1.10]',
-  'HCLTech': 'scale-[0.88] group-hover:scale-[0.94]',
-  'KPMG': 'scale-[0.88] group-hover:scale-[0.94]',
-  'Oracle': 'scale-[0.88] group-hover:scale-[0.94]',
-  'Cisco': 'scale-[0.90] group-hover:scale-[0.96]',
+  'Dell Technologies & Intel':
+    'scale-[1.28] sm:scale-[1.38] contrast-[1.42] brightness-[0.88] group-hover:scale-[1.34] sm:group-hover:scale-[1.44]',
+  SAP: 'scale-[1.28] contrast-[1.08] group-hover:scale-[1.34]',
+  UiPath: 'scale-[1.22] contrast-[1.08] group-hover:scale-[1.28]',
+  'Happiest Minds': 'scale-[1.18] contrast-[1.08] group-hover:scale-[1.24]',
+  'Hewlett Packard Enterprise': 'scale-[1.16] contrast-[1.08] group-hover:scale-[1.22]',
+  'Google Cloud': 'scale-[1.16] contrast-[1.08] group-hover:scale-[1.22]',
+  Snowflake: 'scale-[1.16] contrast-[1.08] group-hover:scale-[1.22]',
+  'Automation Anywhere': 'scale-[1.16] contrast-[1.08] group-hover:scale-[1.22]',
+  eClerx: 'scale-[1.16] contrast-[1.08] group-hover:scale-[1.22]',
+  KPMG: 'scale-[1.14] contrast-[1.06] group-hover:scale-[1.20]',
+  Oracle: 'scale-[1.14] contrast-[1.06] group-hover:scale-[1.20]',
+  Searce: 'scale-[1.14] contrast-[1.06] group-hover:scale-[1.20]',
+  'Vernacular.ai': 'scale-[1.14] contrast-[1.06] group-hover:scale-[1.20]',
+  Denodo: 'scale-[1.14] contrast-[1.06] group-hover:scale-[1.20]',
+  Cisco: 'scale-[1.10] contrast-[1.06] group-hover:scale-[1.16]',
+  HCLTech: 'scale-[1.08] contrast-[1.06] group-hover:scale-[1.14]',
 };
 
 export const TestimonialsSection: React.FC = () => {
@@ -141,7 +151,7 @@ export const TestimonialsSection: React.FC = () => {
           y={32}
           scale={0.985}
           duration={0.65}
-          className="rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
+          className="rounded-[10px] border border-[#C7E4FA] bg-white/95 p-2.5 sm:p-6 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
         >
           <div
             ref={logoWallRef}
@@ -214,7 +224,7 @@ export const TestimonialsSection: React.FC = () => {
                   (partner, idx) => {
                     const isSponsor = logoWallTab === 'sponsors';
                     const sponsorScale = isSponsor
-                      ? (SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]')
+                      ? (SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-[1.10] contrast-[1.06] group-hover:scale-[1.16]')
                       : '';
                     const row = Math.floor(idx / 4);
                     const col = idx % 4;
@@ -224,7 +234,7 @@ export const TestimonialsSection: React.FC = () => {
                     return (
                       <div
                         key={idx}
-                        className="group relative h-[104px] sm:h-[114px] overflow-hidden bg-white transition-colors duration-300 hover:bg-[#FAFBFD]"
+                        className="group relative h-[112px] sm:h-[126px] overflow-hidden bg-white transition-colors duration-300 hover:bg-[#FAFBFD]"
                         title={partner.name}
                       >
                         <AnimatePresence initial={false} mode="sync">
@@ -238,7 +248,7 @@ export const TestimonialsSection: React.FC = () => {
                               delay: cellDelay,
                               ease: SLOW_GLIDE_EASE,
                             }}
-                            className="absolute inset-0 flex items-center justify-center px-3 sm:px-5 py-3 text-center will-change-transform"
+                            className="absolute inset-0 flex items-center justify-center px-1 sm:px-2.5 py-1 text-center will-change-transform"
                           >
                             <SmartImage
                               src={partner.image}
@@ -249,8 +259,8 @@ export const TestimonialsSection: React.FC = () => {
                               loading="eager"
                               className={
                                 isSponsor
-                                  ? `h-[64px] sm:h-[76px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`
-                                  : 'max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100'
+                                  ? `h-[94px] sm:h-[108px] w-full max-w-full object-contain mix-blend-multiply opacity-100 transition-transform duration-300 ${sponsorScale}`
+                                  : 'max-h-[86px] sm:max-h-[98px] max-w-[92%] w-auto h-auto object-contain mix-blend-multiply opacity-100 contrast-[1.06] transition-transform duration-300 group-hover:scale-[1.06]'
                               }
                             />
                           </motion.div>
