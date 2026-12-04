@@ -11,6 +11,7 @@ declare global {
           target: string;
           region?: string;
           css?: string;
+          cssRequired?: string;
           onFormReady?: ($form: unknown) => void;
         }) => void;
       };
@@ -100,6 +101,25 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
     if ((!window.hbspt && !isScriptLoaded) || loadError) return;
     let observer: MutationObserver | null = null;
 
+    const normalizeHubspotLayout = (root: Document | HTMLElement | null | undefined) => {
+      if (!root || !('querySelectorAll' in root)) return;
+      root
+        .querySelectorAll<HTMLElement>(
+          'form.hs-form, fieldset, .hs-form-field, .hs-form-field > .input, .hs-input:not([type="checkbox"]):not([type="radio"])'
+        )
+        .forEach((el) => {
+          if (el.style.width && el.style.width !== '100%') {
+            el.style.width = '100%';
+          }
+          if (el.style.maxWidth && el.style.maxWidth !== 'none') {
+            el.style.maxWidth = 'none';
+          }
+          if (el.style.float) {
+            el.style.float = 'none';
+          }
+        });
+    };
+
     const stripBannerImages = (root: Document | HTMLElement | null | undefined) => {
       if (!root || !('querySelectorAll' in root)) return;
       root.querySelectorAll('.hs-richtext img, form img, .hs-form img, .hbspt-form img').forEach((img) => {
@@ -110,6 +130,7 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
           img.remove();
         }
       });
+      normalizeHubspotLayout(root);
     };
 
     const injectHideStyle = (doc: Document | null | undefined) => {
@@ -156,6 +177,7 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
         region: region || 'na1',
         target: `#${containerId}`,
         css: '',
+        cssRequired: '',
         onFormReady: ($form: unknown) => {
           setIsFormReady(true);
           const formContainer = document.getElementById(containerId);
