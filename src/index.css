@@ -155,15 +155,19 @@ body {
   display: none;
 }
 
-/* ================= INNER PAGE HUBSPOT FORM SYSTEM (Midnight Obsidian + Gold) ================= */
+/* ================= INNER PAGE HUBSPOT FORM SYSTEM (Full-Width Midnight Obsidian + Gold) ================= */
 .hubspot-form-container {
-  width: 100%;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
 }
 
 .hubspot-form-container .hbspt-form,
 .hubspot-form-container .hs-form-private,
 .hubspot-form-container form {
-  width: 100%;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
   background: transparent !important;
 }
 
@@ -175,54 +179,86 @@ body {
 }
 
 .hubspot-form-container fieldset {
-  max-width: 100% !important;
+  width: 100% !important;
+  max-width: none !important;
   border: none !important;
   padding: 0 !important;
-  margin: 0 0 8px !important;
+  margin: 0 0 6px !important;
 }
 
 .hubspot-form-container .hs-form-field {
-  margin-bottom: 20px !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-bottom: 22px !important;
+  padding: 0 !important;
+}
+
+.hubspot-form-container .form-columns-1,
+.hubspot-form-container .form-columns-2,
+.hubspot-form-container .form-columns-3 {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  gap: 20px !important;
+}
+
+.hubspot-form-container .form-columns-1 {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.hubspot-form-container .form-columns-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.hubspot-form-container .form-columns-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.hubspot-form-container .form-columns-1 .hs-form-field,
+.hubspot-form-container .form-columns-2 .hs-form-field,
+.hubspot-form-container .form-columns-3 .hs-form-field {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
 }
 
 .hubspot-form-container .hs-form-field > .input {
   width: 100% !important;
+  max-width: none !important;
+  margin-right: 0 !important;
 }
 
-.hubspot-form-container .form-columns-2 {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 18px !important;
-}
-
-.hubspot-form-container .form-columns-3 {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr 1fr !important;
-  gap: 18px !important;
-}
-
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .hubspot-form-container .form-columns-2,
   .hubspot-form-container .form-columns-3 {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 0 !important;
   }
 }
 
 .hubspot-form-container label:not(.hs-error-msg),
-.hubspot-form-container label span,
 .hubspot-form-container legend {
   font-size: 13.5px !important;
   font-weight: 600 !important;
   color: #e2e8f0 !important;
-  margin-bottom: 7px !important;
+  margin-bottom: 8px !important;
   display: block !important;
   font-family: var(--font-sans) !important;
 }
 
+.hubspot-form-container label span {
+  display: inline !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+
 .hubspot-form-container label .hs-form-required {
+  display: inline !important;
   color: #f4c542 !important;
-  margin-left: 3px !important;
+  margin-left: 4px !important;
 }
 
 .hubspot-form-container .hs-input,
@@ -233,17 +269,48 @@ body {
 .hubspot-form-container input[type="url"],
 .hubspot-form-container select,
 .hubspot-form-container textarea {
-  background: rgba(3, 8, 20, 0.78) !important;
+  display: block !important;
+  background: rgba(8, 20, 42, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 6px !important;
   color: #ffffff !important;
-  padding: 12px 15px !important;
+  padding: 13px 16px !important;
   width: 100% !important;
+  max-width: none !important;
+  min-height: 48px !important;
   font-size: 14.5px !important;
   font-family: var(--font-sans) !important;
   box-sizing: border-box !important;
   outline: none !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.hubspot-form-container input[type="checkbox"],
+.hubspot-form-container input[type="radio"] {
+  display: inline-block !important;
+  width: auto !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  margin-right: 8px !important;
+  accent-color: #f4c542 !important;
+}
+
+.hubspot-form-container .inputs-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.hubspot-form-container .inputs-list label {
+  display: inline-flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-weight: 500 !important;
+  margin-bottom: 0 !important;
+  cursor: pointer !important;
 }
 
 .hubspot-form-container .hs-input:focus,
@@ -251,6 +318,7 @@ body {
 .hubspot-form-container select:focus,
 .hubspot-form-container textarea:focus {
   border-color: #f4c542 !important;
+  background: rgba(12, 28, 56, 0.9) !important;
   box-shadow: 0 0 0 1px #f4c542 !important;
 }
 
@@ -264,13 +332,13 @@ body {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-height: 48px !important;
-  padding: 12px 28px !important;
+  min-height: 50px !important;
+  padding: 13px 32px !important;
   border: none !important;
   border-radius: 4px !important;
   background: #f4c542 !important;
   color: #030814 !important;
-  font-size: 14.5px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
   font-family: var(--font-sans) !important;
   cursor: pointer !important;
@@ -286,6 +354,28 @@ body {
   color: #fca5a5 !important;
   font-size: 12.5px !important;
   margin-top: 6px !important;
+}
+
+.hubspot-form-container .legal-consent-container,
+.hubspot-form-container .legal-consent-container p,
+.hubspot-form-container .hs-richtext,
+.hubspot-form-container .hs-richtext p {
+  color: #b8cae0 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.hubspot-form-container .legal-consent-container a,
+.hubspot-form-container .hs-richtext a {
+  color: #f4c542 !important;
+  text-decoration: underline !important;
+}
+
+.hubspot-form-container .hs-submit {
+  width: 100% !important;
+  margin-top: 12px !important;
 }
 
 /* ================= PHOTO GALLERY INTERACTIVE PHONE MOCKUP ================= */

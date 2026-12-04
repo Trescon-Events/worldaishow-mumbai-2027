@@ -309,11 +309,8 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
 
   return (
     <div className={`w-full ${className}`}>
-      <div
-        id={containerId}
-        className="hubspot-form-container flex min-h-[540px] w-full items-center justify-center rounded-[8px] bg-white/[0.02]"
-      >
-        <div className="flex flex-col items-center gap-3">
+      <div id={containerId} className="hubspot-form-container block w-full min-h-[480px]">
+        <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/14 border-t-[#F4C542]" />
           <span className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C9]">
             Loading Form...
