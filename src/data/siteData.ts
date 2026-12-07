@@ -348,7 +348,7 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const PAST_SPONSORS: LogoPartner[] = [
-  { name: 'Dell Technologies & Intel', image: '/assets/sponsors/Dell-Technologies-Intel.webp', remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/sponsors/india-past/Dell-Technologies-Intel.webp' },
+  { name: 'Dell Technologies & Intel', image: '/assets/sponsors/Dell-Technologies-Intel.png', remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/sponsors/india-past/Dell-Technologies-Intel.webp' },
   { name: 'Hewlett Packard Enterprise', image: '/assets/sponsors/hewlett-packard.webp', remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/sponsors/india-past/hewlett-packard.webp' },
   { name: 'HCLTech', image: '/assets/sponsors/hcl.webp', remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/sponsors/india-past/hcl.webp' },
   { name: 'Happiest Minds', image: '/assets/sponsors/happiest-minds.webp', remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/sponsors/india-past/happiest-minds.webp' },

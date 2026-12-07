@@ -890,7 +890,7 @@ export interface PartnerLogoItem {
 
 export const INDIA_PAST_SPONSORS_FULL: PartnerLogoItem[] = [
   { name: 'Google Cloud', logo: '/images/sponsors/india-past/google-cloud.webp' },
-  { name: 'Dell Technologies & Intel', logo: '/images/sponsors/india-past/Dell-Technologies-Intel.webp' },
+  { name: 'Dell Technologies & Intel', logo: '/images/sponsors/india-past/Dell-Technologies-Intel.png' },
   { name: 'Hewlett Packard Enterprise', logo: '/images/sponsors/india-past/hewlett-packard.webp' },
   { name: 'HCLTech', logo: '/images/sponsors/india-past/hcl.webp' },
   { name: 'Happiest Minds', logo: '/images/sponsors/india-past/happiest-minds.webp' },

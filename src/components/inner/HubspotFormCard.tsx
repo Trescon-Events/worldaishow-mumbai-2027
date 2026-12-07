@@ -105,7 +105,7 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
       if (!root || !('querySelectorAll' in root)) return;
       root
         .querySelectorAll<HTMLElement>(
-          'form.hs-form, fieldset, .hs-form-field, .hs-form-field > .input, .hs-input:not([type="checkbox"]):not([type="radio"])'
+          'form.hs-form, fieldset, .hs-form-field, .hs-form-field > .input, .hs-input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])'
         )
         .forEach((el) => {
           if (el.style.width && el.style.width !== '100%') {

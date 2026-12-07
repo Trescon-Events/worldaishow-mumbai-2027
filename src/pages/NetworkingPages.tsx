@@ -24,8 +24,8 @@ export const NetworkingOverviewPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Networking Suite · Mumbai 2027"
-        backgroundImage="/images/networking/networking-hero-bg.webp"
-        backgroundPosition="center center"
+        backgroundImage="/images/networking/Mumbai-networking-banner.jpg"
+        backgroundPosition="center 24%"
         title={
           <>
             Every Conversation.
@@ -59,11 +59,11 @@ export const NetworkingOverviewPage: React.FC = () => {
                   className="group flex h-full flex-col justify-between rounded-[10px] border border-[#DCE4EE] bg-white p-7 sm:p-8 shadow-[0_12px_36px_rgba(7,18,36,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F4C542] hover:shadow-[0_22px_50px_rgba(7,18,36,0.1)]"
                 >
                   <div>
-                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-[6px] bg-[#071224] transition-colors group-hover:bg-[#F4C542]">
+                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-[6px] border border-[#D2E4F8] bg-[#EBF5FE] transition-colors group-hover:border-[#F4C542] group-hover:bg-[#F4C542]">
                       <img
                         src={assetUrl('/images/networking/Icon.webp')}
                         alt=""
-                        className="h-5 w-5 object-contain brightness-0 invert transition-all group-hover:invert-0"
+                        className="h-5 w-5 object-contain brightness-0 opacity-80 transition-all group-hover:opacity-100"
                       />
                     </div>
                     <h3 className="font-display text-[22px] font-bold text-[#071224]">
@@ -102,14 +102,12 @@ export const NetworkingOverviewPage: React.FC = () => {
               </h2>
 
               <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {NETWORKING_ROLES.map((role, idx) => (
+                {NETWORKING_ROLES.map((role) => (
                   <div
                     key={role}
                     className="flex items-center gap-3 rounded-[6px] border border-[#DCE4EE] bg-[#F7F8FA] px-4 py-3.5 text-[14px] font-semibold text-[#071224] transition-colors hover:border-[#F4C542] hover:bg-[#FFFDF5]"
                   >
-                    <span className="font-display text-[11px] font-bold text-[#D49B00]">
-                      0{idx + 1}
-                    </span>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D49B00]" aria-hidden="true" />
                     <span>{role}</span>
                   </div>
                 ))}
@@ -175,6 +173,7 @@ export const AIMatchmakingPage: React.FC = () => {
         eyebrow="AI-Powered Matchmaking"
         backgroundImage="/images/networking/ai-matchmaking-bg.webp"
         backgroundPosition="right center"
+        backgroundSize="contain"
         title={
           <>
             Meet the Right People.
@@ -357,6 +356,7 @@ export const AttendeeAppPage: React.FC = () => {
         eyebrow="Powered by KonfHub"
         backgroundImage="/images/networking/attendee-app-hero-bg.webp"
         backgroundPosition="right center"
+        backgroundSize="contain"
         title={
           <>
             Your Day,
@@ -417,11 +417,11 @@ export const AttendeeAppPage: React.FC = () => {
                 <div className="mt-7 space-y-6">
                   {attendeeItems.map((item) => (
                     <div key={item.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-[#0B1933]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-[#D2E4F8] bg-[#EBF5FE]">
                         <img
                           src={assetUrl(item.icon)}
                           alt=""
-                          className="h-5 w-5 object-contain brightness-0 invert opacity-95"
+                          className="h-5 w-5 object-contain brightness-0 opacity-80"
                         />
                       </div>
                       <div>
@@ -514,7 +514,7 @@ export const PhotoGalleryPage: React.FC = () => {
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-35"
-            style={{ backgroundImage: `url("${assetUrl('/images/agenda/Agenda-bg.webp')}")` }}
+            style={{ backgroundImage: `url("${assetUrl('/images/agenda/Mumbai-agenda-overview-banner.jpg')}")` }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#030814]/92 via-[#06152D]/88 to-[#030814]" />
           <div className="hero-cinema-grain absolute inset-0" />

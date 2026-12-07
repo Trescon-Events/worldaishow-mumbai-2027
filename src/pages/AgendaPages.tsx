@@ -58,9 +58,6 @@ const FivePillarsEditorialBand: React.FC = () => (
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#030814]/80 via-transparent to-transparent" />
-                <span className="absolute left-4 top-4 inline-flex items-center rounded-[3px] bg-[#F4C542] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-[#071224]">
-                  Pillar {pillar.index}
-                </span>
               </div>
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
@@ -97,7 +94,8 @@ export const AgendaOverviewPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Executive Programme · Mumbai 2027"
-        backgroundImage="/images/agenda/Agenda-bg.webp"
+        backgroundImage="/images/agenda/Mumbai-agenda-overview-banner.jpg"
+        backgroundPosition="center 40%"
         title={
           <>
             Two days,
@@ -120,7 +118,7 @@ export const AgendaOverviewPage: React.FC = () => {
             <span className="text-[#D49B00]">technology demonstrations.</span>
           </>
         }
-        imageSrc="/images/agenda/About.webp"
+        imageSrc="/images/agenda/Mumbai-agenda-about.jpg"
         imageAlt="Executives networking at World AI Show"
         ctaLabel="Explore 2-Day Schedule"
         ctaHref="/agenda/agenda"
@@ -244,6 +242,7 @@ export const AgendaSchedulePage: React.FC = () => {
       <InnerHero
         eyebrow="Full 2-Day Timeline · 20–21 April 2027"
         backgroundImage="/images/agenda/mumbai-agenda-hero.jpg"
+        backgroundPosition="center 36%"
         title={
           <>
             Event <span className="text-[#F4C542]">Agenda</span>
@@ -474,7 +473,8 @@ export const AgendaVisionPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="The 2030 Vision · India Series Trajectory"
-        backgroundImage="/images/agenda/Vision-2030-bg.webp"
+        backgroundImage="/images/agenda/Mumbai-vision-2030-banner.jpg"
+        backgroundPosition="center 18%"
         title={
           <>
             Enterprise AI Value &amp;
@@ -515,24 +515,13 @@ export const AgendaVisionPage: React.FC = () => {
                         : 'border-[#DCE4EE] bg-[#F7F8FA] text-[#071224] hover:border-[#F4C542]/70'
                     }`}
                   >
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <h3
-                        className={`font-display text-[20px] sm:text-[22px] font-bold leading-snug ${
-                          isSelected ? 'text-[#F4C542]' : 'text-[#071224]'
-                        }`}
-                      >
-                        {card.title}
-                      </h3>
-                      <span
-                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] font-display text-[12px] font-bold ${
-                          isSelected
-                            ? 'bg-[#F4C542] text-[#071224]'
-                            : 'bg-[#DCE4EE] text-[#071224]'
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                    </div>
+                    <h3
+                      className={`mb-3 font-display text-[20px] sm:text-[22px] font-bold leading-snug ${
+                        isSelected ? 'text-[#F4C542]' : 'text-[#071224]'
+                      }`}
+                    >
+                      {card.title}
+                    </h3>
                     <p
                       className={`text-[15px] leading-[1.68] ${
                         isSelected ? 'text-[#C2D0E3]' : 'text-[#475569]'
@@ -586,6 +575,7 @@ export const AgendaThemesPage: React.FC = () => {
       <InnerHero
         eyebrow="The 5 Master Content Pillars · Mumbai 2027"
         backgroundImage="/images/agenda/mumbai-agenda-themes.jpg"
+        backgroundPosition="center 46%"
         title={
           <>
             Five Talking Points.
@@ -638,7 +628,8 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Call for Enterprise Speakers · Mumbai 2027"
-        backgroundImage="/images/agenda/Call-speakers-bg.webp"
+        backgroundImage="/images/agenda/Mumbai-call-for-speakers-banner.jpg"
+        backgroundPosition="center 38%"
         title={
           <>
             If You Have Scaled AI in Production,{' '}
@@ -678,11 +669,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                 </strong>
                 <ul className="mt-5 space-y-4">
                   <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0B1933]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#D2E4F8] bg-[#EBF5FE]">
                       <img
                         src={assetUrl('/images/agenda/icon-global.webp')}
                         alt=""
-                        className="h-4 w-4 object-contain brightness-0 invert opacity-95"
+                        className="h-4 w-4 object-contain brightness-0 opacity-80"
                       />
                     </span>
                     <span>
@@ -690,11 +681,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0B1933]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#D2E4F8] bg-[#EBF5FE]">
                       <img
                         src={assetUrl('/images/agenda/icon-speaker.webp')}
                         alt=""
-                        className="h-4 w-4 object-contain brightness-0 invert opacity-95"
+                        className="h-4 w-4 object-contain brightness-0 opacity-80"
                       />
                     </span>
                     <span>
@@ -702,11 +693,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0B1933]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#D2E4F8] bg-[#EBF5FE]">
                       <img
                         src={assetUrl('/images/agenda/icon-lightning.webp')}
                         alt=""
-                        className="h-4 w-4 object-contain brightness-0 invert opacity-95"
+                        className="h-4 w-4 object-contain brightness-0 opacity-80"
                       />
                     </span>
                     <span>
@@ -730,10 +721,10 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
             <ScrollReveal y={30} delay={0.08} className="lg:col-span-5">
               <div className="overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-[#071224] shadow-[0_24px_60px_rgba(7,18,36,0.16)]">
                 <img
-                  src={assetUrl('/images/agenda/take-the-stage.webp')}
+                  src={assetUrl('/images/agenda/Mumbai-take-the-stage.jpg')}
                   alt="Speaker presenting on stage at World AI Show"
                   loading="lazy"
-                  className="h-[380px] sm:h-[480px] w-full object-cover object-top"
+                  className="h-[340px] sm:h-[420px] w-full object-cover object-[48%_35%]"
                 />
                 <div className="h-[3px] w-full bg-[#F4C542]" />
               </div>

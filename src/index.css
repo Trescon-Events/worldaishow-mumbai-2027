@@ -234,10 +234,10 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 }
 
-#main-content .hubspot-form-container form fieldset.form-columns-1 .hs-form-field,
-#main-content .hubspot-form-container form fieldset.form-columns-2 .hs-form-field,
-#main-content .hubspot-form-container form fieldset.form-columns-3 .hs-form-field,
-.hubspot-form-container .hs-form-field {
+#main-content .hubspot-form-container form fieldset.form-columns-1 .hs-form-field:not([style*="display: none"]):not([style*="display:none"]):not(.hs-hidden),
+#main-content .hubspot-form-container form fieldset.form-columns-2 .hs-form-field:not([style*="display: none"]):not([style*="display:none"]):not(.hs-hidden),
+#main-content .hubspot-form-container form fieldset.form-columns-3 .hs-form-field:not([style*="display: none"]):not([style*="display:none"]):not(.hs-hidden),
+.hubspot-form-container .hs-form-field:not([style*="display: none"]):not([style*="display:none"]):not(.hs-hidden) {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -299,16 +299,16 @@ body {
   margin-left: 4px !important;
 }
 
-/* Text, Email, Tel, Number, URL, Select, Textarea Inputs */
-#main-content .hubspot-form-container form .hs-input:not([type="checkbox"]):not([type="radio"]),
+/* Text, Email, Tel, Number, URL, Select, Textarea Inputs (excludes checkbox, radio, hidden, and reCAPTCHA token textarea) */
+#main-content .hubspot-form-container form .hs-input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.g-recaptcha-response),
 #main-content .hubspot-form-container form input[type="text"],
 #main-content .hubspot-form-container form input[type="email"],
 #main-content .hubspot-form-container form input[type="tel"],
 #main-content .hubspot-form-container form input[type="number"],
 #main-content .hubspot-form-container form input[type="url"],
 #main-content .hubspot-form-container form select,
-#main-content .hubspot-form-container form textarea,
-.hubspot-form-container .hs-input:not([type="checkbox"]):not([type="radio"]) {
+#main-content .hubspot-form-container form textarea:not(.g-recaptcha-response):not([name="g-recaptcha-response"]),
+.hubspot-form-container .hs-input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.g-recaptcha-response) {
   display: block !important;
   background-color: rgba(11, 24, 48, 0.8) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -338,10 +338,44 @@ body {
   cursor: pointer !important;
 }
 
-#main-content .hubspot-form-container form textarea,
-.hubspot-form-container textarea {
+#main-content .hubspot-form-container form textarea:not(.g-recaptcha-response):not([name="g-recaptcha-response"]),
+.hubspot-form-container textarea:not(.g-recaptcha-response):not([name="g-recaptcha-response"]) {
   min-height: 120px !important;
   resize: vertical !important;
+}
+
+/* Keep HubSpot hidden fields & Google reCAPTCHA token textareas strictly hidden */
+#main-content .hubspot-form-container form input[type="hidden"],
+#main-content .hubspot-form-container form fieldset .hs-form-field[style*="display: none"],
+#main-content .hubspot-form-container form fieldset .hs-form-field[style*="display:none"],
+#main-content .hubspot-form-container form fieldset .hs-form-field.hs-hidden,
+#main-content .hubspot-form-container form fieldset.form-columns-1 .hs-form-field:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form fieldset.form-columns-2 .hs-form-field:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form fieldset.form-columns-3 .hs-form-field:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form .hs-form-field:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form fieldset.form-columns-1[style*="display: none"],
+#main-content .hubspot-form-container form fieldset.form-columns-1[style*="display:none"],
+#main-content .hubspot-form-container form fieldset.form-columns-1:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form fieldset.form-columns-2:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form fieldset.form-columns-3:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form fieldset[style*="display: none"],
+#main-content .hubspot-form-container form fieldset[style*="display:none"],
+#main-content .hubspot-form-container form fieldset:has(input[type="hidden"]):not(:has(input:not([type="hidden"]), select, textarea:not(.g-recaptcha-response))),
+#main-content .hubspot-form-container form textarea.g-recaptcha-response,
+#main-content .hubspot-form-container form textarea[name="g-recaptcha-response"],
+.hubspot-form-container textarea.g-recaptcha-response,
+.hubspot-form-container textarea[name="g-recaptcha-response"] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+#main-content .hubspot-form-container form .hs_recaptcha,
+.hubspot-form-container .hs_recaptcha {
+  margin: 8px 0 18px !important;
 }
 
 .hubspot-form-container input::placeholder,

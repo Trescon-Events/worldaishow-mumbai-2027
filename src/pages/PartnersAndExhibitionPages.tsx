@@ -22,6 +22,7 @@ import { assetUrl } from '../utils/assetUrl';
 const PartnerLogoTile: React.FC<{ item: PartnerLogoItem }> = ({ item }) => {
   const isLightLockup = item.name === 'Dell Technologies & Intel';
   const isCompactMark = item.name === 'SAP' || item.name === 'UiPath';
+  const isHeavyMark = item.name === 'HCLTech';
   return (
     <div
       title={item.name}
@@ -32,12 +33,14 @@ const PartnerLogoTile: React.FC<{ item: PartnerLogoItem }> = ({ item }) => {
         alt={item.name}
         fallbackText={item.name}
         fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-        className={`max-h-[88px] sm:max-h-[102px] max-w-[94%] w-auto h-auto object-contain mix-blend-multiply opacity-100 transition-transform duration-300 group-hover:scale-[1.06] ${
+        className={`max-h-[88px] sm:max-h-[102px] max-w-[94%] w-auto h-auto object-contain mix-blend-multiply opacity-100 transition-transform duration-300 ${
           isLightLockup
-            ? 'scale-[1.24] contrast-[1.38] brightness-[0.88]'
+            ? 'scale-[0.88] sm:scale-[0.86] group-hover:scale-[0.92] sm:group-hover:scale-[0.90] contrast-[1.06]'
+            : isHeavyMark
+            ? 'scale-[0.82] sm:scale-[0.80] group-hover:scale-[0.86] sm:group-hover:scale-[0.84] contrast-[1.06]'
             : isCompactMark
-            ? 'scale-[1.20] contrast-[1.08]'
-            : 'contrast-[1.06]'
+            ? 'scale-[1.20] group-hover:scale-[1.26] contrast-[1.08]'
+            : 'group-hover:scale-[1.06] contrast-[1.06]'
         }`}
       />
     </div>
@@ -162,10 +165,10 @@ const PartnerShowcaseBand: React.FC = () => (
           <ScrollReveal y={28} delay={0.08} className="lg:col-span-6">
             <div className="overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-[#071224] shadow-[0_22px_54px_rgba(7,18,36,0.14)]">
               <img
-                src={assetUrl('/images/sponsors/showcase.webp')}
+                src={assetUrl('/images/sponsors/Mumbai-partner-showcase.jpg')}
                 alt="Enterprise AI Showcase at World AI Show"
                 loading="lazy"
-                className="aspect-[1.7/1] w-full object-cover"
+                className="aspect-[1.7/1] w-full object-cover object-[center_24%]"
               />
               <div className="h-[3px] w-full bg-[#F4C542]" />
             </div>
@@ -229,7 +232,8 @@ export const PartnersPage: React.FC = () => (
   <div>
     <InnerHero
       eyebrow="Partners & Sponsors · Mumbai 2027"
-      backgroundImage="/images/sponsors/Partners-logo-banner.webp"
+      backgroundImage="/images/sponsors/Mumbai-partners-banner.jpg"
+      backgroundPosition="center 17%"
       title={
         <>
           <span className="text-[#F4C542]">Partner</span> at World AI Show
@@ -253,7 +257,8 @@ export const ExhibitionPage: React.FC = () => (
   <div>
     <InnerHero
       eyebrow="Exhibition & Floorplan Specifications"
-      backgroundImage="/images/sponsors/Partners-logo-banner.webp"
+      backgroundImage="/images/sponsors/Mumbai-exhibition-banner.jpg"
+      backgroundPosition="center 24%"
       title={
         <>
           Exhibition &amp;{' '}

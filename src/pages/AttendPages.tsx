@@ -26,9 +26,8 @@ export const AttendOverviewPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Attend · Mumbai 2027"
-        backgroundImage="/images/Attend/Mumbai-attend-overview.jpg"
-        backgroundPosition="center center"
-        flipBackground={true}
+        backgroundImage="/images/Attend/Mumbai-attend-overview-banner.jpg"
+        backgroundPosition="center 36%"
         title={
           <>
             Where AI becomes{' '}
@@ -198,7 +197,8 @@ export const AttendDelegatePage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Delegate Pass · Invitation & Qualification"
-        backgroundImage="/images/Attend/Delegates-banner.webp"
+        backgroundImage="/images/Attend/Mumbai-delegates-banner.jpg"
+        backgroundPosition="center 27%"
         title={
           <>
             Built for <span className="text-[#F4C542]">Enterprise CXOs.</span>
@@ -262,7 +262,8 @@ export const AttendSponsorPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Commercial Partnerships & Booth Standards"
-        backgroundImage="/images/Attend/Sponsor-banner.webp"
+        backgroundImage="/images/Attend/Mumbai-sponsor-banner.jpg"
+        backgroundPosition="center 22%"
         title={
           <>
             Your buyers are redesigning workflows now,{' '}
@@ -288,7 +289,7 @@ export const AttendSponsorPage: React.FC = () => {
         }
         ctaLabel="Enquire for Sponsorship"
         ctaHref="/sponsorship-enquiry"
-        imageSrc="/images/Attend/brand-center-innovation.webp"
+        imageSrc="/images/Attend/Mumbai-sponsor-booth.jpg"
         imageAlt="Standardized Speaking and Booth Framework"
         theme="white"
       >
@@ -325,6 +326,7 @@ export const AttendMediaPartnerPage: React.FC = () => {
       <InnerHero
         eyebrow="Media Partner · Press Accreditation"
         backgroundImage="/images/Attend/Media-banner.webp"
+        backgroundPosition="right 46%"
         title={
           <>
             Cover the Launch of the{' '}
@@ -349,8 +351,8 @@ export const AttendMediaPartnerPage: React.FC = () => {
         }
         ctaLabel="Apply for Media Accreditation"
         ctaHref="/media-enquiry"
-        imageSrc="/images/Attend/cover-southeast.webp"
-        imageAlt="Media interview coverage"
+        imageSrc="/images/Attend/Mumbai-media-interview.jpg"
+        imageAlt="Executive briefing and media interview at World AI Show Mumbai"
         theme="white"
       >
         <p>
@@ -385,7 +387,8 @@ export const AttendAssociationPartnerPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Association Partner · Trade Bodies & Alliances"
-        backgroundImage="/images/Attend/Mumbai-associationpartner-header.jpg"
+        backgroundImage="/images/Attend/Mumbai-association-partner-banner.jpg"
+        backgroundPosition="center 32%"
         title={
           <>
             Partner with the{' '}

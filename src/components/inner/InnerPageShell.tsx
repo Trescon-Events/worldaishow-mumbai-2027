@@ -52,6 +52,7 @@ interface InnerHeroProps {
   description?: React.ReactNode;
   backgroundImage: string;
   backgroundPosition?: string;
+  backgroundSize?: 'cover' | 'contain';
   flipBackground?: boolean;
   ctas?: HeroCta[];
   children?: React.ReactNode;
@@ -63,42 +64,49 @@ export const InnerHero: React.FC<InnerHeroProps> = ({
   title,
   description,
   backgroundImage,
-  backgroundPosition = 'right center',
+  backgroundPosition = 'center 28%',
+  backgroundSize = 'cover',
   flipBackground = false,
   ctas,
   children,
   compact = false,
 }) => {
+  const isContain = backgroundSize === 'contain';
+
   return (
     <section
-      className={`relative flex items-end overflow-hidden bg-[#060A12] pt-[124px] sm:pt-[144px] lg:pt-[160px] ${
+      className={`relative mt-[60px] sm:mt-16 xl:mt-[68px] 2xl:mt-[72px] flex items-center overflow-hidden ${
+        isContain ? 'bg-[#071224]' : 'bg-[#060A12]'
+      } ${
         compact
-          ? 'min-h-[380px] sm:min-h-[430px] pb-14 sm:pb-16'
-          : 'min-h-[480px] sm:min-h-[540px] lg:min-h-[590px] pb-16 sm:pb-20 lg:pb-24'
+          ? 'min-h-[340px] sm:min-h-[400px] py-8 sm:py-10'
+          : 'min-h-[360px] sm:min-h-[400px] py-8 sm:py-10'
       }`}
     >
-      {/* Background Photo + Directional Readability Scrim + Gold Spotlight */}
+      {/* Full-Bleed Background Photo + Directional Readability Scrim + Gold Spotlight */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className={`absolute inset-0 bg-cover bg-no-repeat ${flipBackground ? '-scale-x-100' : ''}`}
+          className={`absolute inset-0 bg-no-repeat ${
+            isContain ? 'bg-contain' : 'bg-cover'
+          } ${flipBackground ? '-scale-x-100' : ''}`}
           style={{
             backgroundImage: `url("${assetUrl(backgroundImage)}")`,
             backgroundPosition,
           }}
         />
-        <div className="absolute inset-0 bg-[#0A1931]/24 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-[#0A1931]/16 mix-blend-multiply" />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(96deg, rgba(3, 8, 20, 0.94) 0%, rgba(3, 8, 20, 0.78) 46%, rgba(3, 8, 20, 0.28) 100%), linear-gradient(180deg, rgba(3, 8, 20, 0.62) 0%, rgba(3, 8, 20, 0.14) 36%, rgba(3, 8, 20, 0.88) 100%)',
+              'linear-gradient(94deg, rgba(3, 8, 20, 0.88) 0%, rgba(3, 8, 20, 0.72) 44%, rgba(3, 8, 20, 0.24) 76%, rgba(3, 8, 20, 0.14) 100%), linear-gradient(180deg, rgba(3, 8, 20, 0.34) 0%, rgba(3, 8, 20, 0.04) 28%, rgba(3, 8, 20, 0.06) 72%, rgba(3, 8, 20, 0.48) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(640px circle at 78% 36%, rgba(244, 197, 66, 0.12), rgba(0, 105, 184, 0.10) 46%, transparent 74%)',
+              'radial-gradient(640px circle at 78% 36%, rgba(244, 197, 66, 0.10), rgba(0, 105, 184, 0.08) 46%, transparent 74%)',
           }}
         />
         <div className="hero-cinema-grain absolute inset-0" />
@@ -106,9 +114,9 @@ export const InnerHero: React.FC<InnerHeroProps> = ({
 
       {/* Foreground Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[860px]">
+        <div className="max-w-[780px]">
           {eyebrow && (
-            <div className="mb-4 inline-flex items-center gap-2.5">
+            <div className="mb-3 inline-flex items-center gap-2.5">
               <span className="h-[2px] w-6 bg-[#F4C542]" aria-hidden="true" />
               <span className="font-sans text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.16em] text-[#F4C542]">
                 {eyebrow}
@@ -116,24 +124,24 @@ export const InnerHero: React.FC<InnerHeroProps> = ({
             </div>
           )}
 
-          <h1 className="font-display text-[32px] sm:text-[46px] lg:text-[58px] font-bold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
+          <h1 className="font-display text-[28px] sm:text-[38px] lg:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
             {title}
           </h1>
 
           {description && (
-            <p className="mt-5 max-w-[66ch] text-[15.5px] sm:text-[17.5px] leading-[1.68] text-[#D4DCE8]">
+            <p className="mt-3.5 max-w-[64ch] text-[14.5px] sm:text-[16px] leading-[1.6] text-[#D4DCE8]">
               {description}
             </p>
           )}
 
           {ctas && ctas.length > 0 && (
-            <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:gap-4">
               {ctas.map((cta) =>
                 cta.variant === 'secondary' ? (
                   <AppLink
                     key={cta.label}
                     to={cta.href}
-                    className="group inline-flex h-12 items-center gap-2 rounded-[4px] border border-white/28 bg-white/[0.06] px-6 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
+                    className="group inline-flex h-11 items-center gap-2 rounded-[4px] border border-white/28 bg-white/[0.06] px-6 text-[14px] font-semibold text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
                   >
                     <span>{cta.label}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -142,7 +150,7 @@ export const InnerHero: React.FC<InnerHeroProps> = ({
                   <AppLink
                     key={cta.label}
                     to={cta.href}
-                    className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                    className="group inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
                   >
                     <span>{cta.label}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -299,6 +307,7 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
         <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden" aria-hidden="true">
           <AnimatedVortex
             theme="light"
+            animated={false}
             className="ml-auto w-[76%] sm:w-[60%] max-w-[820px] translate-x-[8%] -translate-y-[8%]"
           />
         </div>
@@ -333,37 +342,34 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
                 }`}
               >
                 <div>
-                  <div className="mb-6 flex items-center justify-between gap-3">
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-[5px] border transition-colors ${
-                        isDark
-                          ? 'border-[#F4C542]/40 bg-[#F4C542]/14 group-hover:bg-[#F4C542]'
-                          : 'border-[#0B1933] bg-[#0B1933] group-hover:border-[#F4C542] group-hover:bg-[#F4C542]'
-                      }`}
-                    >
-                      {item.icon ? (
-                        <img
-                          src={assetUrl(item.icon)}
-                          alt=""
-                          loading="lazy"
-                          className="h-5 w-5 object-contain brightness-0 invert opacity-95 transition-all group-hover:invert-0 group-hover:opacity-100"
-                        />
-                      ) : (
-                        <span className="font-display text-xs font-bold text-[#F4C542] group-hover:text-[#071224]">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                      )}
-                    </div>
-
-                    <span
-                      className={`inline-flex h-6 items-center rounded-[3px] px-2 font-display text-[11px] font-bold tracking-[0.08em] tabular-nums ${
-                        isDark
-                          ? 'bg-white/10 text-[#F4C542]'
-                          : 'bg-[#F2F6FC] text-[#0052A8] group-hover:bg-[#F4C542] group-hover:text-[#071224]'
-                      } transition-colors`}
-                    >
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
+                  <div
+                    className={`mb-6 flex h-11 w-11 items-center justify-center rounded-[5px] border transition-colors ${
+                      isDark
+                        ? 'border-[#F4C542]/40 bg-[#F4C542]/14 group-hover:bg-[#F4C542]'
+                        : 'border-[#D2E4F8] bg-[#EBF5FE] group-hover:border-[#F4C542] group-hover:bg-[#F4C542]'
+                    }`}
+                  >
+                    {item.icon ? (
+                      <img
+                        src={assetUrl(item.icon)}
+                        alt=""
+                        loading="lazy"
+                        className={`h-5 w-5 object-contain brightness-0 transition-all ${
+                          isDark
+                            ? 'invert opacity-95 group-hover:invert-0 group-hover:opacity-100'
+                            : 'opacity-80 group-hover:opacity-100'
+                        }`}
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 rounded-full ${
+                          isDark
+                            ? 'bg-[#F4C542] group-hover:bg-[#071224]'
+                            : 'bg-[#0052A8] group-hover:bg-[#071224]'
+                        }`}
+                      />
+                    )}
                   </div>
 
                   <h3

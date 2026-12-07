@@ -4,12 +4,14 @@ import { VORTEX_DOTS, VORTEX_VIEWBOX } from '../data/vortexDots';
 interface AnimatedVortexProps {
   theme: 'dark' | 'light';
   speed?: number;
+  animated?: boolean;
   className?: string;
 }
 
 export const AnimatedVortex: React.FC<AnimatedVortexProps> = ({
   theme,
   speed = 1,
+  animated = true,
   className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -21,8 +23,9 @@ export const AnimatedVortex: React.FC<AnimatedVortexProps> = ({
     if (!ctx) return;
 
     const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      !animated ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     let rafId = 0;
     let isVisible = true;
@@ -203,7 +206,7 @@ export const AnimatedVortex: React.FC<AnimatedVortexProps> = ({
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, [theme, speed]);
+  }, [theme, speed, animated]);
 
   return (
     <canvas

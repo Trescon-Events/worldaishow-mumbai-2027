@@ -31,7 +31,8 @@ export const SpeakersPage: React.FC = () => {
     <div>
       <InnerHero
         eyebrow="Speakers Hub · Mumbai 2027"
-        backgroundImage="/images/speakers/Mumbai-speakers-overview.jpg"
+        backgroundImage="/images/speakers/Mumbai-speakers-banner.jpg"
+        backgroundPosition="center 32%"
         title={
           <>
             Enterprise <span className="text-[#F4C542]">Speakers</span>

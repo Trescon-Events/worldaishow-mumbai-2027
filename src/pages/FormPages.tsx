@@ -24,8 +24,8 @@ export const EnquiryOrOnboardingPage: React.FC<{ config: FormPageConfig }> = ({ 
         />
       </div>
 
-      {/* Full-Width Seamless Page Content — No Box, No Card, No Border */}
-      <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 xl:px-20 pt-[96px] sm:pt-[112px] lg:pt-[120px] pb-16 sm:pb-24">
+      {/* Centered Container Page Content — Clean Borderless In-Page Flow */}
+      <div className="relative z-10 mx-auto w-full max-w-[1080px] px-5 sm:px-8 lg:px-10 pt-[96px] sm:pt-[112px] lg:pt-[120px] pb-16 sm:pb-24">
         {config.showBackHome && (
           <div className="mb-6">
             <AppLink
