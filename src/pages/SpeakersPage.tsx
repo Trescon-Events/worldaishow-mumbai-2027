@@ -47,30 +47,6 @@ export const SpeakersPage: React.FC = () => {
 
       <section id="lineup" className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-          {/* Mumbai 2027 Speaker Intake Banner */}
-          <ScrollReveal y={24} className="mb-14">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[10px] border border-[#F4C542]/45 bg-gradient-to-r from-[#061D4A] via-[#07142C] to-[#030814] p-7 sm:p-9 text-white shadow-[0_24px_56px_rgba(7,18,36,0.18)] lg:flex-row lg:items-center">
-              <div className="max-w-[740px]">
-                <span className="inline-flex items-center gap-2 rounded-[4px] bg-[#F4C542] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#071224]">
-                  Mumbai 2027 Speaker Intake · Unannounced Slots Open
-                </span>
-                <h2 className="mt-3.5 font-display text-[22px] sm:text-[26px] font-bold leading-snug text-white">
-                  If you have scaled AI in production, we want you on the stage
-                </h2>
-                <p className="mt-2 text-[14.5px] sm:text-[15px] leading-relaxed text-[#C2D0E3]">
-                  Mumbai 2027 speaker announcements release in waves following steering committee review. Apply to join the 45+ enterprise speakers below, or browse past speakers from the global World AI Show series.
-                </p>
-              </div>
-              <AppLink
-                to="/speaker-enquiry"
-                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_12px_28px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364]"
-              >
-                <span>Apply to Speak</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </AppLink>
-            </div>
-          </ScrollReveal>
-
           {/* Search & Header Bar */}
           <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-[#DCE4EE] pb-6 md:flex-row md:items-end">
             <div>
