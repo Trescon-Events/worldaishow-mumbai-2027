@@ -237,9 +237,9 @@ export const SpeakersSection: React.FC = () => {
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onMouseLeave={() => setHoveredRel(null)}
-            className="mt-12 sm:mt-14 select-none cursor-grab active:cursor-grabbing"
+            className="mt-7 sm:mt-12 select-none cursor-grab active:cursor-grabbing"
           >
-          <div className="flex min-h-[280px] sm:min-h-[340px] 2xl:min-h-[364px] items-end justify-center gap-2.5 sm:gap-4 lg:gap-3 2xl:gap-3.5">
+          <div className="flex min-h-[184px] sm:min-h-[340px] 2xl:min-h-[364px] items-end justify-center gap-2.5 sm:gap-4 lg:gap-3 2xl:gap-3.5">
             {offsets.map((rel) => {
               const idx = (activeIndex + rel + total) % total;
               const speaker = PAST_SPEAKERS[idx];
