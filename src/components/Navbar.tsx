@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
-import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
+import { SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { buildBrowserUrl, useRouter } from '../router/Router';
 
@@ -372,10 +372,10 @@ export const Navbar: React.FC = () => {
                         <div
                           onMouseEnter={() => openMenu(item.label)}
                           onMouseLeave={scheduleCloseMenu}
-                          className={`absolute left-0 top-full z-50 pt-2 transition-all duration-150 ${
+                          className={`absolute left-0 top-full pt-2 transition-opacity duration-100 ${
                             isMenuOpen
-                              ? 'visible pointer-events-auto translate-y-0 opacity-100'
-                              : 'invisible pointer-events-none -translate-y-1 opacity-0'
+                              ? 'visible pointer-events-auto z-50 opacity-100'
+                              : 'invisible pointer-events-none z-40 opacity-0'
                           }`}
                         >
                           <div className="min-w-[218px] overflow-hidden rounded-[6px] border border-white/14 bg-[#061124]/98 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
@@ -411,7 +411,7 @@ export const Navbar: React.FC = () => {
             {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Primary) */}
             <div className="flex items-center gap-2 sm:gap-2.5">
               <a
-                href={OFFICIAL_LINKS.delegate}
+                href={buildBrowserUrl('/attend/delegate')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/attend/delegate');
@@ -422,7 +422,7 @@ export const Navbar: React.FC = () => {
               </a>
 
               <a
-                href={OFFICIAL_LINKS.sponsor}
+                href={buildBrowserUrl('/sponsorship-enquiry')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/sponsorship-enquiry');
@@ -488,43 +488,55 @@ export const Navbar: React.FC = () => {
 
                   return (
                     <li key={item.label} className="py-1">
-                      <div className="flex min-h-[50px] items-center justify-between">
-                        <a
-                          href={item.route}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleNavClick(item);
-                          }}
-                          className="flex-1 font-display text-[18px] font-semibold text-[#F4F7FB] transition-colors hover:text-[#F4C542]"
+                      {dropdownItems ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedMobileGroup(isExpanded ? null : item.label)
+                          }
+                          aria-expanded={isExpanded}
+                          className="flex min-h-[50px] w-full items-center justify-between text-left cursor-pointer"
                         >
-                          {item.label}
-                        </a>
-                        {dropdownItems ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedMobileGroup(isExpanded ? null : item.label)
-                            }
-                            aria-label={`Expand ${item.label} pages`}
-                            aria-expanded={isExpanded}
-                            className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/14 text-[#9FB0C9] hover:border-[#F4C542] hover:text-[#F4C542]"
+                          <span
+                            className={`font-display text-[18px] font-semibold transition-colors ${
+                              isExpanded ? 'text-[#F4C542]' : 'text-[#F4F7FB]'
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                          <span
+                            className={`flex h-9 w-9 items-center justify-center rounded-[4px] border transition-colors ${
+                              isExpanded
+                                ? 'border-[#F4C542] text-[#F4C542]'
+                                : 'border-white/14 text-[#9FB0C9]'
+                            }`}
                           >
                             <ChevronDown
                               className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
                               aria-hidden="true"
                             />
-                          </button>
-                        ) : (
+                          </span>
+                        </button>
+                      ) : (
+                        <a
+                          href={buildBrowserUrl(item.route)}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavClick(item);
+                          }}
+                          className="flex min-h-[50px] items-center justify-between font-display text-[18px] font-semibold text-[#F4F7FB] transition-colors hover:text-[#F4C542]"
+                        >
+                          <span>{item.label}</span>
                           <ArrowUpRight className="h-4 w-4 text-[#7E92AE]" aria-hidden="true" />
-                        )}
-                      </div>
+                        </a>
+                      )}
 
                       {dropdownItems && isExpanded && (
                         <ul className="mb-3 ml-2 space-y-1 border-l border-white/12 pl-3">
                           {dropdownItems.map((sub) => (
                             <li key={sub.to}>
                               <a
-                                href={sub.to}
+                                href={buildBrowserUrl(sub.to)}
                                 onClick={(e) => {
                                   e.preventDefault();
                                   handleSubRouteClick(sub.to);
@@ -549,7 +561,7 @@ export const Navbar: React.FC = () => {
 
             <div className="border-t border-white/10 bg-[#061124] p-5 space-y-2.5">
               <a
-                href="/sponsorship-enquiry"
+                href={buildBrowserUrl('/sponsorship-enquiry')}
                 onClick={(e) => {
                   e.preventDefault();
                   handleSubRouteClick('/sponsorship-enquiry');
@@ -560,7 +572,7 @@ export const Navbar: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="/attend/delegate"
+                href={buildBrowserUrl('/attend/delegate')}
                 onClick={(e) => {
                   e.preventDefault();
                   handleSubRouteClick('/attend/delegate');
