@@ -74,7 +74,7 @@ export const TicketsSection: React.FC = () => {
                     Delegate Pass
                   </h3>
                   <p className="mt-3 sm:mt-3.5 max-w-[46ch] text-[14.5px] sm:text-[15.5px] leading-[1.62] text-[#3B4657]">
-                    By invitation and qualification, for senior leaders with an active mandate to deploy enterprise AI.
+                    By qualification, for senior leaders with an active mandate to deploy enterprise AI.
                   </p>
                 </div>
 
