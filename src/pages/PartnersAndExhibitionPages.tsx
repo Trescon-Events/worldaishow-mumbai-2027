@@ -80,7 +80,7 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
                   : 'text-[#3D4F69] hover:text-[#071224]'
               }`}
             >
-              Past Sponsors &amp; Exhibitors ({INDIA_PAST_SPONSORS_FULL.length})
+              Sponsors &amp; Exhibitors
             </button>
             <button
               type="button"
@@ -93,7 +93,7 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
                   : 'text-[#3D4F69] hover:text-[#071224]'
               }`}
             >
-              Past Government, Association &amp; Media Partners
+              Government, Association &amp; Media Partners
             </button>
           </div>
         </div>
