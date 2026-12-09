@@ -118,8 +118,8 @@ export const AgendaOverviewPage: React.FC = () => {
             <span className="text-[#D49B00]">technology demonstrations</span>
           </>
         }
-        imageSrc="/images/agenda/Mumbai-agenda-about.jpg"
-        imageAlt="Executives networking at World AI Show"
+        imageSrc="/images/agenda/Mumbai-agenda-operational-ownership.jpg"
+        imageAlt="Keynote presentation on enterprise AI transformation at World AI Show"
         ctaLabel="Explore 2-Day Schedule"
         ctaHref="/agenda/agenda"
         theme="white"
