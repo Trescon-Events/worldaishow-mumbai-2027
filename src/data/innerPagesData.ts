@@ -85,7 +85,7 @@ export const DELEGATE_GATEWAY_CARDS: InnerCardItem[] = [
   },
   {
     title: 'Target Audience Qualification',
-    text: 'Curated exclusively for CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, and Transformation Heads holding an active mandate to deploy enterprise AI.',
+    text: 'Curated exclusively for CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers holding an active mandate to deploy enterprise AI.',
     icon: '/images/Attend/gateway/speaker-materials-and-insights.svg',
   },
   {

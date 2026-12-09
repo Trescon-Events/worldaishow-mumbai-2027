@@ -142,7 +142,7 @@ export const AttendOverviewPage: React.FC = () => {
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
-                      Target Audience: CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads
+                      Target Audience: CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
@@ -252,7 +252,7 @@ export const AttendDelegatePage: React.FC = () => {
         theme="white"
       >
         <p>
-          <strong className="text-[#071224]">Target Audience:</strong> CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads.
+          <strong className="text-[#071224]">Target Audience:</strong> CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers.
         </p>
         <p>
           <strong className="text-[#071224]">Inclusions:</strong> 2-day plenary access, executive case studies, and VIP networking lounges.
