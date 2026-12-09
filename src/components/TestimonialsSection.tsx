@@ -259,7 +259,7 @@ export const TestimonialsSection: React.FC = () => {
                     return (
                       <div
                         key={idx}
-                        className="group relative h-[120px] sm:h-[126px] overflow-hidden bg-white transition-colors duration-300 hover:bg-[#FAFBFD]"
+                        className="group relative h-[120px] sm:h-[126px] overflow-hidden bg-white"
                         title={partner.name}
                       >
                         <AnimatePresence initial={false} mode="sync">

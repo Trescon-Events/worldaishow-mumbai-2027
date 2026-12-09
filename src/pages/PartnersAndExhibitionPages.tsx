@@ -26,7 +26,7 @@ const PartnerLogoTile: React.FC<{ item: PartnerLogoItem }> = ({ item }) => {
   return (
     <div
       title={item.name}
-      className="group flex h-[110px] sm:h-[124px] items-center justify-center overflow-hidden bg-white p-1.5 sm:p-3 transition-colors hover:bg-[#FAFBFD]"
+      className="group flex h-[110px] sm:h-[124px] items-center justify-center overflow-hidden bg-white p-1.5 sm:p-3"
     >
       <SmartImage
         src={item.logo}
