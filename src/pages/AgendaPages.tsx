@@ -128,7 +128,7 @@ export const AgendaOverviewPage: React.FC = () => {
           World AI Show: The Enterprise Edition | Mumbai 2027 is a two-day executive conference for 300+ CIOs, CTOs, Chief AI Officers, CDOs, CISOs, COOs, and enterprise transformation leaders turning AI pilots into governed, measurable enterprise performance.
         </p>
         <p>
-          As Edition 1 of the World AI Show Series in India, the programme is built around five operational decisions that every cross-functional enterprise buying group must resolve across strategy, production workflow redesign, agentic autonomy, data context, and proportionate trust.
+          World AI Show: Government &amp; Enterprise Edition brings together the cross-functional leaders who own the technology infrastructure, systems, adoption workflows, governance and investments needed to move AI beyond experimentation, scale enterprise-wide adoption and deliver measurable business outcomes.
         </p>
       </InnerSplitSection>
 

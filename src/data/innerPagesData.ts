@@ -246,7 +246,7 @@ export const AGENDA_FORMATS = [
   {
     title: 'Plenary Keynotes & Panels',
     text: 'CIOs, CAIOs, CTOs, CDOs, CISOs, and COOs dissecting what changes between AI pilot and production, the AI-ready enterprise stack, and accountable agentic autonomy.',
-    image: '/images/agenda/panel-discussion.webp',
+    image: '/images/agenda/Mumbai-panel-discussion.jpg',
   },
   {
     title: '30-Minute Partner Thought Leadership',
