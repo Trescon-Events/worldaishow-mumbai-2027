@@ -74,6 +74,18 @@ export const AttendOverviewPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Key Focus Areas */}
+      <NumberedFeatureGrid
+        heading={
+          <>
+            The Key Focus Areas of <span className="text-[#D49B00]">This Event</span>
+          </>
+        }
+        items={ATTEND_VALUE_CARDS}
+        columns={3}
+        theme="offwhite"
+      />
+
       {/* Your Access Pathway — Executive Credential Card */}
       <section id="pass-matrix" className="border-b border-white/10 bg-[#0B101B] py-16 sm:py-20 lg:py-24 text-white">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
@@ -170,18 +182,6 @@ export const AttendOverviewPage: React.FC = () => {
           </ScrollReveal>
         </div>
       </section>
-
-      {/* Key Focus Areas */}
-      <NumberedFeatureGrid
-        heading={
-          <>
-            The Key Focus Areas of <span className="text-[#D49B00]">This Event</span>
-          </>
-        }
-        items={ATTEND_VALUE_CARDS}
-        columns={3}
-        theme="offwhite"
-      />
 
       <InnerClosingCta />
     </div>
