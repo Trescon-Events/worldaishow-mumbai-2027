@@ -537,18 +537,6 @@ export const AgendaVisionPage: React.FC = () => {
               })}
             </div>
           </div>
-
-          {/* Deloitte Research Blockquote */}
-          <ScrollReveal y={26} delay={0.08} className="mt-10">
-            <blockquote className="rounded-[10px] border border-[#F4C542]/45 bg-gradient-to-br from-[#0D2145] via-[#07142C] to-[#030814] px-6 py-9 sm:px-12 sm:py-11 text-center text-white shadow-[0_24px_60px_rgba(7,18,36,0.18)]">
-              <p className="mx-auto max-w-[820px] font-display text-[20px] sm:text-[25px] font-bold leading-[1.45] tracking-[-0.015em]">
-                &ldquo;Nearly 97% expect AI to improve productivity; about 73% already track productivity using expanded or comprehensive KPIs.&rdquo;
-              </p>
-              <cite className="mt-4 block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#F4C542] not-italic">
-                — SOURCE: DELOITTE, STATE OF AI IN THE ENTERPRISE: INDIA INSIGHTS
-              </cite>
-            </blockquote>
-          </ScrollReveal>
         </div>
       </section>
 
