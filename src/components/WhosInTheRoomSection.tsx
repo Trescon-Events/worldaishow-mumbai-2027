@@ -67,7 +67,7 @@ export const WhosInTheRoomSection: React.FC = () => {
                 buying unit.
               </span>
             </h2>
-            <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[#3D4F69]">
+            <p className="mt-3 text-[15.5px] leading-relaxed text-[#3D4F69] xl:whitespace-nowrap">
               300+ qualified enterprise technology, data, operations, and risk leaders convening across 2 Days in Mumbai.
             </p>
           </div>
