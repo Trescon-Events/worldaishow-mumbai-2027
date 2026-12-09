@@ -299,6 +299,13 @@ export const AIMatchmakingPage: React.FC = () => {
 /* ================= 3. /networking/attendee-app ================= */
 
 export const AttendeeAppPage: React.FC = () => {
+  const [hoveredRole, setHoveredRole] = useState<'attendees' | 'sponsors' | null>(null);
+
+  const attendeesHighlighted = hoveredRole === 'attendees';
+  const sponsorsHighlighted = hoveredRole === 'sponsors';
+  const attendeesDark = attendeesHighlighted;
+  const sponsorsDark = hoveredRole !== 'attendees';
+
   const attendeeItems = [
     {
       icon: '/icons/attendee-app/calendar-lines-pen.webp',
@@ -404,73 +411,230 @@ export const AttendeeAppPage: React.FC = () => {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
-            <ScrollReveal y={26}>
-              <div className="h-full rounded-[12px] border border-[#DCE4EE] bg-white p-7 sm:p-10 shadow-[0_16px_42px_rgba(7,18,36,0.06)]">
-                <span className="inline-flex items-center gap-2 rounded-[4px] bg-[#F4C542] px-3.5 py-1.5 text-[12px] font-bold text-[#071224]">
-                  <img src={assetUrl('/images/networking/Icon.webp')} alt="" className="h-3.5 w-3.5 object-contain" />
-                  <span>For Attendees</span>
-                </span>
-                <h3 className="mt-5 font-display text-[26px] font-bold text-[#071224]">
-                  Make every hour count
-                </h3>
-                <div className="mt-7 space-y-6">
-                  {attendeeItems.map((item) => (
-                    <div key={item.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-[#D2E4F8] bg-[#EBF5FE]">
-                        <img
-                          src={assetUrl(item.icon)}
-                          alt=""
-                          className="h-5 w-5 object-contain brightness-0 opacity-80"
-                        />
+          <div
+            className="grid grid-cols-1 gap-7 lg:grid-cols-2"
+            onMouseLeave={() => setHoveredRole(null)}
+          >
+            <ScrollReveal y={26} className="h-full">
+              <div
+                tabIndex={0}
+                onMouseEnter={() => setHoveredRole('attendees')}
+                onFocus={() => setHoveredRole('attendees')}
+                onBlur={() => setHoveredRole(null)}
+                onClick={() =>
+                  setHoveredRole((prev) => (prev === 'attendees' ? null : 'attendees'))
+                }
+                className={`group/role relative h-full overflow-hidden rounded-[12px] border p-7 sm:p-10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F4C542] focus-visible:outline-offset-2 ${
+                  attendeesHighlighted
+                    ? '-translate-y-1.5 border-[#F4C542] bg-[#071224] text-white ring-2 ring-[#F4C542]/35 shadow-[0_28px_64px_rgba(7,18,36,0.28),0_0_0_1px_rgba(244,197,66,0.3)]'
+                    : sponsorsHighlighted
+                      ? 'border-[#DCE4EE] bg-white text-[#071224] opacity-85 shadow-[0_12px_32px_rgba(7,18,36,0.05)]'
+                      : 'border-[#DCE4EE] bg-white text-[#071224] shadow-[0_16px_42px_rgba(7,18,36,0.06)]'
+                }`}
+              >
+                {/* Top Executive Gold Highlight Bar */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3.5px] bg-gradient-to-r from-[#F4C542] via-[#FFE082] to-[#0091F0] transition-all duration-300 ${
+                    attendeesHighlighted ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                  }`}
+                />
+                {/* Ambient Executive Gold Glow */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                    attendeesHighlighted ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(620px circle at 12% 0%, rgba(244, 197, 66, 0.16), transparent 56%)',
+                  }}
+                />
+
+                <div className="relative z-10">
+                  <span
+                    className={`inline-flex items-center gap-2 rounded-[4px] px-3.5 py-1.5 text-[12px] font-bold transition-all duration-300 ${
+                      attendeesHighlighted
+                        ? 'bg-[#F4C542] text-[#071224] shadow-[0_0_20px_rgba(244,197,66,0.35)]'
+                        : 'bg-[#F4C542] text-[#071224]'
+                    }`}
+                  >
+                    <img
+                      src={assetUrl('/images/networking/Icon.webp')}
+                      alt=""
+                      className="h-3.5 w-3.5 object-contain"
+                    />
+                    <span>For Attendees</span>
+                  </span>
+                  <h3
+                    className={`mt-5 font-display text-[26px] font-bold transition-colors duration-300 ${
+                      attendeesDark ? 'text-white' : 'text-[#071224]'
+                    }`}
+                  >
+                    Make every hour count
+                  </h3>
+                  <div className="mt-6 space-y-3">
+                    {attendeeItems.map((item) => (
+                      <div
+                        key={item.title}
+                        className={`-mx-3 flex items-start gap-4 rounded-[8px] px-3 py-2.5 transition-colors duration-200 ${
+                          attendeesDark
+                            ? 'hover:bg-white/[0.06]'
+                            : 'hover:bg-[#F2F7FC]'
+                        }`}
+                      >
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border transition-all duration-300 ${
+                            attendeesDark
+                              ? 'border-[#F4C542]/55 bg-[#F4C542]/20 shadow-[0_0_16px_rgba(244,197,66,0.18)]'
+                              : 'border-[#D2E4F8] bg-[#EBF5FE]'
+                          }`}
+                        >
+                          <img
+                            src={assetUrl(item.icon)}
+                            alt=""
+                            className={`h-5 w-5 object-contain transition-all duration-300 ${
+                              attendeesDark
+                                ? 'brightness-0 invert opacity-95'
+                                : 'brightness-0 opacity-80'
+                            }`}
+                          />
+                        </div>
+                        <div>
+                          <h4
+                            className={`font-display text-[16px] font-bold transition-colors duration-300 ${
+                              attendeesDark ? 'text-white' : 'text-[#071224]'
+                            }`}
+                          >
+                            {item.title}
+                          </h4>
+                          <p
+                            className={`mt-1 text-[14px] leading-relaxed transition-colors duration-300 ${
+                              attendeesDark ? 'text-[#B8CAE0]' : 'text-[#475569]'
+                            }`}
+                          >
+                            {item.desc}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-display text-[16px] font-bold text-[#071224]">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 text-[14px] leading-relaxed text-[#475569]">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal y={26} delay={0.08}>
-              <div className="h-full rounded-[12px] border border-[#071224]/15 bg-[#071224] p-7 sm:p-10 text-white shadow-[0_20px_50px_rgba(7,18,36,0.18)]">
-                <span className="inline-flex items-center gap-2 rounded-[4px] bg-white/12 px-3.5 py-1.5 text-[12px] font-bold text-[#F4C542]">
-                  <img
-                    src={assetUrl('/icons/attendee-app/exhibitor.webp')}
-                    alt=""
-                    className="h-3.5 w-3.5 object-contain brightness-0 invert"
-                  />
-                  <span>For Sponsors &amp; Exhibitors</span>
-                </span>
-                <h3 className="mt-5 font-display text-[26px] font-bold text-white">
-                  Turn visibility into pipeline
-                </h3>
-                <div className="mt-7 space-y-6">
-                  {sponsorItems.map((item) => (
-                    <div key={item.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-[#F4C542]/35 bg-[#F4C542]/14">
-                        <img
-                          src={assetUrl(item.icon)}
-                          alt=""
-                          className="h-5 w-5 object-contain brightness-0 invert opacity-95"
-                        />
+            <ScrollReveal y={26} delay={0.08} className="h-full">
+              <div
+                tabIndex={0}
+                onMouseEnter={() => setHoveredRole('sponsors')}
+                onFocus={() => setHoveredRole('sponsors')}
+                onBlur={() => setHoveredRole(null)}
+                onClick={() =>
+                  setHoveredRole((prev) => (prev === 'sponsors' ? null : 'sponsors'))
+                }
+                className={`group/role relative h-full overflow-hidden rounded-[12px] border p-7 sm:p-10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F4C542] focus-visible:outline-offset-2 ${
+                  sponsorsHighlighted
+                    ? '-translate-y-1.5 border-[#F4C542] bg-[#071224] text-white ring-2 ring-[#F4C542]/35 shadow-[0_28px_64px_rgba(7,18,36,0.28),0_0_0_1px_rgba(244,197,66,0.3)]'
+                    : attendeesHighlighted
+                      ? 'border-[#DCE4EE] bg-white text-[#071224] opacity-85 shadow-[0_12px_32px_rgba(7,18,36,0.05)]'
+                      : 'border-[#071224]/15 bg-[#071224] text-white shadow-[0_20px_50px_rgba(7,18,36,0.18)]'
+                }`}
+              >
+                {/* Top Executive Gold Highlight Bar */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3.5px] bg-gradient-to-r from-[#F4C542] via-[#FFE082] to-[#0091F0] transition-all duration-300 ${
+                    sponsorsHighlighted ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                  }`}
+                />
+                {/* Ambient Executive Gold Glow */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                    sponsorsHighlighted ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(620px circle at 12% 0%, rgba(244, 197, 66, 0.16), transparent 56%)',
+                  }}
+                />
+
+                <div className="relative z-10">
+                  <span
+                    className={`inline-flex items-center gap-2 rounded-[4px] px-3.5 py-1.5 text-[12px] font-bold transition-all duration-300 ${
+                      sponsorsHighlighted
+                        ? 'bg-[#F4C542] text-[#071224] shadow-[0_0_20px_rgba(244,197,66,0.35)]'
+                        : sponsorsDark
+                          ? 'bg-white/12 text-[#F4C542]'
+                          : 'border border-[#071224]/15 bg-[#071224]/8 text-[#071224]'
+                    }`}
+                  >
+                    <img
+                      src={assetUrl('/icons/attendee-app/exhibitor.webp')}
+                      alt=""
+                      className={`h-3.5 w-3.5 object-contain transition-all duration-300 ${
+                        sponsorsHighlighted || !sponsorsDark
+                          ? 'brightness-0'
+                          : 'brightness-0 invert'
+                      }`}
+                    />
+                    <span>For Sponsors &amp; Exhibitors</span>
+                  </span>
+                  <h3
+                    className={`mt-5 font-display text-[26px] font-bold transition-colors duration-300 ${
+                      sponsorsDark ? 'text-white' : 'text-[#071224]'
+                    }`}
+                  >
+                    Turn visibility into pipeline
+                  </h3>
+                  <div className="mt-6 space-y-3">
+                    {sponsorItems.map((item) => (
+                      <div
+                        key={item.title}
+                        className={`-mx-3 flex items-start gap-4 rounded-[8px] px-3 py-2.5 transition-colors duration-200 ${
+                          sponsorsDark
+                            ? 'hover:bg-white/[0.06]'
+                            : 'hover:bg-[#F2F7FC]'
+                        }`}
+                      >
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border transition-all duration-300 ${
+                            sponsorsHighlighted
+                              ? 'border-[#F4C542]/60 bg-[#F4C542]/24 shadow-[0_0_16px_rgba(244,197,66,0.22)]'
+                              : sponsorsDark
+                                ? 'border-[#F4C542]/35 bg-[#F4C542]/14'
+                                : 'border-[#D2E4F8] bg-[#EBF5FE]'
+                          }`}
+                        >
+                          <img
+                            src={assetUrl(item.icon)}
+                            alt=""
+                            className={`h-5 w-5 object-contain transition-all duration-300 ${
+                              sponsorsDark
+                                ? 'brightness-0 invert opacity-95'
+                                : 'brightness-0 opacity-80'
+                            }`}
+                          />
+                        </div>
+                        <div>
+                          <h4
+                            className={`font-display text-[16px] font-bold transition-colors duration-300 ${
+                              sponsorsDark ? 'text-white' : 'text-[#071224]'
+                            }`}
+                          >
+                            {item.title}
+                          </h4>
+                          <p
+                            className={`mt-1 text-[14px] leading-relaxed transition-colors duration-300 ${
+                              sponsorsDark ? 'text-[#B8CAE0]' : 'text-[#475569]'
+                            }`}
+                          >
+                            {item.desc}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-display text-[16px] font-bold text-white">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 text-[14px] leading-relaxed text-[#B8CAE0]">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
