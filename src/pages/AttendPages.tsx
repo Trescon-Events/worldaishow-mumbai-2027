@@ -43,7 +43,7 @@ export const AttendOverviewPage: React.FC = () => {
       <SubNavBar items={ATTEND_SUBNAV} />
 
       {/* The Scale — Swiss 4-Column Counter Ledger */}
-      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#E2E8F0] bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={22} className="mb-10 text-center">
             <h2 className="type-h2 text-[#071224]">
@@ -115,7 +115,7 @@ export const AttendOverviewPage: React.FC = () => {
       {/* Your Access Pathway — Light Corporate Executive Credential Card */}
       <section
         id="pass-matrix"
-        className="border-y border-[#DCE4EE] bg-[#F1F6FC] py-14 sm:py-16 lg:py-20 text-[#071224]"
+        className="border-y border-[#DCE4EE] bg-[#F1F6FC] py-9 sm:py-11 lg:py-12 text-[#071224]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-10 text-center">
@@ -195,7 +195,7 @@ export const AttendOverviewPage: React.FC = () => {
       </section>
 
       {/* Previous Edition Video Showcase */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
+      <section className="bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-10 text-center">
             <h2 className="type-h2 mx-auto max-w-[820px] text-[#071224]">

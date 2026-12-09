@@ -206,7 +206,7 @@ export const InnerSplitSection: React.FC<InnerSplitSectionProps> = ({
         : 'border-t border-[#E2E8F0] bg-white text-[#071224]';
 
   return (
-    <section id={id} className={`relative overflow-hidden py-16 sm:py-20 lg:py-24 ${bgClass}`}>
+    <section id={id} className={`relative overflow-hidden py-10 sm:py-12 lg:py-14 ${bgClass}`}>
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Copy Column */}
@@ -302,7 +302,7 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
       : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
   return (
-    <section id={id} className={`relative overflow-hidden py-16 sm:py-20 lg:py-24 ${bgClass}`}>
+    <section id={id} className={`relative overflow-hidden py-10 sm:py-12 lg:py-14 ${bgClass}`}>
       {theme === 'offwhite' && (
         <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden" aria-hidden="true">
           <AnimatedVortex
@@ -417,7 +417,7 @@ export const InnerClosingCta: React.FC<InnerClosingCtaProps> = ({
   seriesLabel = 'Organised by Trescon',
 }) => {
   return (
-    <section className="relative overflow-hidden border-t border-[#DCE4EE] bg-[#F4F7FB] py-14 sm:py-16 lg:py-20 text-[#071224]">
+    <section className="relative overflow-hidden border-t border-[#DCE4EE] bg-[#F4F7FB] py-9 sm:py-11 lg:py-12 text-[#071224]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={24}>
           <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_12px_36px_rgba(7,18,36,0.05)]">

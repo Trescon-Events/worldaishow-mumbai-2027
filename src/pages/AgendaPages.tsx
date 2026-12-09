@@ -26,7 +26,7 @@ import { assetUrl } from '../utils/assetUrl';
 /* ================= SHARED FIVE PILLARS EDITORIAL GRID ================= */
 
 const FivePillarsEditorialBand: React.FC = () => (
-  <section className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+  <section className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
     <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
       <ScrollReveal y={24} className="mb-12 text-center">
         <span className="mb-2.5 inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
@@ -133,7 +133,7 @@ export const AgendaOverviewPage: React.FC = () => {
       </InnerSplitSection>
 
       {/* Formats Driving Execution */}
-      <section className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
             <h2 className="type-h2 text-[#071224]">
@@ -253,7 +253,7 @@ export const AgendaSchedulePage: React.FC = () => {
       />
       <SubNavBar items={AGENDA_SUBNAV} />
 
-      <section id="agenda-timeline" className="bg-[#F7F8FA] py-14 sm:py-18 lg:py-20">
+      <section id="agenda-timeline" className="bg-[#F7F8FA] py-9 sm:py-11 lg:py-12">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={22} className="mb-10 text-center">
             <h2 className="type-h2 text-[#071224]">
@@ -485,7 +485,7 @@ export const AgendaVisionPage: React.FC = () => {
       />
       <SubNavBar items={AGENDA_SUBNAV} />
 
-      <section id="the-2030-vision" className="bg-white py-16 sm:py-20 lg:py-24">
+      <section id="the-2030-vision" className="bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Left Image */}
@@ -578,7 +578,7 @@ export const AgendaThemesPage: React.FC = () => {
       <FivePillarsEditorialBand />
 
       {/* Commercial Partnership Prospectus Callout */}
-      <section className="border-t border-[#E2E8F0] bg-white py-14 sm:py-16">
+      <section className="border-t border-[#E2E8F0] bg-white py-9 sm:py-10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24}>
             <div className="flex flex-col items-start justify-between gap-6 rounded-[10px] border border-[#DCE4EE] bg-[#E2F2FE] p-7 sm:p-10 lg:flex-row lg:items-center">
@@ -629,7 +629,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
       <SubNavBar items={AGENDA_SUBNAV} />
 
       {/* Take the Stage Section */}
-      <section id="call-for-speakers" className="bg-white py-16 sm:py-20 lg:py-24">
+      <section id="call-for-speakers" className="bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
             <h2 className="type-h2 text-[#071224]">
@@ -722,7 +722,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
       </section>
 
       {/* Growing Alumni of Enterprise Speakers Band */}
-      <section className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-16 sm:py-20 lg:py-24 text-white">
+      <section className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-10 sm:py-12 lg:py-14 text-white">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <AnimatedVortex
             theme="dark"

@@ -54,7 +54,7 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
   const mediaPartners = useMemo(() => getArchivedMediaPartners(), []);
 
   return (
-    <section id="sponsors" className="border-t border-[#D2EAFC] bg-[#EBF6FE] py-16 sm:py-20 lg:py-24">
+    <section id="sponsors" className="border-t border-[#D2EAFC] bg-[#EBF6FE] py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={22} className="mb-10 text-center">
           <h2 className="type-h2 text-[#071224]">
@@ -149,7 +149,7 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
 const PartnerShowcaseBand: React.FC = () => (
   <>
     {/* Split Showcase Intro */}
-    <section id="showcase-benefits" className="border-t border-[#E2E8F0] bg-white py-16 sm:py-20 lg:py-24">
+    <section id="showcase-benefits" className="border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <ScrollReveal y={26} className="lg:col-span-6">
@@ -190,7 +190,7 @@ const PartnerShowcaseBand: React.FC = () => (
     />
 
     {/* Commercial Presence CTA Banner — Light Corporate UI */}
-    <section className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-14 sm:py-16 lg:py-20 text-[#071224]">
+    <section className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-9 sm:py-11 lg:py-12 text-[#071224]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={24}>
           <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_12px_36px_rgba(7,18,36,0.05)]">
@@ -291,7 +291,7 @@ export const ExhibitionPage: React.FC = () => (
     <SubNavBar items={PARTNERS_SUBNAV} />
 
     {/* Standardized Booth Footprints & Spaces — Light Corporate Grid */}
-    <section className="border-b border-[#DCE4EE] bg-white py-14 sm:py-18 lg:py-20 text-[#071224]">
+    <section className="border-b border-[#DCE4EE] bg-white py-9 sm:py-11 lg:py-12 text-[#071224]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={24} className="mb-10 text-center">
           <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">

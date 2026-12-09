@@ -159,7 +159,7 @@ export const TestimonialsSection: React.FC = () => {
       className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE]"
     >
       {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-16 lg:pb-20">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">
         {/* Section Heading for Past Series Sponsors & Partners */}
         <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
           <h2 className="type-h2 text-[#071224]">
@@ -322,7 +322,7 @@ export const TestimonialsSection: React.FC = () => {
           if (e.key === 'ArrowLeft') handleStep('prev');
           if (e.key === 'ArrowRight') handleStep('next');
         }}
-        className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-10 sm:py-12 lg:py-14"
       >
         {/* Full-Bleed Existing Conference Video Background + Light #EBF6FE Editorial Wash */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">

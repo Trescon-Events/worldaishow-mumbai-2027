@@ -435,8 +435,8 @@ export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
       id={id}
       className={`relative scroll-mt-[60px] overflow-x-clip bg-white ${
         showTopBorder
-          ? 'border-t border-[#E2E8F0] py-14 sm:py-16 lg:py-20'
-          : 'pt-4 sm:pt-5 lg:pt-6 pb-14 sm:pb-16 lg:pb-20'
+          ? 'border-t border-[#E2E8F0] py-9 sm:py-11 lg:py-12'
+          : 'pt-3 sm:pt-4 lg:pt-4 pb-9 sm:pb-11 lg:pb-12'
       }`}
     >
       {/* Editorial Header — Center Aligned Tightly Above Video Stage */}

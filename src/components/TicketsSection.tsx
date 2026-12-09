@@ -19,7 +19,7 @@ export const TicketsSection: React.FC = () => {
   return (
     <section
       id="tickets"
-      className="relative border-t border-white/10 bg-[#0B101B] py-16 sm:py-20 lg:py-24"
+      className="relative border-t border-white/10 bg-[#0B101B] py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">

@@ -45,7 +45,7 @@ export const SpeakersPage: React.FC = () => {
         ]}
       />
 
-      <section id="lineup" className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+      <section id="lineup" className="bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Search & Header Bar */}
           <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-[#DCE4EE] pb-6 md:flex-row md:items-end">
@@ -118,7 +118,7 @@ export const SpeakersPage: React.FC = () => {
       {/* Dual-Card Speakers CTA Section — Light Corporate UI */}
       <section
         id="cta"
-        className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-14 sm:py-16 lg:py-20 text-[#071224]"
+        className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-9 sm:py-11 lg:py-12 text-[#071224]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">

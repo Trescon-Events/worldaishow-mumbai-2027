@@ -42,7 +42,7 @@ export const NetworkingOverviewPage: React.FC = () => {
       <SubNavBar items={NETWORKING_SUBNAV} />
 
       {/* Ways to Connect */}
-      <section id="networking-ways" className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+      <section id="networking-ways" className="bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
             <h2 className="type-h2 text-[#071224]">
@@ -87,7 +87,7 @@ export const NetworkingOverviewPage: React.FC = () => {
       </section>
 
       {/* 300+ Qualified CXOs — Buying Unit & Industries */}
-      <section className="border-t border-[#E2E8F0] bg-white py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Column: Roles */}
@@ -210,7 +210,7 @@ export const AIMatchmakingPage: React.FC = () => {
       </InnerHero>
       <SubNavBar items={NETWORKING_SUBNAV} />
 
-      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+      <section className="bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
             <span className="mb-3 inline-flex rounded-[4px] border border-[#C7E4FA] bg-[#EBF6FE] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0052A8]">
@@ -400,7 +400,7 @@ export const AttendeeAppPage: React.FC = () => {
       </section>
 
       {/* Built for Every Role in the Room */}
-      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+      <section className="bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
             <h2 className="type-h2 text-[#071224]">
@@ -798,7 +798,7 @@ export const PhotoGalleryPage: React.FC = () => {
       <SubNavBar items={NETWORKING_SUBNAV} />
 
       {/* Smart AI. Seamless Experience. */}
-      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+      <section className="bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
             <h2 className="type-h2 text-[#071224]">

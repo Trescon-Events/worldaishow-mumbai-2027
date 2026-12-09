@@ -10,7 +10,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="relative border-t border-[#D8E2EE] bg-[#F6F8FC] py-16 sm:py-20 lg:py-24"
+      className="relative border-t border-[#D8E2EE] bg-[#F6F8FC] py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
