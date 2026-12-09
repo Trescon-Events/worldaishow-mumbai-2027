@@ -115,29 +115,36 @@ export const SpeakersPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Dual-Card Speakers CTA Section */}
-      <section id="cta" className="border-t border-white/10 bg-[#0B101B] py-16 sm:py-20 lg:py-24 text-white">
+      {/* Dual-Card Speakers CTA Section — Light Corporate UI */}
+      <section
+        id="cta"
+        className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-14 sm:py-16 lg:py-20 text-[#071224]"
+      >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
             {/* Card 1: Delegate Pass */}
-            <ScrollReveal y={26}>
-              <article className="flex h-full flex-col justify-between rounded-[12px] border border-[#F4C542]/40 bg-gradient-to-br from-[#0F2142] via-[#071329] to-[#030814] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <ScrollReveal y={24}>
+              <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white p-7 sm:p-9 shadow-[0_12px_34px_rgba(7,18,36,0.05)]">
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#071224] via-[#0091F0] to-[#F4C542]"
+                  aria-hidden="true"
+                />
                 <div>
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#F4C542]">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
                     EXECUTIVE DELEGATE ACCESS
                   </span>
-                  <h2 className="mt-3 font-display text-[26px] sm:text-[34px] font-bold leading-[1.14] tracking-[-0.025em] text-white">
+                  <h2 className="mt-2.5 font-display text-[25px] sm:text-[30px] font-bold leading-[1.16] tracking-[-0.025em] text-[#071224]">
                     Be in the room where{' '}
-                    <span className="text-[#F4C542]">the operating model gets decided</span>
+                    <span className="text-[#D49B00]">the operating model gets decided</span>
                   </h2>
-                  <p className="mt-4 text-[15px] leading-[1.68] text-[#C2D0E3]">
-                    Delegate Pass — by invitation and qualification for senior enterprise technology, data, operations, and risk leaders.
+                  <p className="mt-3.5 text-[15px] leading-[1.68] text-[#475569]">
+                    Delegate Pass — by qualification for senior enterprise technology, data, operations, and risk leaders.
                   </p>
                 </div>
-                <div className="mt-8 border-t border-white/10 pt-6">
+                <div className="mt-7 border-t border-[#E6ECF4] pt-6">
                   <AppLink
                     to="/attend/delegate"
-                    className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#060A12] transition-all hover:bg-[#FAD364]"
+                    className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                   >
                     <span>Book tickets</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -147,24 +154,28 @@ export const SpeakersPage: React.FC = () => {
             </ScrollReveal>
 
             {/* Card 2: Commercial Partnerships */}
-            <ScrollReveal y={26} delay={0.08}>
-              <article className="flex h-full flex-col justify-between rounded-[12px] border border-white/16 bg-gradient-to-br from-[#0B234A] via-[#071530] to-[#030814] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <ScrollReveal y={24} delay={0.08}>
+              <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white p-7 sm:p-9 shadow-[0_12px_34px_rgba(7,18,36,0.05)]">
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0091F0] to-[#F4C542]"
+                  aria-hidden="true"
+                />
                 <div>
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#38BDF8]">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
                     COMMERCIAL PARTNERSHIPS
                   </span>
-                  <h2 className="mt-3 font-display text-[26px] sm:text-[34px] font-bold leading-[1.14] tracking-[-0.025em] text-white">
+                  <h2 className="mt-2.5 font-display text-[25px] sm:text-[30px] font-bold leading-[1.16] tracking-[-0.025em] text-[#071224]">
                     Put your solutions in front of{' '}
-                    <span className="text-[#F4C542]">the cross-functional buying unit</span>
+                    <span className="text-[#D49B00]">the cross-functional buying unit</span>
                   </h2>
-                  <p className="mt-4 text-[15px] leading-[1.68] text-[#C2D0E3]">
+                  <p className="mt-3.5 text-[15px] leading-[1.68] text-[#475569]">
                     Commercial partnerships are structured around standalone stage sessions, standardized exhibition spaces, and curated closed-door CXO boardrooms.
                   </p>
                 </div>
-                <div className="mt-8 border-t border-white/10 pt-6">
+                <div className="mt-7 border-t border-[#E6ECF4] pt-6">
                   <AppLink
                     to="/sponsorship-enquiry"
-                    className="group inline-flex h-12 items-center gap-2 rounded-[4px] border border-[#F4C542] bg-[#F4C542]/10 px-7 text-[14.5px] font-semibold text-[#F4C542] transition-all hover:bg-[#F4C542] hover:text-[#060A12]"
+                    className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-6 text-[14px] font-semibold text-[#071224] transition-all hover:border-[#071224] hover:bg-[#F8FAFC] active:scale-[0.98]"
                   >
                     <span>Enquire for Sponsorship</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

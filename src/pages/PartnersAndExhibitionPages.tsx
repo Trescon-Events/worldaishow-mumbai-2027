@@ -189,31 +189,48 @@ const PartnerShowcaseBand: React.FC = () => (
       theme="offwhite"
     />
 
-    {/* Commercial Presence CTA Banner */}
-    <section className="border-t border-white/10 bg-[#0B101B] py-16 sm:py-20 lg:py-24 text-white">
+    {/* Commercial Presence CTA Banner — Light Corporate UI */}
+    <section className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-14 sm:py-16 lg:py-20 text-[#071224]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <ScrollReveal y={26}>
-          <div className="relative overflow-hidden rounded-[12px] border border-[#F4C542]/40 bg-gradient-to-br from-[#0F2142] via-[#071329] to-[#030814] px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_28px_70px_rgba(0,0,0,0.45)]">
-            <div className="mx-auto max-w-[760px]">
-              <h2 className="type-h2 text-white">
-                Put your solutions in front of{' '}
-                <span className="text-[#F4C542]">the cross-functional buying unit.</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#C2D0E3]">
-                Secure your enterprise presence for Mumbai 2027 (20–21 April 2027 · 2 Days) across Presenting, Powered by, Signature, Gold, Silver, Bronze, VIP Experiences, or Turnkey Exhibitor packages.
-              </p>
+        <ScrollReveal y={24}>
+          <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_12px_36px_rgba(7,18,36,0.05)]">
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#071224] via-[#0091F0] to-[#F4C542]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              aria-hidden="true"
+              style={{
+                background:
+                  'radial-gradient(560px circle at 100% 0%, rgba(0, 145, 240, 0.055), transparent 60%)',
+              }}
+            />
+            <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-12">
+              <div className="lg:col-span-7">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+                  Commercial Partnerships · Mumbai 2027
+                </span>
+                <h2 className="mt-2.5 font-display text-[26px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.14] tracking-[-0.028em] text-[#071224]">
+                  Put your solutions in front of{' '}
+                  <span className="text-[#D49B00]">the cross-functional buying unit.</span>
+                </h2>
+                <p className="mt-3.5 max-w-[58ch] text-[15px] leading-[1.68] text-[#475569]">
+                  Secure your enterprise presence for Mumbai 2027 (20–21 April 2027 · 2 Days) across Presenting, Powered by, Signature, Gold, Silver, Bronze, VIP Experiences, or Turnkey Exhibitor packages.
+                </p>
+              </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
                 <AppLink
                   to="/sponsorship-enquiry"
-                  className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#060A12] transition-all hover:bg-[#FAD364]"
+                  className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                 >
                   <span>Enquire for Sponsorship</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </AppLink>
                 <AppLink
                   to="/attend/sponsor"
-                  className="inline-flex h-12 items-center gap-2 rounded-[4px] border border-white/26 bg-white/[0.06] px-7 text-[14.5px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                  className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-6 text-[14px] font-semibold text-[#071224] transition-colors hover:border-[#071224] hover:bg-[#F8FAFC]"
                 >
                   <span>View Commercial Standards</span>
                 </AppLink>
@@ -273,15 +290,18 @@ export const ExhibitionPage: React.FC = () => (
     />
     <SubNavBar items={PARTNERS_SUBNAV} />
 
-    {/* Standardized Booth Footprints & Spaces */}
-    <section className="border-t border-white/10 bg-[#0B101B] py-16 sm:py-20 text-white">
+    {/* Standardized Booth Footprints & Spaces — Light Corporate Grid */}
+    <section className="border-b border-[#DCE4EE] bg-white py-14 sm:py-18 lg:py-20 text-[#071224]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <ScrollReveal y={24} className="mb-12 text-center">
-          <h2 className="type-h2 text-white">
+        <ScrollReveal y={24} className="mb-10 text-center">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+            Exhibition Floorplan Specifications
+          </span>
+          <h2 className="mt-2 type-h2 text-[#071224]">
             Standardized Booth{' '}
-            <span className="text-[#F4C542]">Footprints &amp; Spaces</span>
+            <span className="text-[#D49B00]">Footprints &amp; Spaces</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[64ch] text-[15.5px] leading-relaxed text-[#C2D0E3]">
+          <p className="mx-auto mt-3 max-w-[64ch] text-[15px] leading-relaxed text-[#475569]">
             360° Panorama Nodes: Main Plenary Stage · Exhibition Arena · VIP Boardroom Lounge.
           </p>
         </ScrollReveal>
@@ -289,15 +309,15 @@ export const ExhibitionPage: React.FC = () => (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXHIBITION_FOOTPRINTS.map((fp, idx) => (
             <ScrollReveal key={fp.title} y={24} delay={idx * 0.06}>
-              <article className="flex h-full flex-col justify-between rounded-[10px] border border-white/14 bg-gradient-to-b from-[#0E1E3A] to-[#061022] p-6 sm:p-7 transition-all hover:-translate-y-1 hover:border-[#F4C542]/65">
+              <article className="flex h-full flex-col justify-between rounded-[10px] border border-[#DCE4EE] bg-[#F8FAFD] p-6 sm:p-7 shadow-[0_8px_24px_rgba(7,18,36,0.04)] transition-all hover:-translate-y-1 hover:border-[#F4C542] hover:bg-white hover:shadow-[0_16px_38px_rgba(7,18,36,0.08)]">
                 <div>
                   <span className="inline-flex rounded-[4px] bg-[#F4C542] px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#071224]">
                     {fp.size}
                   </span>
-                  <h3 className="mt-4 font-display text-[18.5px] font-bold leading-snug text-white">
+                  <h3 className="mt-4 font-display text-[18.5px] font-bold leading-snug text-[#071224]">
                     {fp.title}
                   </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.65] text-[#B8CAE0]">
+                  <p className="mt-2.5 text-[14px] leading-[1.65] text-[#475569]">
                     {fp.desc}
                   </p>
                 </div>

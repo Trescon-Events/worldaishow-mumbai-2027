@@ -112,33 +112,43 @@ export const AttendOverviewPage: React.FC = () => {
         theme="offwhite"
       />
 
-      {/* Your Access Pathway — Executive Credential Card */}
-      <section id="pass-matrix" className="border-b border-white/10 bg-[#0B101B] py-16 sm:py-20 lg:py-24 text-white">
+      {/* Your Access Pathway — Light Corporate Executive Credential Card */}
+      <section
+        id="pass-matrix"
+        className="border-y border-[#DCE4EE] bg-[#F1F6FC] py-14 sm:py-16 lg:py-20 text-[#071224]"
+      >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-          <ScrollReveal y={24} className="mb-12 text-center">
-            <h2 className="type-h2 text-white">
-              Your <span className="text-[#F4C542]">access pathway</span>
+          <ScrollReveal y={24} className="mb-10 text-center">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+              Mumbai 2027 · Executive Credential
+            </span>
+            <h2 className="mt-2 type-h2 text-[#071224]">
+              Your <span className="text-[#D49B00]">access pathway</span>
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal y={28} delay={0.06} className="mx-auto max-w-[820px]">
-            <div className="overflow-hidden rounded-[12px] border border-[#F4C542]/45 bg-[#FAF8F3] text-[#0B1220] shadow-[0_28px_72px_rgba(0,0,0,0.45)]">
-              <div className="border-b border-[#E2DDD2] bg-[#F4C542] px-6 py-3.5 sm:px-9">
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B1220]">
-                  INVITATION &amp; QUALIFICATION · MUMBAI 2027
+          <ScrollReveal y={26} delay={0.05} className="mx-auto max-w-[920px]">
+            <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_40px_rgba(7,18,36,0.06)]">
+              <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#071224] via-[#0091F0] to-[#F4C542]"
+                aria-hidden="true"
+              />
+              <div className="border-b border-[#E6ECF4] bg-[#F8FAFD] px-6 py-3.5 sm:px-9">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+                  QUALIFICATION &amp; ACCESS · MUMBAI 2027
                 </span>
               </div>
               <div className="p-6 sm:p-9 lg:p-10">
-                <h3 className="font-display text-[24px] sm:text-[30px] font-bold leading-tight tracking-[-0.025em] text-[#0B1220]">
+                <h3 className="font-display text-[23px] sm:text-[28px] font-bold leading-tight tracking-[-0.025em] text-[#071224]">
                   Delegate Pass — Only by Invitation and qualification
                 </h3>
-                <p className="mt-4 text-[15.5px] leading-[1.68] text-[#3B4657]">
+                <p className="mt-3.5 text-[15px] leading-[1.68] text-[#475569]">
                   For enterprise technology, operations, and risk leaders. Senior enterprise technology, data, operations, and risk leaders attend by invitation, subject to qualification based on an active mandate to deploy enterprise AI.
                 </p>
 
-                <ul className="mt-6 space-y-3 border-y border-[#E4DFD4] py-6 text-[14.5px] text-[#1E293B]">
+                <ul className="mt-6 space-y-3 border-y border-[#E6ECF4] py-6 text-[14.5px] text-[#1E293B]">
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#071224] text-[#F4C542]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#BFDFF9] bg-[#EBF5FE] text-[#0052A8]">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
@@ -146,7 +156,7 @@ export const AttendOverviewPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#071224] text-[#F4C542]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#BFDFF9] bg-[#EBF5FE] text-[#0052A8]">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
@@ -154,7 +164,7 @@ export const AttendOverviewPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#071224] text-[#F4C542]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#BFDFF9] bg-[#EBF5FE] text-[#0052A8]">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
@@ -163,17 +173,17 @@ export const AttendOverviewPage: React.FC = () => {
                   </li>
                 </ul>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   <AppLink
                     to="/attend/delegate"
-                    className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#071224] px-7 text-[14.5px] font-semibold text-white transition-all hover:bg-[#15284B] active:scale-[0.98]"
+                    className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                   >
                     <span>Book tickets</span>
-                    <ArrowRight className="h-4 w-4 text-[#F4C542] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </AppLink>
                   <AppLink
                     to="/attend/sponsor"
-                    className="inline-flex h-12 items-center gap-2 rounded-[4px] border border-[#0B1220]/25 px-6 text-[14px] font-semibold text-[#0B1220] transition-colors hover:border-[#0B1220] hover:bg-[#0B1220]/5"
+                    className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-6 text-[14px] font-semibold text-[#071224] transition-colors hover:border-[#071224] hover:bg-[#F8FAFC]"
                   >
                     <span>Explore Sponsor Packages</span>
                   </AppLink>
