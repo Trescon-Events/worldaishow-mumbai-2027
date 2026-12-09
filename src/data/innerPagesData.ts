@@ -47,7 +47,6 @@ export const ATTEND_STATS = [
   { value: '45+', label: 'Speakers & Panelists' },
   { value: '5', label: 'Content Pillars' },
   { value: '2 Days', label: 'Executive Conference' },
-  { value: '46', label: 'Global Series Editions' },
 ];
 
 export const ATTEND_VALUE_CARDS: InnerCardItem[] = [

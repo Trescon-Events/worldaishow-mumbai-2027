@@ -42,7 +42,7 @@ export const AttendOverviewPage: React.FC = () => {
       />
       <SubNavBar items={ATTEND_SUBNAV} />
 
-      {/* The Scale — Swiss 5-Column Counter Ledger */}
+      {/* The Scale — Swiss 4-Column Counter Ledger */}
       <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={22} className="mb-10 text-center">
@@ -53,13 +53,11 @@ export const AttendOverviewPage: React.FC = () => {
 
           <ScrollReveal y={26} delay={0.06}>
             <div className="overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px">
-                {ATTEND_STATS.map((stat, idx) => (
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-px">
+                {ATTEND_STATS.map((stat) => (
                   <article
                     key={stat.label}
-                    className={`group relative flex flex-col justify-center bg-white px-5 py-7 text-center transition-colors hover:bg-[#F2F9FF] ${
-                      idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-                    }`}
+                    className="group relative flex flex-col justify-center bg-white px-5 py-7 text-center transition-colors hover:bg-[#F2F9FF]"
                   >
                     <strong className="font-display text-[32px] sm:text-[38px] font-bold leading-none tracking-[-0.03em] text-[#071224] tabular-nums">
                       <AnimatedCounter value={stat.value} />
