@@ -1,3 +1,10 @@
+declare const __APP_BUILD_ID__: string;
+
+const ASSET_CACHE_TAG =
+  typeof __APP_BUILD_ID__ === 'string' && __APP_BUILD_ID__.length > 0
+    ? __APP_BUILD_ID__
+    : '';
+
 function detectMountBase(): string {
   if (import.meta.env.DEV) {
     return import.meta.env.BASE_URL || '/';
@@ -22,5 +29,14 @@ export function assetUrl(path: string): string {
     return path;
   }
   const normalized = path.replace(/^\/mumbai\/enterprise\//i, '/').replace(/^\/+/, '');
-  return `${APP_MOUNT_BASE}${normalized}`;
+  const resolved = `${APP_MOUNT_BASE}${normalized}`;
+  if (
+    !import.meta.env.DEV &&
+    ASSET_CACHE_TAG &&
+    !resolved.includes('?') &&
+    !/\.(mp4|webm|mov|m3u8)$/i.test(resolved)
+  ) {
+    return `${resolved}?v=${ASSET_CACHE_TAG}`;
+  }
+  return resolved;
 }
