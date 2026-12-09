@@ -8,7 +8,11 @@ const PASS_DETAILS = [
   { label: 'Dates', value: '20–21 April 2027 (Two Days)' },
   { label: 'Location', value: 'Mumbai, India' },
   { label: 'Access', value: 'All 5 Content Pillars & Executive Roundtables' },
-  { label: 'Eligibility', value: 'Senior Enterprise Leaders (CIO, CTO, CAIO, CDO, COO, CISO)' },
+  {
+    label: 'Eligibility',
+    value:
+      'CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers.',
+  },
 ];
 
 export const TicketsSection: React.FC = () => {
