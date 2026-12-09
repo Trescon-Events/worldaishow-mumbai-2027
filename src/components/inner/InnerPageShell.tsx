@@ -410,75 +410,114 @@ export const InnerClosingCta: React.FC<InnerClosingCtaProps> = ({
   heading = (
     <>
       Be in the room where{' '}
-      <span className="text-[#F4C542]">the operating model gets decided.</span>
+      <span className="text-[#D49B00]">the operating model gets decided.</span>
     </>
   ),
-  description = 'Apply for a Delegate Pass (by invitation and qualification), enquire about commercial sponsorship, or apply to join the enterprise speakers.',
+  description = 'Apply for a Delegate Pass (by qualification), enquire about commercial sponsorship, or apply to join the enterprise speakers.',
   seriesLabel = 'Organised by Trescon',
 }) => {
   return (
-    <section className="relative overflow-hidden border-t border-white/10 bg-[#0B101B] py-16 sm:py-20 lg:py-24 text-white">
+    <section className="relative overflow-hidden border-t border-[#DCE4EE] bg-[#F4F7FB] py-14 sm:py-16 lg:py-20 text-[#071224]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <ScrollReveal y={28}>
-          <div className="relative overflow-hidden rounded-[12px] border border-[#F4C542]/35 bg-gradient-to-br from-[#0F2142] via-[#071329] to-[#030814] px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_32px_80px_rgba(0,0,0,0.5)]">
+        <ScrollReveal y={24}>
+          <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_12px_36px_rgba(7,18,36,0.05)]">
+            {/* Slim Corporate Top Accent Line */}
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#F4C542] to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#071224] via-[#0091F0] to-[#F4C542]"
               aria-hidden="true"
             />
-            <div className="relative z-10 mx-auto max-w-[780px]">
-              <h2 className="type-h2 text-white">{heading}</h2>
-              {description && (
-                <p className="mx-auto mt-4 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#C2D0E3]">
-                  {description}
-                </p>
-              )}
+            {/* Subtle Atmospheric Daylight Wash */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              aria-hidden="true"
+              style={{
+                background:
+                  'radial-gradient(560px circle at 100% 0%, rgba(0, 145, 240, 0.055), transparent 60%)',
+              }}
+            />
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            {/* Main Asymmetric Editorial Row */}
+            <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-12">
+              <div className="lg:col-span-7">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+                  Mumbai 2027 · Executive Access
+                </span>
+                <h2 className="mt-2.5 font-display text-[26px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.14] tracking-[-0.028em] text-[#071224]">
+                  {heading}
+                </h2>
+                {description && (
+                  <p className="mt-3.5 max-w-[58ch] text-[15px] leading-[1.68] text-[#475569]">
+                    {description}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
                 <AppLink
                   to="/attend/delegate"
-                  className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                  className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                 >
                   <span>Book Tickets</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </AppLink>
                 <AppLink
                   to="/sponsorship-enquiry"
-                  className="group inline-flex h-12 items-center gap-2 rounded-[4px] border border-white/26 bg-white/[0.05] px-7 text-[14.5px] font-semibold text-white transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
+                  className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-6 text-[14px] font-semibold text-[#071224] transition-all hover:border-[#071224] hover:bg-[#F8FAFC] active:scale-[0.98]"
                 >
                   <span>Enquire for Sponsorship</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </AppLink>
               </div>
             </div>
 
-            {/* Event Meta Footer Strip */}
-            <dl className="relative z-10 mx-auto mt-12 grid max-w-[820px] grid-cols-1 gap-6 border-t border-white/12 pt-8 sm:grid-cols-3">
-              <div className="flex flex-col items-center">
-                <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9FB0C9]">
-                  <Calendar className="h-3.5 w-3.5 text-[#F4C542]" aria-hidden="true" />
-                  <span>Dates</span>
-                </dt>
-                <dd className="mt-1.5 font-display text-[16px] font-bold text-white">
-                  20–21 April 2027 · 2 Days
-                </dd>
+            {/* Clean Light Corporate Metadata Strip */}
+            <dl className="relative z-10 grid grid-cols-1 gap-5 border-t border-[#E6ECF4] bg-[#F8FAFD] px-6 py-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#E2E8F0] sm:px-10 lg:px-12">
+              <div className="flex items-center gap-3.5 sm:pr-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[#D2E4F8] bg-[#EBF5FE] text-[#0052A8]">
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <dt className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
+                    Dates
+                  </dt>
+                  <dd className="mt-0.5 font-display text-[14.5px] font-bold text-[#071224] tabular-nums">
+                    20–21 April 2027 · 2 Days
+                  </dd>
+                </div>
               </div>
-              <div className="flex flex-col items-center sm:border-l sm:border-white/12">
-                <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9FB0C9]">
-                  <MapPin className="h-3.5 w-3.5 text-[#F4C542]" aria-hidden="true" />
-                  <span>Location</span>
-                </dt>
-                <dd className="mt-1.5 font-display text-[16px] font-bold text-white">
-                  Mumbai, India
-                </dd>
+
+              <div className="flex items-center gap-3.5 sm:px-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[#D2E4F8] bg-[#EBF5FE] text-[#0052A8]">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <dt className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
+                    Location
+                  </dt>
+                  <dd className="mt-0.5 font-display text-[14.5px] font-bold text-[#071224]">
+                    Mumbai, India
+                  </dd>
+                </div>
               </div>
-              <div className="flex flex-col items-center sm:border-l sm:border-white/12">
-                <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9FB0C9]">
-                  <Award className="h-3.5 w-3.5 text-[#F4C542]" aria-hidden="true" />
-                  <span>Series</span>
-                </dt>
-                <dd className="mt-1.5 font-display text-[16px] font-bold text-white">
-                  {seriesLabel}
-                </dd>
+
+              <div className="flex items-center gap-3.5 sm:pl-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[#D2E4F8] bg-[#EBF5FE] text-[#0052A8]">
+                  <Award className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <dt className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
+                    Series
+                  </dt>
+                  <dd className="mt-0.5 font-display text-[14.5px] font-bold text-[#071224]">
+                    {seriesLabel}
+                  </dd>
+                </div>
               </div>
             </dl>
           </div>
