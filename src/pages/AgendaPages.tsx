@@ -114,8 +114,8 @@ export const AgendaOverviewPage: React.FC = () => {
         eyebrow="Executive Programme Design"
         title={
           <>
-            Where AI Decision-Makers and Enablers{' '}
-            <span className="text-[#D49B00]">Scale What Works</span>
+            Operational ownership over{' '}
+            <span className="text-[#D49B00]">technology demonstrations</span>
           </>
         }
         imageSrc="/images/agenda/Mumbai-agenda-about.jpg"
@@ -125,13 +125,10 @@ export const AgendaOverviewPage: React.FC = () => {
         theme="white"
       >
         <p>
-          World AI Show: Government &amp; Enterprise Edition is a two-day executive conference for the leaders who own AI infrastructure, governance, adoption and investment.
+          World AI Show: Government &amp; Enterprise Edition | Mumbai 2027 is a two-day executive conference for 300+ CIOs, CTOs, Chief AI Officers, CDOs, CISOs, COOs, VPs, Directors and enterprise transformation leaders turning AI pilots into governed, measurable enterprise performance.
         </p>
         <p>
-          Government and industry decision-makers meet to take AI past pilots, scale it across the organisation and deliver measurable outcomes. Technology partners get direct access to the people who set those priorities and own those budgets.
-        </p>
-        <p>
-          The India series focuses on operational ownership rather than demos, with regional chapters coming soon.
+          The World AI Show Series - India programme is built around five operational decisions that every cross-functional enterprise buying group must resolve across strategy, production workflow redesign, agentic autonomy, data context, and proportionate trust.
         </p>
       </InnerSplitSection>
 
