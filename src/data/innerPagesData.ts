@@ -251,7 +251,7 @@ export const AGENDA_FORMATS = [
   {
     title: '30-Minute Partner Thought Leadership',
     text: 'Dedicated 30-minute standalone main-stage sessions examining production architectures, enterprise workflow redesign, and verified business outcomes.',
-    image: '/images/agenda/keynotes.webp',
+    image: '/images/agenda/Mumbai-keynotes.jpg',
   },
   {
     title: 'Closed-Door Executive Roundtables',
