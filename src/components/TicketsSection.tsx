@@ -138,7 +138,7 @@ export const TicketsSection: React.FC = () => {
                     EXECUTIVE CREDENTIAL
                   </div>
                   <div className="mt-2 font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#0B1220]">
-                    Invitation &amp; Qualification
+                    By Qualification
                   </div>
                   <p className="mt-2 text-[12.5px] leading-relaxed text-[#0B1220]/80">
                     Subject to rapid executive verification by the Mumbai 2027 committee.
