@@ -74,6 +74,32 @@ export const AttendOverviewPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Executive Programme Design — Where AI Decision-Makers and Enablers Scale What Works */}
+      <InnerSplitSection
+        eyebrow="Executive Programme Design"
+        title={
+          <>
+            Where AI Decision-Makers and Enablers{' '}
+            <span className="text-[#D49B00]">Scale What Works</span>
+          </>
+        }
+        imageSrc="/images/agenda/Mumbai-agenda-about.jpg"
+        imageAlt="Executives networking at World AI Show"
+        ctaLabel="Explore 2-Day Schedule"
+        ctaHref="/agenda/agenda"
+        theme="white"
+      >
+        <p>
+          World AI Show: Government &amp; Enterprise Edition is a two-day executive conference for the leaders who own AI infrastructure, governance, adoption and investment.
+        </p>
+        <p>
+          Government and industry decision-makers meet to take AI past pilots, scale it across the organisation and deliver measurable outcomes. Technology partners get direct access to the people who set those priorities and own those budgets.
+        </p>
+        <p>
+          The India series focuses on operational ownership rather than demos, with regional chapters coming soon.
+        </p>
+      </InnerSplitSection>
+
       {/* Key Focus Areas */}
       <NumberedFeatureGrid
         heading={
