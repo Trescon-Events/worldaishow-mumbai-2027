@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
-import { useRouter } from '../router/Router';
+import { buildBrowserUrl, useRouter } from '../router/Router';
 
 interface DropdownLink {
   label: string;
@@ -65,7 +65,60 @@ export const Navbar: React.FC = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedMobileGroup, setExpandedMobileGroup] = useState<string | null>(null);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const closeMenuTimerRef = useRef<number | null>(null);
+  const lastPointerTypeRef = useRef<string>('mouse');
+
+  const clearCloseTimer = () => {
+    if (closeMenuTimerRef.current !== null) {
+      window.clearTimeout(closeMenuTimerRef.current);
+      closeMenuTimerRef.current = null;
+    }
+  };
+
+  const openMenu = (label: string) => {
+    clearCloseTimer();
+    setOpenDesktopMenu(label);
+  };
+
+  const scheduleCloseMenu = () => {
+    clearCloseTimer();
+    closeMenuTimerRef.current = window.setTimeout(() => {
+      setOpenDesktopMenu(null);
+      closeMenuTimerRef.current = null;
+    }, 140);
+  };
+
+  // Close desktop dropdown on outside click, Escape, or route change
+  useEffect(() => {
+    setOpenDesktopMenu(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (desktopNavRef.current && !desktopNavRef.current.contains(e.target as Node)) {
+        clearCloseTimer();
+        setOpenDesktopMenu(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        clearCloseTimer();
+        setOpenDesktopMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown, { passive: true });
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      clearCloseTimer();
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   // Hysteresis scroll morph (48px engage / 24px disengage)
   useEffect(() => {
@@ -176,6 +229,8 @@ export const Navbar: React.FC = () => {
 
   const handleNavClick = (item: PrimaryNavEntry) => {
     setMobileOpen(false);
+    clearCloseTimer();
+    setOpenDesktopMenu(null);
     if (item.route === '/' && isHome) {
       const el = document.getElementById('home');
       if (el) {
@@ -189,6 +244,8 @@ export const Navbar: React.FC = () => {
 
   const handleSubRouteClick = (to: string) => {
     setMobileOpen(false);
+    clearCloseTimer();
+    setOpenDesktopMenu(null);
     navigate(to);
   };
 
@@ -213,7 +270,7 @@ export const Navbar: React.FC = () => {
           <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
             {/* Brand Logo */}
             <a
-              href="/"
+              href={buildBrowserUrl('/')}
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick(PRIMARY_NAV[0]);
@@ -239,47 +296,95 @@ export const Navbar: React.FC = () => {
             </a>
 
             {/* Persistent Desktop Navigation (>=1024px — Right-Aligned Beside CTAs) */}
-            <nav aria-label="Primary navigation" className="hidden lg:flex ml-auto mr-2 xl:mr-5 items-center">
+            <nav
+              ref={desktopNavRef}
+              aria-label="Primary navigation"
+              className="hidden lg:flex ml-auto mr-2 xl:mr-5 items-center"
+            >
               <ul className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2">
                 {PRIMARY_NAV.map((item) => {
                   const active = isNavItemActive(item);
                   const dropdownItems = NAV_DROPDOWNS[item.label];
+                  const isMenuOpen = Boolean(dropdownItems && openDesktopMenu === item.label);
 
                   return (
-                    <li key={item.label} className="group/nav relative">
-                      <a
-                        href={item.route}
-                        aria-current={active ? 'page' : undefined}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleNavClick(item);
-                        }}
-                        className={`relative flex h-9 items-center gap-1 whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
-                          active ? 'text-white' : 'text-[#B4C4DA] hover:text-white'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        {dropdownItems && (
-                          <ChevronDown
-                            className="h-3.5 w-3.5 opacity-65 transition-transform duration-200 group-hover/nav:rotate-180 group-hover/nav:opacity-100"
-                            aria-hidden="true"
-                          />
-                        )}
-                        {active && (
-                          <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#F4C542]" />
-                        )}
-                      </a>
+                    <li
+                      key={item.label}
+                      className="relative"
+                      onMouseEnter={() => {
+                        if (dropdownItems) openMenu(item.label);
+                        else {
+                          clearCloseTimer();
+                          setOpenDesktopMenu(null);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (dropdownItems) scheduleCloseMenu();
+                      }}
+                    >
+                      <div className="relative flex items-center">
+                        <a
+                          href={buildBrowserUrl(item.route)}
+                          aria-current={active ? 'page' : undefined}
+                          aria-haspopup={dropdownItems ? 'true' : undefined}
+                          aria-expanded={dropdownItems ? isMenuOpen : undefined}
+                          onPointerDown={(e) => {
+                            lastPointerTypeRef.current = e.pointerType || 'mouse';
+                          }}
+                          onFocus={() => {
+                            if (dropdownItems) openMenu(item.label);
+                          }}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (dropdownItems && lastPointerTypeRef.current === 'touch' && !isMenuOpen) {
+                              openMenu(item.label);
+                              return;
+                            }
+                            handleNavClick(item);
+                          }}
+                          className={`relative flex h-9 items-center gap-1 whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
+                            active || isMenuOpen ? 'text-white' : 'text-[#B4C4DA] hover:text-white'
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          {dropdownItems && (
+                            <ChevronDown
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                clearCloseTimer();
+                                setOpenDesktopMenu(isMenuOpen ? null : item.label);
+                              }}
+                              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                                isMenuOpen ? 'rotate-180 opacity-100 text-[#F4C542]' : 'opacity-65'
+                              }`}
+                              aria-hidden="true"
+                            />
+                          )}
+                          {active && (
+                            <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#F4C542]" />
+                          )}
+                        </a>
+                      </div>
 
-                      {/* Hover/Focus Dropdown for Inner Pages */}
+                      {/* React-Driven Dropdown (Works reliably on all desktop, touchscreen laptop, and tablet browsers) */}
                       {dropdownItems && (
-                        <div className="invisible pointer-events-none absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover/nav:visible group-hover/nav:pointer-events-auto group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:pointer-events-auto group-focus-within/nav:opacity-100">
+                        <div
+                          onMouseEnter={() => openMenu(item.label)}
+                          onMouseLeave={scheduleCloseMenu}
+                          className={`absolute left-0 top-full z-50 pt-2 transition-all duration-150 ${
+                            isMenuOpen
+                              ? 'visible pointer-events-auto translate-y-0 opacity-100'
+                              : 'invisible pointer-events-none -translate-y-1 opacity-0'
+                          }`}
+                        >
                           <div className="min-w-[218px] overflow-hidden rounded-[6px] border border-white/14 bg-[#061124]/98 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
                             {dropdownItems.map((sub) => {
                               const subActive = pathname === sub.to;
                               return (
                                 <a
                                   key={sub.to}
-                                  href={sub.to}
+                                  href={buildBrowserUrl(sub.to)}
                                   onClick={(e) => {
                                     e.preventDefault();
                                     handleSubRouteClick(sub.to);
