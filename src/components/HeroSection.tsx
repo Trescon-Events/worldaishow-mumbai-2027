@@ -47,16 +47,16 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   const toggleVideo = () => {
+    const nextPaused = !isVideoPaused;
+    isVideoPausedRef.current = nextPaused;
+    setIsVideoPaused(nextPaused);
     const video = videoRef.current;
-    if (!video) return;
-    if (isVideoPaused) {
-      isVideoPausedRef.current = false;
-      setIsVideoPaused(false);
-      video.play().catch(() => {});
-    } else {
-      isVideoPausedRef.current = true;
-      setIsVideoPaused(true);
-      video.pause();
+    if (video) {
+      if (nextPaused) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
     }
   };
 
@@ -85,12 +85,12 @@ export const HeroSection: React.FC = () => {
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#F1F5FA] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between"
     >
-      {/* ================= VIBRANT AI ARCHITECTURAL BACKDROP + LIVE NEURAL LAYER ================= */}
+      {/* ================= VIBRANT AI PROCESSOR BACKDROP + LIVE ISOMETRIC TELEMETRY ================= */}
       <div
         className={`pointer-events-none absolute inset-0 overflow-hidden ${isVideoPaused ? 'hero-ai-paused' : ''}`}
         aria-hidden="true"
       >
-        {/* Layer 1: Bespoke Vibrant 3D AI Optical-Glass & Photonic Sculpture + Fluid Motion Video */}
+        {/* Layer 1: High-Key Vibrant 3D AI Neural Processor & Photonic Silicon Architecture */}
         <motion.div
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 h-full w-full will-change-transform isolate"
@@ -103,142 +103,116 @@ export const HeroSection: React.FC = () => {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="h-full w-full object-cover object-[78%_center] sm:object-right lg:object-center saturate-[1.16] contrast-[1.04]"
+            className="h-full w-full object-cover object-[76%_center] sm:object-[68%_center] lg:object-center saturate-[1.28] contrast-[1.06]"
           />
-          <video
-            key="hero-fluid-lines-bg"
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            className="hero-video-grade absolute inset-0 h-full w-full object-cover object-center opacity-[0.18] mix-blend-multiply"
-          >
-            <source src={assetUrl('/videos/hero-fluid-lines-bg.mp4')} type="video/mp4" />
-          </video>
           <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
 
-        {/* Layer 2: Live GPU-Composited AI Neural Lattice & Photonic Data Streams (Right Focal Zone) */}
+        {/* Layer 2: Precision Isometric AI Circuit Data-Bus Pulses & Photonic Core Telemetry */}
         <svg
-          viewBox="0 0 1440 820"
-          preserveAspectRatio="xMaxYMid slice"
-          className="absolute inset-0 h-full w-full opacity-[0.88]"
+          viewBox="0 0 1440 810"
+          preserveAspectRatio="xMidYMid slice"
+          className="hidden md:block absolute inset-0 h-full w-full opacity-[0.9]"
         >
           <defs>
-            <linearGradient id="ai-stream-blue" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0091F0" stopOpacity="0" />
-              <stop offset="45%" stopColor="#00C4FF" stopOpacity="0.95" />
+            <linearGradient id="ai-stream-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#00C4FF" stopOpacity="0" />
+              <stop offset="50%" stopColor="#00A6FF" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#0052A8" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="ai-stream-gold" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#F4C542" stopOpacity="0" />
-              <stop offset="50%" stopColor="#FFD86B" stopOpacity="0.95" />
+              <stop offset="50%" stopColor="#FFD152" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#D49B00" stopOpacity="0" />
             </linearGradient>
+            <radialGradient id="ai-core-bloom" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.48" />
+              <stop offset="45%" stopColor="#0091F0" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#0091F0" stopOpacity="0" />
+            </radialGradient>
             <radialGradient id="ai-node-glow-blue" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#00B8FF" stopOpacity="0.85" />
+              <stop offset="0%" stopColor="#00C4FF" stopOpacity="0.9" />
               <stop offset="100%" stopColor="#0091F0" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="ai-node-glow-gold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#F4C542" stopOpacity="0.9" />
+              <stop offset="0%" stopColor="#F4C542" stopOpacity="0.92" />
               <stop offset="100%" stopColor="#F4C542" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Subtle Precision Orbital AI Telemetry Rings */}
-          <g className="hero-ai-orbit-ring" opacity="0.34">
-            <circle
-              cx="1115"
-              cy="375"
-              r="210"
-              fill="none"
-              stroke="#0091F0"
-              strokeWidth="1"
-              strokeDasharray="6 10"
-            />
-            <circle
-              cx="1115"
-              cy="375"
-              r="285"
-              fill="none"
-              stroke="#D49B00"
-              strokeWidth="0.9"
-              strokeDasharray="3 14"
-            />
-          </g>
-
-          {/* Triangulated AI Neural Constellation Mesh */}
-          <g stroke="#0077D9" strokeWidth="1" strokeOpacity="0.22" fill="none">
-            <line x1="790" y1="620" x2="945" y2="430" />
-            <line x1="945" y1="430" x2="1085" y2="270" />
-            <line x1="1085" y1="270" x2="1245" y2="175" />
-            <line x1="945" y1="430" x2="1155" y2="440" />
-            <line x1="1155" y1="440" x2="1320" y2="305" />
-            <line x1="1085" y1="270" x2="1155" y2="440" />
-            <line x1="1085" y1="270" x2="1320" y2="305" />
-            <line x1="945" y1="430" x2="1030" y2="610" />
-            <line x1="1030" y1="610" x2="1155" y2="440" />
-            <line x1="1155" y1="440" x2="1275" y2="575" />
-            <line x1="1030" y1="610" x2="1275" y2="575" />
-            <line x1="870" y1="265" x2="1085" y2="270" />
-            <line x1="870" y1="265" x2="945" y2="430" />
-          </g>
-
-          {/* Curved Fiber-Optic AI Pathways + Animated Photonic Data Pulses */}
-          <path
-            d="M 670 810 C 830 610, 995 450, 1185 250 C 1275 155, 1345 75, 1410 -10"
-            fill="none"
-            stroke="#0091F0"
-            strokeWidth="1.25"
-            strokeOpacity="0.22"
+          {/* Breathing Photonic Core Glow Aligned Over AI Silicon Core */}
+          <circle
+            cx="1024"
+            cy="332"
+            r="138"
+            fill="url(#ai-core-bloom)"
+            className="hero-ai-node"
           />
+
+          {/* Isometric Circuit Signal Traces Radiating from Processor Core */}
           <path
-            d="M 670 810 C 830 610, 995 450, 1185 250 C 1275 155, 1345 75, 1410 -10"
+            d="M 1024 332 L 845 215 L 705 215"
             fill="none"
-            stroke="url(#ai-stream-blue)"
-            strokeWidth="2.6"
+            stroke="url(#ai-stream-gold)"
+            strokeWidth="2.2"
             strokeLinecap="round"
             className="hero-ai-stream"
           />
-
           <path
-            d="M 755 830 C 905 640, 1085 510, 1275 335 C 1345 270, 1400 185, 1455 110"
+            d="M 1024 332 L 1195 215 L 1365 215"
             fill="none"
-            stroke="#D49B00"
-            strokeWidth="1.2"
-            strokeOpacity="0.24"
-          />
-          <path
-            d="M 755 830 C 905 640, 1085 510, 1275 335 C 1345 270, 1400 185, 1455 110"
-            fill="none"
-            stroke="url(#ai-stream-gold)"
-            strokeWidth="2.4"
+            stroke="url(#ai-stream-blue)"
+            strokeWidth="2.2"
             strokeLinecap="round"
             className="hero-ai-stream-slow"
           />
-
           <path
-            d="M 865 825 C 1005 660, 1155 545, 1365 415"
+            d="M 1024 332 L 820 495 L 650 495"
             fill="none"
             stroke="url(#ai-stream-blue)"
-            strokeWidth="2"
+            strokeWidth="2.2"
             strokeLinecap="round"
             className="hero-ai-stream"
-            style={{ animationDelay: '-3.2s' }}
+            style={{ animationDelay: '-2.4s' }}
+          />
+          <path
+            d="M 1024 332 L 1225 495 L 1400 495"
+            fill="none"
+            stroke="url(#ai-stream-gold)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            className="hero-ai-stream-slow"
+            style={{ animationDelay: '-4.1s' }}
+          />
+          <path
+            d="M 1024 332 L 905 585 L 770 585"
+            fill="none"
+            stroke="url(#ai-stream-blue)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            className="hero-ai-stream"
+            style={{ animationDelay: '-5.2s' }}
+          />
+          <path
+            d="M 1024 332 L 1165 590 L 1320 590"
+            fill="none"
+            stroke="url(#ai-stream-gold)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            className="hero-ai-stream-slow"
+            style={{ animationDelay: '-1.8s' }}
           />
 
-          {/* Pulsing AI Synaptic Beacons */}
+          {/* Precision Synaptic Circuit Beacons */}
           {[
-            { cx: 945, cy: 430, r: 5, tone: 'blue', delay: '0s' },
-            { cx: 1085, cy: 270, r: 6, tone: 'gold', delay: '0.8s' },
-            { cx: 1155, cy: 440, r: 5.5, tone: 'blue', delay: '1.5s' },
-            { cx: 1245, cy: 175, r: 4.5, tone: 'blue', delay: '2.1s' },
-            { cx: 1320, cy: 305, r: 5, tone: 'gold', delay: '0.4s' },
-            { cx: 1030, cy: 610, r: 4.5, tone: 'gold', delay: '1.9s' },
-            { cx: 1275, cy: 575, r: 4, tone: 'blue', delay: '2.6s' },
-            { cx: 870, cy: 265, r: 3.5, tone: 'blue', delay: '1.1s' },
+            { cx: 1024, cy: 332, r: 5.5, tone: 'blue', delay: '0s' },
+            { cx: 845, cy: 215, r: 4, tone: 'gold', delay: '0.7s' },
+            { cx: 1195, cy: 215, r: 4.5, tone: 'blue', delay: '1.3s' },
+            { cx: 820, cy: 495, r: 4.5, tone: 'blue', delay: '1.9s' },
+            { cx: 1225, cy: 495, r: 4.5, tone: 'gold', delay: '0.5s' },
+            { cx: 705, cy: 215, r: 3.5, tone: 'gold', delay: '2.2s' },
+            { cx: 1365, cy: 215, r: 3.5, tone: 'blue', delay: '1.6s' },
+            { cx: 1320, cy: 590, r: 3.5, tone: 'gold', delay: '2.8s' },
           ].map((node, i) => (
             <g
               key={i}
@@ -255,7 +229,7 @@ export const HeroSection: React.FC = () => {
                 cx={node.cx}
                 cy={node.cy}
                 r={node.r}
-                fill={node.tone === 'gold' ? '#F4C542' : '#0091F0'}
+                fill={node.tone === 'gold' ? '#F4C542' : '#00A6FF'}
                 stroke="#FFFFFF"
                 strokeWidth="1.5"
               />
@@ -263,7 +237,7 @@ export const HeroSection: React.FC = () => {
           ))}
         </svg>
 
-        {/* Layer 3: Left-Only Text-Safe Editorial Veil (Keeps Right AI Sculpture Vivid) */}
+        {/* Layer 3: Left-Only Text-Safe Editorial Veil (Keeps Right AI Processor 100% Crisp & Vibrant) */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
         {/* Layer 4: Vibrant Interactive Cobalt-Cyan & Executive-Gold Cursor Illumination */}
@@ -271,8 +245,8 @@ export const HeroSection: React.FC = () => {
           className="absolute inset-0 transition-opacity duration-700"
           style={{
             background: spotlight.active
-              ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(0, 180, 255, 0.16), rgba(244, 197, 66, 0.14) 44%, transparent 72%)`
-              : 'radial-gradient(560px at 84% 26%, rgba(0, 145, 240, 0.14), transparent 64%), radial-gradient(600px at 68% 82%, rgba(244, 197, 66, 0.15), transparent 68%)',
+              ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(0, 180, 255, 0.17), rgba(244, 197, 66, 0.14) 44%, transparent 72%)`
+              : 'radial-gradient(520px at 72% 42%, rgba(0, 166, 255, 0.18), transparent 60%), radial-gradient(460px at 78% 66%, rgba(244, 197, 66, 0.16), transparent 62%)',
           }}
         />
       </div>
