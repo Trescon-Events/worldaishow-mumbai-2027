@@ -5,7 +5,7 @@ import { OFFICIAL_LINKS, STRATEGIC_MEDIA_PARTNERS } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
-import { DataVortexTileBg, IsometricDataVortex } from './BrandElements';
+import { DataVortexTileBg } from './BrandElements';
 
 const MEDIA_DELIVERABLES = [
   'Accredited access to main-stage keynotes & closed executive briefings',
@@ -25,17 +25,8 @@ export const PartnerWithUsSection: React.FC = () => {
       id="partners"
       className="relative overflow-hidden border-t border-[#CCE1F1] bg-gradient-to-b from-[#E5F0F8] via-[#F2F7FB] to-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
-      {/* Official Brand Book Data Vortex Pattern + Isometric Vortex-Skew Accent */}
+      {/* Official Brand Book Data Vortex Pattern */}
       <DataVortexTileBg theme="light" className="opacity-[0.10]" />
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <IsometricDataVortex
-          theme="light"
-          className="absolute -right-12 -top-8 w-[340px] sm:w-[460px] lg:w-[540px] opacity-[0.16]"
-        />
-      </div>
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Centered Editorial Header */}
