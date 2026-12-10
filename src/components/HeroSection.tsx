@@ -85,13 +85,26 @@ export const HeroSection: React.FC = () => {
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#F1F5FA] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between"
     >
-      {/* ================= FULL-BLEED CLEAN FLUID MOTION VIDEO BACKGROUND + DUOTONE SCRIM ================= */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Layer 1: Full-bleed clean fluid abstract motion video + subtle gold/cobalt multiply duotone */}
+      {/* ================= VIBRANT AI ARCHITECTURAL BACKDROP + LIVE NEURAL LAYER ================= */}
+      <div
+        className={`pointer-events-none absolute inset-0 overflow-hidden ${isVideoPaused ? 'hero-ai-paused' : ''}`}
+        aria-hidden="true"
+      >
+        {/* Layer 1: Bespoke Vibrant 3D AI Optical-Glass & Photonic Sculpture + Fluid Motion Video */}
         <motion.div
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 h-full w-full will-change-transform isolate"
         >
+          <img
+            src={assetUrl('/images/hero-ai-vibrant-bg.jpg')}
+            alt=""
+            width={1344}
+            height={756}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[78%_center] sm:object-right lg:object-center saturate-[1.16] contrast-[1.04]"
+          />
           <video
             key="hero-fluid-lines-bg"
             ref={videoRef}
@@ -100,23 +113,166 @@ export const HeroSection: React.FC = () => {
             muted
             playsInline
             preload="auto"
-            className="hero-video-grade h-full w-full object-cover object-center"
+            className="hero-video-grade absolute inset-0 h-full w-full object-cover object-center opacity-[0.18] mix-blend-multiply"
           >
             <source src={assetUrl('/videos/hero-fluid-lines-bg.mp4')} type="video/mp4" />
           </video>
           <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
 
-        {/* Layer 2: Light editorial slate-blue directional readability scrim */}
+        {/* Layer 2: Live GPU-Composited AI Neural Lattice & Photonic Data Streams (Right Focal Zone) */}
+        <svg
+          viewBox="0 0 1440 820"
+          preserveAspectRatio="xMaxYMid slice"
+          className="absolute inset-0 h-full w-full opacity-[0.88]"
+        >
+          <defs>
+            <linearGradient id="ai-stream-blue" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#0091F0" stopOpacity="0" />
+              <stop offset="45%" stopColor="#00C4FF" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#0052A8" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="ai-stream-gold" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#F4C542" stopOpacity="0" />
+              <stop offset="50%" stopColor="#FFD86B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#D49B00" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="ai-node-glow-blue" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#00B8FF" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#0091F0" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="ai-node-glow-gold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#F4C542" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#F4C542" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Subtle Precision Orbital AI Telemetry Rings */}
+          <g className="hero-ai-orbit-ring" opacity="0.34">
+            <circle
+              cx="1115"
+              cy="375"
+              r="210"
+              fill="none"
+              stroke="#0091F0"
+              strokeWidth="1"
+              strokeDasharray="6 10"
+            />
+            <circle
+              cx="1115"
+              cy="375"
+              r="285"
+              fill="none"
+              stroke="#D49B00"
+              strokeWidth="0.9"
+              strokeDasharray="3 14"
+            />
+          </g>
+
+          {/* Triangulated AI Neural Constellation Mesh */}
+          <g stroke="#0077D9" strokeWidth="1" strokeOpacity="0.22" fill="none">
+            <line x1="790" y1="620" x2="945" y2="430" />
+            <line x1="945" y1="430" x2="1085" y2="270" />
+            <line x1="1085" y1="270" x2="1245" y2="175" />
+            <line x1="945" y1="430" x2="1155" y2="440" />
+            <line x1="1155" y1="440" x2="1320" y2="305" />
+            <line x1="1085" y1="270" x2="1155" y2="440" />
+            <line x1="1085" y1="270" x2="1320" y2="305" />
+            <line x1="945" y1="430" x2="1030" y2="610" />
+            <line x1="1030" y1="610" x2="1155" y2="440" />
+            <line x1="1155" y1="440" x2="1275" y2="575" />
+            <line x1="1030" y1="610" x2="1275" y2="575" />
+            <line x1="870" y1="265" x2="1085" y2="270" />
+            <line x1="870" y1="265" x2="945" y2="430" />
+          </g>
+
+          {/* Curved Fiber-Optic AI Pathways + Animated Photonic Data Pulses */}
+          <path
+            d="M 670 810 C 830 610, 995 450, 1185 250 C 1275 155, 1345 75, 1410 -10"
+            fill="none"
+            stroke="#0091F0"
+            strokeWidth="1.25"
+            strokeOpacity="0.22"
+          />
+          <path
+            d="M 670 810 C 830 610, 995 450, 1185 250 C 1275 155, 1345 75, 1410 -10"
+            fill="none"
+            stroke="url(#ai-stream-blue)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            className="hero-ai-stream"
+          />
+
+          <path
+            d="M 755 830 C 905 640, 1085 510, 1275 335 C 1345 270, 1400 185, 1455 110"
+            fill="none"
+            stroke="#D49B00"
+            strokeWidth="1.2"
+            strokeOpacity="0.24"
+          />
+          <path
+            d="M 755 830 C 905 640, 1085 510, 1275 335 C 1345 270, 1400 185, 1455 110"
+            fill="none"
+            stroke="url(#ai-stream-gold)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            className="hero-ai-stream-slow"
+          />
+
+          <path
+            d="M 865 825 C 1005 660, 1155 545, 1365 415"
+            fill="none"
+            stroke="url(#ai-stream-blue)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="hero-ai-stream"
+            style={{ animationDelay: '-3.2s' }}
+          />
+
+          {/* Pulsing AI Synaptic Beacons */}
+          {[
+            { cx: 945, cy: 430, r: 5, tone: 'blue', delay: '0s' },
+            { cx: 1085, cy: 270, r: 6, tone: 'gold', delay: '0.8s' },
+            { cx: 1155, cy: 440, r: 5.5, tone: 'blue', delay: '1.5s' },
+            { cx: 1245, cy: 175, r: 4.5, tone: 'blue', delay: '2.1s' },
+            { cx: 1320, cy: 305, r: 5, tone: 'gold', delay: '0.4s' },
+            { cx: 1030, cy: 610, r: 4.5, tone: 'gold', delay: '1.9s' },
+            { cx: 1275, cy: 575, r: 4, tone: 'blue', delay: '2.6s' },
+            { cx: 870, cy: 265, r: 3.5, tone: 'blue', delay: '1.1s' },
+          ].map((node, i) => (
+            <g
+              key={i}
+              className="hero-ai-node"
+              style={{ animationDelay: node.delay }}
+            >
+              <circle
+                cx={node.cx}
+                cy={node.cy}
+                r={node.r * 3.4}
+                fill={node.tone === 'gold' ? 'url(#ai-node-glow-gold)' : 'url(#ai-node-glow-blue)'}
+              />
+              <circle
+                cx={node.cx}
+                cy={node.cy}
+                r={node.r}
+                fill={node.tone === 'gold' ? '#F4C542' : '#0091F0'}
+                stroke="#FFFFFF"
+                strokeWidth="1.5"
+              />
+            </g>
+          ))}
+        </svg>
+
+        {/* Layer 3: Left-Only Text-Safe Editorial Veil (Keeps Right AI Sculpture Vivid) */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
-        {/* Layer 3: Soft brand gold & royal-blue radial wash */}
+        {/* Layer 4: Vibrant Interactive Cobalt-Cyan & Executive-Gold Cursor Illumination */}
         <div
           className="absolute inset-0 transition-opacity duration-700"
           style={{
             background: spotlight.active
-              ? `radial-gradient(560px circle at ${spotlight.x}% ${spotlight.y}%, rgba(244, 197, 66, 0.13), rgba(0, 145, 240, 0.09) 45%, transparent 70%)`
-              : 'radial-gradient(560px at 84% 22%, rgba(244, 197, 66, 0.11), transparent 64%), radial-gradient(640px at 60% 80%, rgba(0, 145, 240, 0.11), transparent 68%)',
+              ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(0, 180, 255, 0.16), rgba(244, 197, 66, 0.14) 44%, transparent 72%)`
+              : 'radial-gradient(560px at 84% 26%, rgba(0, 145, 240, 0.14), transparent 64%), radial-gradient(600px at 68% 82%, rgba(244, 197, 66, 0.15), transparent 68%)',
           }}
         />
       </div>
@@ -203,7 +359,7 @@ export const HeroSection: React.FC = () => {
                 <a
                   href="#aftermovie"
                   onClick={scrollToAftermovie}
-                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-[#CBD5E1] bg-white/80 px-5 text-[13px] sm:text-[13.5px] font-semibold text-[#071224] shadow-[0_4px_16px_rgba(7,18,36,0.06)] backdrop-blur-md transition-colors hover:border-[#D49B00] hover:bg-white active:scale-[0.98]"
+                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-white/90 bg-white/92 px-5 text-[13px] sm:text-[13.5px] font-semibold text-[#071224] shadow-[0_8px_24px_rgba(7,18,36,0.12)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-white active:scale-[0.98]"
                 >
                   <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#D49B00]" aria-hidden="true" />
                   <span>Watch Aftermovie</span>
@@ -212,9 +368,9 @@ export const HeroSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={toggleVideo}
-                  aria-label={isVideoPaused ? 'Play background video' : 'Pause background video'}
+                  aria-label={isVideoPaused ? 'Play background animation' : 'Pause background animation'}
                   aria-pressed={isVideoPaused}
-                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] bg-white/80 text-[#071224] shadow-[0_4px_16px_rgba(7,18,36,0.06)] backdrop-blur-md transition-colors hover:border-[#D49B00] hover:bg-white hover:text-[#D49B00] active:scale-[0.98]"
+                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white/92 text-[#071224] shadow-[0_8px_24px_rgba(7,18,36,0.12)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-white hover:text-[#D49B00] active:scale-[0.98]"
                 >
                   {isVideoPaused ? (
                     <Play className="h-3.5 w-3.5 fill-current text-[#D49B00]" aria-hidden="true" />

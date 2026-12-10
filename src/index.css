@@ -64,20 +64,95 @@ body {
 }
 
 .hero-video-grade {
-  filter: brightness(0.96) contrast(1.16) saturate(0.9);
+  filter: brightness(1.02) contrast(1.08) saturate(1.22);
 }
 
 .hero-brand-duotone {
-  mix-blend-mode: multiply;
   background:
-    radial-gradient(50% 56% at 86% 20%, #f4c54230, #0000 66%),
-    radial-gradient(56% 62% at 62% 84%, #0091f02b, #0000 68%);
+    radial-gradient(48% 58% at 86% 24%, rgba(0, 145, 240, 0.22), rgba(0, 196, 255, 0.08) 48%, transparent 72%),
+    radial-gradient(42% 52% at 74% 78%, rgba(244, 197, 66, 0.24), transparent 66%),
+    radial-gradient(36% 42% at 14% 26%, rgba(0, 145, 240, 0.08), transparent 64%);
 }
 
 .hero-cinema-scrim {
   background:
-    linear-gradient(100deg, #f1f5fad1, #f1f5fa9e 38%, #f1f5fa29 66%, #f1f5fa0a),
-    linear-gradient(#f1f5fa4d, #f1f5fa00 24%, #f1f5fa00 76%, #f1f5fa5c);
+    linear-gradient(96deg, rgba(244, 248, 253, 0.88) 0%, rgba(244, 248, 253, 0.72) 34%, rgba(244, 248, 253, 0.24) 52%, rgba(244, 248, 253, 0) 68%),
+    linear-gradient(180deg, rgba(244, 248, 253, 0.34) 0%, rgba(244, 248, 253, 0) 18%, rgba(244, 248, 253, 0) 84%, rgba(226, 242, 254, 0.42) 100%);
+}
+
+@media (max-width: 767px) {
+  .hero-cinema-scrim {
+    background:
+      linear-gradient(180deg, rgba(244, 248, 253, 0.86) 0%, rgba(244, 248, 253, 0.74) 58%, rgba(244, 248, 253, 0.56) 100%);
+  }
+}
+
+@keyframes hero-ai-flow {
+  from {
+    stroke-dashoffset: 680;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-ai-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes hero-ai-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-ai-stream {
+  stroke-dasharray: 110 570;
+  animation: hero-ai-flow 7.5s linear infinite;
+}
+
+.hero-ai-stream-slow {
+  stroke-dasharray: 90 590;
+  animation: hero-ai-flow 10.5s linear infinite reverse;
+}
+
+.hero-ai-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-ai-pulse 3.6s ease-in-out infinite;
+}
+
+.hero-ai-orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-ai-orbit 42s linear infinite;
+}
+
+.hero-ai-paused .hero-ai-stream,
+.hero-ai-paused .hero-ai-stream-slow,
+.hero-ai-paused .hero-ai-node,
+.hero-ai-paused .hero-ai-orbit-ring {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ai-stream,
+  .hero-ai-stream-slow,
+  .hero-ai-node,
+  .hero-ai-orbit-ring {
+    animation: none;
+  }
 }
 
 /* Smooth CSS Grid Accordion (hides collapsed descendants from tabbing & AT) */
