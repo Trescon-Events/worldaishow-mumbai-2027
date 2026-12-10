@@ -63,13 +63,17 @@ const ROUTE_TITLES: Record<string, string> = {
   '/networking/photo-gallery': 'Photo Gallery | Networking | World AI Show: Mumbai 2027',
   '/agenda-display': 'Agenda TV Display | World AI Show: Mumbai 2027',
   '/session-tracker': 'Session Tracker | World AI Show: Mumbai 2027',
+  '/home-v2': 'World AI Show: The Enterprise Edition | Mumbai 2027 (Hero Preview)',
 };
 
 /** Exact, untouched existing Home Page */
-const HomePageContent: React.FC = () => (
+const HomePageContent: React.FC<{ heroVideoSrc?: string; heroPosterSrc?: string }> = ({
+  heroVideoSrc,
+  heroPosterSrc,
+}) => (
   <>
     {/* 2. Hero */}
-    <HeroSection />
+    <HeroSection videoSrc={heroVideoSrc} posterSrc={heroPosterSrc} />
 
     {/* 3 & 4. Combined Series Highlights / Our Reach Auto-Shifting Band */}
     <SeriesHighlightsSection />
@@ -159,6 +163,13 @@ const AppRoutes: React.FC = () => {
     switch (pathname) {
       case '/':
         return <HomePageContent />;
+      case '/home-v2':
+        return (
+          <HomePageContent
+            heroVideoSrc="/videos/hero-circuit-board-qhd.mp4"
+            heroPosterSrc="/images/hero-circuit-board-poster.jpg"
+          />
+        );
 
       // Attend Group
       case '/attend':

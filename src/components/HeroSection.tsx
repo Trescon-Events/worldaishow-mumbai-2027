@@ -5,7 +5,15 @@ import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  videoSrc?: string;
+  posterSrc?: string;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  videoSrc = '/videos/hero-ai-network-qhd.mp4',
+  posterSrc = '/images/hero-ai-tech-poster.jpg',
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoPaused, setIsVideoPaused] = useState(false);
@@ -93,17 +101,17 @@ export const HeroSection: React.FC = () => {
           className="absolute inset-0 h-full w-full will-change-transform isolate"
         >
           <video
-            key="hero-ai-network-qhd"
+            key={videoSrc}
             ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
-            poster={assetUrl('/images/hero-ai-tech-poster.jpg')}
+            poster={assetUrl(posterSrc)}
             className="hero-video-grade h-full w-full object-cover object-center"
           >
-            <source src={assetUrl('/videos/hero-ai-network-qhd.mp4')} type="video/mp4" />
+            <source src={assetUrl(videoSrc)} type="video/mp4" />
           </video>
           <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
