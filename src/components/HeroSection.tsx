@@ -148,11 +148,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             loading="eager"
             style={{
               WebkitMaskImage:
-                'linear-gradient(100deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.82) 35%, rgba(0,0,0,1) 100%)',
+                'radial-gradient(92% 92% at 88% 18%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 56%, rgba(0,0,0,0) 100%)',
               maskImage:
-                'linear-gradient(100deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.82) 35%, rgba(0,0,0,1) 100%)',
+                'radial-gradient(92% 92% at 88% 18%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 56%, rgba(0,0,0,0) 100%)',
             }}
-            className="absolute select-none opacity-[0.24] sm:opacity-[0.26] lg:opacity-[0.28] mix-blend-screen w-[92%] max-w-[380px] -right-[10%] bottom-[86px] sm:w-[74%] sm:max-w-[520px] sm:-right-[6%] sm:bottom-[64px] md:w-[62%] md:max-w-[580px] md:-right-[4%] md:bottom-[54px] lg:w-[52%] lg:max-w-[660px] lg:-right-[2%] lg:bottom-auto lg:top-1/2 lg:-translate-y-[48%] xl:w-[46%] xl:max-w-[740px] xl:right-0 2xl:max-w-[820px] 2xl:right-[2%]"
+            className="absolute select-none opacity-[0.22] sm:opacity-[0.24] lg:opacity-[0.26] mix-blend-screen w-[78%] max-w-[320px] -right-[10%] top-[64px] sm:w-[62%] sm:max-w-[440px] sm:-right-[8%] sm:top-[64px] md:w-[52%] md:max-w-[500px] md:-right-[8%] md:top-[64px] lg:w-[44%] lg:max-w-[560px] lg:-right-[6%] lg:top-[60px] xl:w-[40%] xl:max-w-[640px] xl:-right-[6%] xl:top-[64px] 2xl:max-w-[700px] 2xl:-right-[5%] 2xl:top-[68px]"
           />
         </motion.div>
       </div>
