@@ -156,7 +156,7 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE]"
+      className="relative overflow-hidden border-t border-[#E6DEC9] bg-gradient-to-b from-[#FBF8F1] via-[#F8F3E7] to-[#F4EDE0]"
     >
       {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">
@@ -176,7 +176,7 @@ export const TestimonialsSection: React.FC = () => {
           y={32}
           scale={0.985}
           duration={0.65}
-          className="rounded-[10px] border border-[#C7E4FA] bg-white/95 p-1.5 sm:p-6 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
+          className="rounded-[10px] border border-[#E6DEC9] bg-white p-1.5 sm:p-6 shadow-[0_14px_40px_rgba(7,18,36,0.06)]"
         >
           <div
             ref={logoWallRef}
@@ -189,7 +189,7 @@ export const TestimonialsSection: React.FC = () => {
               <div
                 role="tablist"
                 aria-label="Past series sponsors, partners, and governments"
-                className="inline-flex max-w-full rounded-[6px] border border-[#D2EAFC] bg-[#F2F9FF] p-1"
+                className="inline-flex max-w-full rounded-[6px] border border-[#E6DEC9] bg-[#FAF6EC] p-1"
               >
                 {(
                   [
