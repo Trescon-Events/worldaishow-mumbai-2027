@@ -23,7 +23,7 @@ export const PartnerWithUsSection: React.FC = () => {
   return (
     <section
       id="partners"
-      className="relative overflow-hidden border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 sm:py-12 lg:py-14"
+      className="relative overflow-hidden border-t border-[#C5E0FA] bg-gradient-to-b from-[#E3F1FE] via-[#EBF5FF] to-[#DFEEFD] py-10 sm:py-12 lg:py-14"
     >
       {/* Official World AI Show Brandbook Vortex Background — Soft Compact Top-Right Arc */}
       <div
