@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
-import { DigitalPulsePatternBg, DigitalPulseRings, IsometricDataVortex } from './BrandElements';
+import { DigitalPulsePatternBg, DigitalPulseRings } from './BrandElements';
 
 export const OrganizerSection: React.FC = () => {
   return (
@@ -13,10 +13,6 @@ export const OrganizerSection: React.FC = () => {
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <DigitalPulsePatternBg theme="dark" className="opacity-[0.12]" />
-        <IsometricDataVortex
-          theme="dark"
-          className="hidden lg:block absolute -left-20 -top-12 w-[360px] opacity-[0.14]"
-        />
         <DigitalPulseRings
           theme="dark"
           className="hidden md:block absolute -right-24 -bottom-24 w-[320px] opacity-[0.16]"

@@ -6,7 +6,6 @@ import { ScrollReveal } from '../ScrollReveal';
 import {
   DataVortexTileBg,
   DigitalPulseRings,
-  IsometricDataVortex,
   VortexElement,
 } from '../BrandElements';
 import { OFFICIAL_LINKS } from '../../data/siteData';
@@ -323,10 +322,6 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
       {theme === 'offwhite' && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <DataVortexTileBg theme="light" className="opacity-[0.08]" />
-          <IsometricDataVortex
-            theme="light"
-            className="hidden sm:block absolute -right-14 -top-10 w-[400px] lg:w-[480px] opacity-[0.14]"
-          />
         </div>
       )}
 
