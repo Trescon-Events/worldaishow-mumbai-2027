@@ -156,41 +156,53 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-[#E6DEC9] bg-gradient-to-b from-[#FBF8F1] via-[#F8F3E7] to-[#F4EDE0]"
+      className="relative overflow-hidden border-t border-[#1A4B9C]/45 bg-[#02122B]"
     >
       {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">
-        {/* Section Heading for Past Series Sponsors & Partners */}
-        <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
-          <h2 className="type-h2 text-[#071224]">
-            Past Series{' '}
-            <span className="text-[#D49B00]">Sponsors &amp; Partners</span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#3D4F69]">
-            Global enterprise technology leaders and public sector institutions
-          </p>
-        </ScrollReveal>
+      <div className="relative overflow-hidden">
+        {/* Bespoke AI Chip & Orbital Network Background Image */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <img
+            src={assetUrl('/images/sponsors/past-sponsors-ai-bg.jpg')}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#021028]/60 via-[#021433]/42 to-[#021028]/68" />
+        </div>
 
-        {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
-        <ScrollReveal
-          y={32}
-          scale={0.985}
-          duration={0.65}
-          className="rounded-[10px] border border-[#E6DEC9] bg-white p-1.5 sm:p-6 shadow-[0_14px_40px_rgba(7,18,36,0.06)]"
-        >
-          <div
-            ref={logoWallRef}
-            onMouseEnter={() => setIsLogoWallHovered(true)}
-            onMouseLeave={() => setIsLogoWallHovered(false)}
-            onFocus={() => setIsLogoWallFocused(true)}
-            onBlur={() => setIsLogoWallFocused(false)}
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">
+          {/* Section Heading for Past Series Sponsors & Partners */}
+          <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
+            <h2 className="type-h2 text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+              Past Series{' '}
+              <span className="text-[#F4C542]">Sponsors &amp; Partners</span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#CDE1FA]">
+              Global enterprise technology leaders and public sector institutions
+            </p>
+          </ScrollReveal>
+
+          {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
+          <ScrollReveal
+            y={32}
+            scale={0.985}
+            duration={0.65}
+            className="rounded-[10px] border border-white/20 bg-white p-1.5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.42)]"
           >
-            <div className="mb-5 flex justify-center">
-              <div
-                role="tablist"
-                aria-label="Past series sponsors, partners, and governments"
-                className="inline-flex max-w-full rounded-[6px] border border-[#E6DEC9] bg-[#FAF6EC] p-1"
-              >
+            <div
+              ref={logoWallRef}
+              onMouseEnter={() => setIsLogoWallHovered(true)}
+              onMouseLeave={() => setIsLogoWallHovered(false)}
+              onFocus={() => setIsLogoWallFocused(true)}
+              onBlur={() => setIsLogoWallFocused(false)}
+            >
+              <div className="mb-5 flex justify-center">
+                <div
+                  role="tablist"
+                  aria-label="Past series sponsors, partners, and governments"
+                  className="inline-flex max-w-full rounded-[6px] border border-[#DCE4EE] bg-[#F4F8FD] p-1"
+                >
                 {(
                   [
                     { key: 'sponsors', label: 'Sponsors & Partners' },
@@ -305,12 +317,13 @@ export const TestimonialsSection: React.FC = () => {
             href={OFFICIAL_LINKS.sponsor}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.26)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_12px_32px_rgba(244,197,66,0.32)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
           >
             <span>Enquire Now</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </ScrollReveal>
+        </div>
       </div>
 
       {/* ================= PART 2: 3D DEPTH COVERFLOW PARTNER TESTIMONIALS WITH CONFERENCE VIDEO BG ================= */}
