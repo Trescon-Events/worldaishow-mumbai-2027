@@ -140,10 +140,10 @@ export const AttendOverviewPage: React.FC = () => {
               </div>
               <div className="p-6 sm:p-9 lg:p-10">
                 <h3 className="font-display text-[23px] sm:text-[28px] font-bold leading-tight tracking-[-0.025em] text-[#071224]">
-                  Delegate Pass — Only by Invitation and qualification
+                  Delegate Pass — By qualification
                 </h3>
                 <p className="mt-3.5 text-[15px] leading-[1.68] text-[#475569]">
-                  For enterprise technology, operations, and risk leaders. Senior enterprise technology, data, operations, and risk leaders attend by invitation, subject to qualification based on an active mandate to deploy enterprise AI.
+                  For enterprise technology, operations, and risk leaders. Senior enterprise technology, data, operations, and risk leaders attend by qualification based on an active mandate to deploy enterprise AI.
                 </p>
 
                 <ul className="mt-6 space-y-3 border-y border-[#E6ECF4] py-6 text-[14.5px] text-[#1E293B]">
@@ -230,7 +230,7 @@ export const AttendDelegatePage: React.FC = () => {
   return (
     <div>
       <InnerHero
-        eyebrow="Delegate Pass · Invitation & Qualification"
+        eyebrow="Delegate Pass · By Qualification"
         backgroundImage="/images/Attend/Mumbai-delegates-banner.jpg"
         backgroundPosition="center 27%"
         title={
@@ -238,7 +238,7 @@ export const AttendDelegatePage: React.FC = () => {
             Built for <span className="text-[#F4C542]">Enterprise CXOs.</span>
           </>
         }
-        description="Join an exclusive cohort of 300+ pre-qualified enterprise peers, from CIOs to CISOs and Transformation Heads. Access is by invitation and qualification, strictly validated to ensure every seat represents active deployment authority."
+        description="Join an exclusive cohort of 300+ pre-qualified enterprise peers, from CIOs to CISOs and Transformation Heads. Access is by qualification, strictly validated to ensure every seat represents active deployment authority."
         ctas={[
           { label: 'Book tickets', href: '/general-enquiry', variant: 'primary' },
           { label: 'View 2-Day Programme', href: '/agenda', variant: 'secondary' },

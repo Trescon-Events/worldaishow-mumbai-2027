@@ -156,7 +156,7 @@ export const NetworkingOverviewPage: React.FC = () => {
       </section>
 
       <InnerClosingCta
-        description="Apply for a Delegate Pass (Only by Invitation and qualification) or enquire about commercial sponsorship for Mumbai 2027 (20–21 April 2027 · 2 Days)."
+        description="Apply for a Delegate Pass (By qualification) or enquire about commercial sponsorship for Mumbai 2027 (20–21 April 2027 · 2 Days)."
       />
     </div>
   );

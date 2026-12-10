@@ -422,7 +422,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'delegate-qualification',
     question: 'Who qualifies for a Delegate Pass?',
     answer:
-      'The Delegate Pass is by invitation and qualification, reserved for senior enterprise technology, data, operations, and risk leaders (CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers) holding an active mandate to deploy enterprise AI.',
+      'The Delegate Pass is by qualification, reserved for senior enterprise technology, data, operations, and risk leaders (CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers) holding an active mandate to deploy enterprise AI.',
   },
   {
     id: 'two-day-programme',
