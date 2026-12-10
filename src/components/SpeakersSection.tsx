@@ -2,11 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
-import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
-import { DigitalPulseRings } from './BrandElements';
+import { DigitalPulseRings, VortexElement } from './BrandElements';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
 
@@ -200,16 +199,14 @@ export const SpeakersSection: React.FC = () => {
           }}
         />
 
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-60" />
+        <div className="brand-micro-texture-dark absolute inset-0 opacity-50" />
         <DigitalPulseRings
           theme="dark"
-          className="absolute -left-24 -top-24 w-[380px] opacity-40"
+          className="absolute -left-24 -top-24 w-[360px] opacity-[0.16]"
         />
-
-        <AnimatedVortex
+        <VortexElement
           theme="dark"
-          speed={1.75}
-          className="relative ml-auto w-[86%] sm:w-[72%] lg:w-[60%] max-w-[920px] translate-x-[6%] -translate-y-[6%]"
+          className="hidden sm:block absolute -right-28 -top-24 w-[480px] lg:w-[580px] opacity-[0.18]"
         />
 
         {/* Soft bottom radial stage floor illumination */}

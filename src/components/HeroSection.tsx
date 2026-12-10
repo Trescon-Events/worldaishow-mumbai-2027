@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Calendar, MapPin, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
-import { DigitalPulseRings, IsometricDataVortex } from './BrandElements';
 
 interface HeroSectionProps {
   videoSrc?: string;
@@ -26,13 +25,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   isVideoPausedRef.current = isVideoPaused;
 
-  // Subtle GPU scroll-linked cinematic parallax & zoom on the full-bleed video
+  const shouldReduceMotion = useReducedMotion();
+
+  // Subtle GPU scroll-linked cinematic parallax & zoom on the full-bleed video + Vortex-Extended overlay
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
   const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const vortexY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
 
   // Start immediately when ready and auto-pause off-screen to preserve GPU/battery
   useEffect(() => {
@@ -128,16 +130,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Layer 2: Directional Midnight Core Readability Scrim (Brand Book p. 45 Overlays) */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
-        {/* Layer 3: Subtle Micro-Linear Texture + Isometric Data Vortex Accent */}
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-45" />
-        <IsometricDataVortex
-          theme="dark"
-          className="hidden lg:block absolute -right-12 top-1/2 w-[540px] -translate-y-1/2 opacity-60"
-        />
-        <DigitalPulseRings
-          theme="dark"
-          className="hidden md:block absolute -left-24 -bottom-24 w-[340px] opacity-35"
-        />
+        {/* Layer 3: Official Brand Book Micro-Linear Texture + Vortex-Extended Hero Sweep */}
+        <div className="brand-micro-texture-dark absolute inset-0 opacity-40" />
+        <motion.div
+          style={
+            shouldReduceMotion
+              ? undefined
+              : { y: vortexY }
+          }
+          className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+        >
+          <img
+            src={assetUrl('/images/brand/vortex-extended.svg')}
+            alt=""
+            width={2174}
+            height={1143}
+            decoding="async"
+            loading="eager"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(108deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.48) 38%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.92) 100%)',
+              maskImage:
+                'linear-gradient(108deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.48) 38%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.92) 100%)',
+            }}
+            className="absolute max-w-none select-none opacity-[0.26] sm:opacity-[0.28] lg:opacity-[0.30] mix-blend-screen w-[155%] -right-[18%] bottom-[84px] sm:w-[130%] sm:-right-[10%] sm:bottom-[58px] md:w-[112%] md:-right-[8%] md:bottom-[44px] lg:w-[96%] xl:w-[90%] 2xl:max-w-[1680px] lg:-right-[5%] lg:bottom-auto lg:top-1/2 lg:-translate-y-[46%]"
+          />
+        </motion.div>
 
         {/* Layer 4: Subtle Film Grain */}
         <div className="hero-cinema-grain absolute inset-0" />

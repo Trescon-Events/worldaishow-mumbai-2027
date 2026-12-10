@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
-import { DigitalPulseRings } from './BrandElements';
+import { DigitalPulsePatternBg, DigitalPulseRings, VortexElement } from './BrandElements';
 
 const PASS_DETAILS = [
   { label: 'Dates', value: '20–21 April 2027 (Two Days)' },
@@ -22,9 +22,9 @@ export const TicketsSection: React.FC = () => {
       id="tickets"
       className="relative overflow-hidden border-t border-[#0069B8]/35 bg-[#08121E] py-10 sm:py-12 lg:py-14"
     >
-      {/* Brand Book Digital Pulse + Micro-Linear Texture Dark Backdrop */}
+      {/* Official Digital Pulse Pattern + Digital-Pulse & Vortex-Element Accents */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-60" />
+        <DigitalPulsePatternBg theme="dark" className="opacity-[0.14]" />
         <div
           className="absolute inset-0"
           style={{
@@ -34,7 +34,11 @@ export const TicketsSection: React.FC = () => {
         />
         <DigitalPulseRings
           theme="dark"
-          className="hidden md:block absolute -left-24 -top-24 w-[360px] opacity-40"
+          className="hidden md:block absolute -left-24 -top-24 w-[360px] opacity-[0.16]"
+        />
+        <VortexElement
+          theme="dark"
+          className="hidden lg:block absolute -right-28 -bottom-28 w-[460px] opacity-[0.16]"
         />
       </div>
 

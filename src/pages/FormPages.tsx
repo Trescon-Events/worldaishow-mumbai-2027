@@ -2,15 +2,15 @@ import React from 'react';
 import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
 import type { FormPageConfig } from '../data/innerPagesData';
 import { HubspotFormCard } from '../components/inner/HubspotFormCard';
-import { AnimatedVortex } from '../components/AnimatedVortex';
+import { DigitalPulsePatternBg, VortexExtended } from '../components/BrandElements';
 import { AppLink } from '../router/Router';
 
 export const EnquiryOrOnboardingPage: React.FC<{ config: FormPageConfig }> = ({ config }) => {
   return (
     <section className="relative min-h-screen w-full overflow-x-clip bg-[#08121E] text-white">
-      {/* Subtle Ambient Backdrop + Micro-Linear Texture + Animated Brandbook Vortex */}
+      {/* Subtle Ambient Backdrop + Official Digital Pulse Pattern & Vortex-Extended Sweep */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-50" />
+        <DigitalPulsePatternBg theme="dark" className="opacity-[0.11]" />
         <div
           className="absolute inset-0"
           style={{
@@ -18,10 +18,15 @@ export const EnquiryOrOnboardingPage: React.FC<{ config: FormPageConfig }> = ({ 
               'radial-gradient(880px circle at 14% 12%, rgba(0, 105, 184, 0.22), transparent 62%), radial-gradient(760px circle at 88% 22%, rgba(0, 158, 173, 0.14), transparent 64%)',
           }}
         />
-        <AnimatedVortex
+        <VortexExtended
           theme="dark"
-          speed={1.2}
-          className="ml-auto w-[65%] max-w-[900px] translate-x-[10%] -translate-y-[6%] opacity-55"
+          className="hidden md:block absolute -right-[8%] top-8 w-[82%] max-w-[1160px] opacity-[0.18]"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(115deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,1) 100%)',
+            maskImage:
+              'linear-gradient(115deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,1) 100%)',
+          }}
         />
       </div>
 

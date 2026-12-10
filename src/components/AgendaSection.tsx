@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, TALKING_POINTS } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
+import { DataVortexTileBg, IsometricDataVortex } from './BrandElements';
 
 type BreakpointMode = 'desktop' | 'tablet' | 'mobile';
 
@@ -182,7 +183,12 @@ export const AgendaSection: React.FC = () => {
       }}
       className="relative scroll-mt-20 overflow-x-clip border-t border-[#CCE1F1] bg-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
-      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+      <DataVortexTileBg theme="light" className="opacity-[0.08]" />
+      <IsometricDataVortex
+        theme="light"
+        className="hidden md:block absolute -right-16 -top-12 w-[420px] lg:w-[500px] opacity-[0.15]"
+      />
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Exact Approved Header */}
         <motion.div

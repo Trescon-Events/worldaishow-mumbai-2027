@@ -3,8 +3,12 @@ import { ArrowRight, Calendar, MapPin, Award } from 'lucide-react';
 import { AppLink, useRouter } from '../../router/Router';
 import { assetUrl } from '../../utils/assetUrl';
 import { ScrollReveal } from '../ScrollReveal';
-import { AnimatedVortex } from '../AnimatedVortex';
-import { DigitalPulseRings } from '../BrandElements';
+import {
+  DataVortexTileBg,
+  DigitalPulseRings,
+  IsometricDataVortex,
+  VortexElement,
+} from '../BrandElements';
 import { OFFICIAL_LINKS } from '../../data/siteData';
 import type { InnerCardItem, SubNavTab } from '../../data/innerPagesData';
 
@@ -111,7 +115,17 @@ export const InnerHero: React.FC<InnerHeroProps> = ({
               'radial-gradient(640px circle at 78% 36%, rgba(0, 158, 173, 0.16), rgba(0, 105, 184, 0.14) 46%, transparent 74%)',
           }}
         />
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-35" />
+        <div className="brand-micro-texture-dark absolute inset-0 opacity-30" />
+        <VortexElement
+          theme="dark"
+          className="hidden md:block absolute -right-28 top-1/2 w-[420px] lg:w-[500px] -translate-y-1/2 opacity-[0.16]"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(95deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,1) 100%)',
+            maskImage:
+              'linear-gradient(95deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,1) 100%)',
+          }}
+        />
         <div className="hero-cinema-grain absolute inset-0" />
       </div>
 
@@ -307,12 +321,11 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
   return (
     <section id={id} className={`relative overflow-hidden py-10 sm:py-12 lg:py-14 ${bgClass}`}>
       {theme === 'offwhite' && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden" aria-hidden="true">
-          <div className="brand-micro-texture-light absolute inset-0 opacity-45" />
-          <AnimatedVortex
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <DataVortexTileBg theme="light" className="opacity-[0.08]" />
+          <IsometricDataVortex
             theme="light"
-            animated={false}
-            className="ml-auto w-[76%] sm:w-[60%] max-w-[820px] translate-x-[8%] -translate-y-[8%]"
+            className="hidden sm:block absolute -right-14 -top-10 w-[400px] lg:w-[480px] opacity-[0.14]"
           />
         </div>
       )}
@@ -432,7 +445,7 @@ export const InnerClosingCta: React.FC<InnerClosingCtaProps> = ({
             />
             <DigitalPulseRings
               theme="light"
-              className="hidden md:block absolute -right-24 -top-24 w-[280px] opacity-35"
+              className="hidden md:block absolute -right-24 -top-24 w-[280px] opacity-[0.14]"
             />
             {/* Subtle Atmospheric Daylight Wash */}
             <div

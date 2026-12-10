@@ -2,11 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, STRATEGIC_MEDIA_PARTNERS } from '../data/siteData';
-import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
-import { DataVortexTileBg } from './BrandElements';
+import { DataVortexTileBg, IsometricDataVortex } from './BrandElements';
 
 const MEDIA_DELIVERABLES = [
   'Accredited access to main-stage keynotes & closed executive briefings',
@@ -26,15 +25,15 @@ export const PartnerWithUsSection: React.FC = () => {
       id="partners"
       className="relative overflow-hidden border-t border-[#CCE1F1] bg-gradient-to-b from-[#E5F0F8] via-[#F2F7FB] to-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
-      {/* Official Brand Book Data Vortex Pattern + Sweeping Top-Right Vortex */}
-      <DataVortexTileBg theme="light" />
+      {/* Official Brand Book Data Vortex Pattern + Isometric Vortex-Skew Accent */}
+      <DataVortexTileBg theme="light" className="opacity-[0.10]" />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        <AnimatedVortex
+        <IsometricDataVortex
           theme="light"
-          className="ml-auto w-[82%] sm:w-[68%] lg:w-[56%] max-w-[880px] translate-x-[6%] -translate-y-[6%]"
+          className="absolute -right-12 -top-8 w-[340px] sm:w-[460px] lg:w-[540px] opacity-[0.16]"
         />
       </div>
 

@@ -10,7 +10,7 @@ import {
 import { assetUrl } from '../utils/assetUrl';
 import { SmartImage } from './SmartImage';
 import { ScrollReveal } from './ScrollReveal';
-import { DigitalPulseRings } from './BrandElements';
+import { DigitalPulseRings, IsometricDataVortex, VortexExtended } from './BrandElements';
 
 const LOGO_WALL_AUTO_MS = 7000;
 const SLOW_GLIDE_EASE: [number, number, number, number] = [0.25, 0.85, 0.3, 1];
@@ -217,10 +217,20 @@ export const TestimonialsSection: React.FC = () => {
             )}
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#08121E]/68 via-[#002A4A]/48 to-[#08121E]/78" />
-          <div className="brand-micro-texture-dark absolute inset-0 opacity-45" />
+          <div className="brand-micro-texture-dark absolute inset-0 opacity-40" />
+          <VortexExtended
+            theme="dark"
+            className="hidden md:block absolute -right-[8%] -top-10 w-[86%] max-w-[1280px] opacity-[0.18]"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(120deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,1) 100%)',
+              maskImage:
+                'linear-gradient(120deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,1) 100%)',
+            }}
+          />
           <DigitalPulseRings
             theme="dark"
-            className="hidden lg:block absolute -right-28 -top-24 w-[380px] opacity-35"
+            className="hidden lg:block absolute -left-24 -bottom-24 w-[360px] opacity-[0.15]"
           />
         </div>
 
@@ -431,7 +441,11 @@ export const TestimonialsSection: React.FC = () => {
           />
           <DigitalPulseRings
             theme="light"
-            className="hidden md:block absolute -left-24 top-8 w-[340px] opacity-45"
+            className="hidden md:block absolute -left-24 top-8 w-[340px] opacity-[0.14]"
+          />
+          <IsometricDataVortex
+            theme="light"
+            className="hidden lg:block absolute -right-16 -bottom-10 w-[440px] opacity-[0.15]"
           />
         </div>
 

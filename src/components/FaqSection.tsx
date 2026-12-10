@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { FAQ_ITEMS, OFFICIAL_LINKS } from '../data/siteData';
 import { EXECUTIVE_EASE, REVEAL_VIEWPORT, ScrollReveal } from './ScrollReveal';
+import { DigitalPulsePatternBg } from './BrandElements';
 
 export const FaqSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
@@ -12,7 +13,17 @@ export const FaqSection: React.FC = () => {
       id="faq"
       className="relative overflow-hidden border-t border-[#CCE1F1] bg-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
-      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+      <DigitalPulsePatternBg
+        theme="light"
+        className="opacity-[0.13]"
+        style={{
+          WebkitMaskImage:
+            'radial-gradient(90% 90% at 15% 20%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.08) 100%)',
+          maskImage:
+            'radial-gradient(90% 90% at 15% 20%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.08) 100%)',
+        }}
+      />
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Sticky Swiss Reading Room Left Column */}

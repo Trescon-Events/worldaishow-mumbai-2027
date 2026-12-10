@@ -20,6 +20,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { AUDIENCE_PROFILES, OFFICIAL_LINKS, PRIORITY_SECTORS } from '../data/siteData';
+import { DigitalPulsePatternBg } from './BrandElements';
 
 const profileIcons = [Cpu, Database, Settings2, ShieldCheck];
 
@@ -49,9 +50,19 @@ export const WhosInTheRoomSection: React.FC = () => {
   return (
     <section
       id="networking"
-      className="relative border-t border-[#CCE1F1] bg-white py-10 sm:py-12 lg:py-14"
+      className="relative overflow-hidden border-t border-[#CCE1F1] bg-white py-10 sm:py-12 lg:py-14"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+      <DigitalPulsePatternBg
+        theme="light"
+        className="opacity-[0.12]"
+        style={{
+          WebkitMaskImage:
+            'radial-gradient(85% 85% at 88% 14%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%)',
+          maskImage:
+            'radial-gradient(85% 85% at 88% 14%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%)',
+        }}
+      />
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Header Row */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}

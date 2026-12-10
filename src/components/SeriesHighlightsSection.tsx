@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { REACH_METRICS, SERIES_HIGHLIGHTS } from '../data/siteData';
 import { AnimatedCounter, EXECUTIVE_EASE, ScrollReveal } from './ScrollReveal';
+import { DataVortexTileBg } from './BrandElements';
 
 type MetricsTab = 'highlights' | 'reach';
 
@@ -123,7 +124,17 @@ export const SeriesHighlightsSection: React.FC = () => {
       }}
       className="relative overflow-hidden border-t border-[#CCE1F1] bg-[#F7F9FC] pt-9 sm:pt-11 lg:pt-12 pb-4 sm:pb-5 lg:pb-6"
     >
-      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+      <DataVortexTileBg
+        theme="light"
+        className="opacity-[0.09]"
+        style={{
+          WebkitMaskImage:
+            'linear-gradient(115deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,1) 100%)',
+          maskImage:
+            'linear-gradient(115deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,1) 100%)',
+        }}
+      />
       <span id="our-reach" className="sr-only" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
