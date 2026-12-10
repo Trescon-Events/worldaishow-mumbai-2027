@@ -12,12 +12,11 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  videoSrc = '/videos/hero-ai-network-qhd.mp4',
+  videoSrc = '/videos/hero-ai-network-4k.mp4',
   videoWebmSrc,
   posterSrc = '/images/hero-ai-tech-poster.jpg',
 }) => {
-  const resolvedWebmSrc =
-    videoWebmSrc ?? (videoSrc === '/videos/hero-ai-network-qhd.mp4' ? '/videos/hero-ai-network-qhd.webm' : undefined);
+  const resolvedWebmSrc = videoWebmSrc;
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoPaused, setIsVideoPaused] = useState(false);
@@ -32,8 +31,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
   const vortexY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
 
   // Start immediately when ready and auto-pause off-screen to preserve GPU/battery
@@ -96,12 +95,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="home"
       className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#08121E] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between text-white"
     >
-      {/* ================= FULL-BLEED AI TECHNOLOGY VIDEO + BRAND BOOK OVERLAYS ================= */}
+      {/* ================= FULL-BLEED NATIVE 4K AI TECHNOLOGY VIDEO + CLEAN READABILITY SCRIM ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Layer 1: Full-bleed Sovereign Blue & Signal Teal AI technology video */}
+        {/* Layer 1: Native 4K UHD (3840x2160) Hardware-Decoded Video — Zero CSS filter or haze softening */}
         <motion.div
-          style={{ y: videoY, scale: videoScale }}
-          className="absolute inset-0 h-full w-full will-change-transform isolate"
+          style={shouldReduceMotion ? undefined : { y: videoY, scale: videoScale }}
+          className="absolute inset-0 h-full w-full"
         >
           <video
             key={videoSrc}
@@ -119,26 +118,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 v.play().catch(() => {});
               }
             }}
-            className="hero-video-grade h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center"
           >
             {resolvedWebmSrc && <source src={assetUrl(resolvedWebmSrc)} type="video/webm" />}
             <source src={assetUrl(videoSrc)} type="video/mp4" />
           </video>
-          <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
 
-        {/* Layer 2: Directional Midnight Core Readability Scrim (Brand Book p. 45 Overlays) */}
+        {/* Layer 2: Surgical Left-Anchored Midnight Core Readability Scrim (Crystal-Clear Right 4K Showcase) */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
-        {/* Layer 3: Official Brand Book Micro-Linear Texture + Vortex-Extended Hero Sweep */}
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-40" />
+        {/* Layer 3: Official Brand Book Vortex-Extended Right Accent */}
         <motion.div
           style={
             shouldReduceMotion
               ? undefined
               : { y: vortexY }
           }
-          className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <img
             src={assetUrl('/images/brand/vortex-extended.svg')}
@@ -156,9 +153,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute select-none opacity-[0.24] sm:opacity-[0.26] lg:opacity-[0.28] mix-blend-screen w-[92%] max-w-[380px] -right-[10%] bottom-[86px] sm:w-[74%] sm:max-w-[520px] sm:-right-[6%] sm:bottom-[64px] md:w-[62%] md:max-w-[580px] md:-right-[4%] md:bottom-[54px] lg:w-[52%] lg:max-w-[660px] lg:-right-[2%] lg:bottom-auto lg:top-1/2 lg:-translate-y-[48%] xl:w-[46%] xl:max-w-[740px] xl:right-0 2xl:max-w-[820px] 2xl:right-[2%]"
           />
         </motion.div>
-
-        {/* Layer 4: Subtle Film Grain */}
-        <div className="hero-cinema-grain absolute inset-0" />
       </div>
 
       {/* ================= FOREGROUND EDITORIAL CONFERENCE CONTENT ================= */}
