@@ -18,7 +18,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoPaused, setIsVideoPaused] = useState(false);
   const isVideoPausedRef = useRef(false);
-  const [spotlight, setSpotlight] = useState({ x: 68, y: 42, active: false });
 
   isVideoPausedRef.current = isVideoPaused;
 
@@ -68,13 +67,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
-  };
-
   const scrollToAftermovie = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('aftermovie');
     if (target) {
@@ -89,8 +81,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={sectionRef}
       id="home"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#030814] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between text-white"
     >
       {/* ================= FULL-BLEED VIBRANT AI TECHNOLOGY VIDEO BACKGROUND ================= */}
@@ -119,16 +109,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Layer 2: Directional Midnight Obsidian Readability Scrim */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
-        {/* Layer 3: Subtle Film Grain & Interactive Electric-Blue / Gold Cursor Glow */}
+        {/* Layer 3: Subtle Film Grain */}
         <div className="hero-cinema-grain absolute inset-0" />
-        <div
-          className="absolute inset-0 transition-opacity duration-700"
-          style={{
-            background: spotlight.active
-              ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(0, 145, 240, 0.22), rgba(244, 197, 66, 0.14) 45%, transparent 72%)`
-              : 'radial-gradient(560px at 80% 30%, rgba(0, 145, 240, 0.18), transparent 64%), radial-gradient(520px at 66% 80%, rgba(244, 197, 66, 0.14), transparent 66%)',
-          }}
-        />
       </div>
 
       {/* ================= FOREGROUND EDITORIAL CONFERENCE CONTENT ================= */}
