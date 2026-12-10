@@ -2,11 +2,28 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+const BUILD_ID = Date.now().toString(36);
+
+function emitVersionManifest() {
+  return {
+    name: 'emit-version-manifest',
+    generateBundle(this: {
+      emitFile: (file: { type: 'asset'; fileName: string; source: string }) => void;
+    }) {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: JSON.stringify({ build: BUILD_ID }),
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), emitVersionManifest()],
   define: {
-    __APP_BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+    __APP_BUILD_ID__: JSON.stringify(BUILD_ID),
   },
   server: {
     host: 'localhost',
