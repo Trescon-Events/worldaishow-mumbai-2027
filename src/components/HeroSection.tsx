@@ -93,17 +93,17 @@ export const HeroSection: React.FC = () => {
           className="absolute inset-0 h-full w-full will-change-transform isolate"
         >
           <video
-            key="hero-ai-tech-bg"
+            key="hero-ai-network-hd"
             ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
-            poster={assetUrl('/images/hero-mumbai-enterprise.jpg')}
+            poster={assetUrl('/images/hero-ai-tech-poster.jpg')}
             className="hero-video-grade h-full w-full object-cover object-center"
           >
-            <source src={assetUrl('/videos/hero-ai-tech-bg.mp4')} type="video/mp4" />
+            <source src={assetUrl('/videos/hero-ai-network-hd.mp4')} type="video/mp4" />
           </video>
           <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
