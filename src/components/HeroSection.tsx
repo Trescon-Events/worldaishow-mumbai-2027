@@ -175,39 +175,39 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="w-full max-w-[270px] h-auto sm:w-auto sm:max-w-none sm:h-[clamp(86px,14.5vh,148px)] object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
               />
               <div className="mt-3 sm:mt-3.5">
-                <span className="inline-flex items-center gap-2.5 rounded-[4px] border border-[#009EAD]/55 bg-[#08121E]/75 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-white backdrop-blur-md">
+                <span className="inline-flex items-center gap-2.5 rounded-[4px] border border-[#33B1BD]/65 bg-[#08121E]/88 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] backdrop-blur-md">
                   <span>50th Global Edition</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#009EAD]" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#33B1BD]" aria-hidden="true" />
                   <span>India</span>
                 </span>
               </div>
             </div>
 
-            {/* Proportional 2-Line Editorial Tagline (Space Grotesk + Signal Teal highlight) */}
-            <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),52px)] font-bold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            {/* Proportional 2-Line Editorial Tagline (Space Grotesk + High-Contrast Signal Teal 300 highlight) */}
+            <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),52px)] font-bold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(8,18,30,0.92)]">
               <span className="block sm:whitespace-nowrap">
                 The World&apos;s Longest Running
               </span>
               <span className="block sm:whitespace-nowrap">
                 AI Show Series{' '}
-                <span className="whitespace-nowrap text-[#33B1BD]">comes back to India</span>
+                <span className="whitespace-nowrap text-[#66C5CE] drop-shadow-[0_4px_24px_rgba(8,18,30,0.95)]">comes back to India</span>
               </span>
             </h1>
 
             {/* Highlighted Date & Venue — Brand Book Pulse Orange Accent Indicators */}
             <div className="mt-4 sm:mt-[clamp(18px,3.2vh,34px)] flex flex-wrap items-center gap-x-4 sm:gap-x-8 gap-y-2">
-              <span className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+              <span className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_3px_18px_rgba(8,18,30,0.9)]">
                 <Calendar className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F15928]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+              <span className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_3px_18px_rgba(8,18,30,0.9)]">
                 <MapPin className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F15928]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
 
             {/* Concise Executive Description */}
-            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14px] sm:text-[clamp(14.5px,min(1.4vw,2.1vh),18px)] leading-[1.55] sm:leading-[1.6] text-[#CCE1F1] drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
+            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14.5px] sm:text-[clamp(15px,min(1.4vw,2.1vh),18.5px)] font-medium leading-[1.58] sm:leading-[1.62] text-[#F2F7FB] drop-shadow-[0_2px_16px_rgba(8,18,30,0.95)]">
               {SITE_META.subheadline}
             </p>
 
@@ -228,7 +228,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   href={OFFICIAL_LINKS.delegate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#33B1BD] hover:text-[#33B1BD]"
+                  className="group inline-flex items-center gap-2 border-b-[1.5px] border-white/80 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white drop-shadow-[0_2px_12px_rgba(8,18,30,0.9)] transition-colors hover:border-[#66C5CE] hover:text-[#66C5CE]"
                 >
                   <span>Book Tickets</span>
                   <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />

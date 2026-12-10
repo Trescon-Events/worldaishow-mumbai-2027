@@ -142,14 +142,15 @@ body {
 
 .hero-cinema-scrim {
   background:
-    linear-gradient(96deg, rgba(8, 18, 30, 0.86) 0%, rgba(8, 18, 30, 0.64) 36%, rgba(8, 18, 30, 0.22) 60%, rgba(8, 18, 30, 0.04) 100%),
-    linear-gradient(180deg, rgba(8, 18, 30, 0.34) 0%, rgba(8, 18, 30, 0) 20%, rgba(8, 18, 30, 0) 78%, rgba(8, 18, 30, 0.42) 100%);
+    radial-gradient(64% 76% at 28% 54%, rgba(8, 18, 30, 0.68) 0%, rgba(8, 18, 30, 0.34) 54%, rgba(8, 18, 30, 0) 100%),
+    linear-gradient(92deg, rgba(8, 18, 30, 0.94) 0%, rgba(8, 18, 30, 0.88) 38%, rgba(8, 18, 30, 0.72) 56%, rgba(8, 18, 30, 0.34) 74%, rgba(8, 18, 30, 0.08) 100%),
+    linear-gradient(180deg, rgba(8, 18, 30, 0.42) 0%, rgba(8, 18, 30, 0) 20%, rgba(8, 18, 30, 0) 76%, rgba(8, 18, 30, 0.56) 100%);
 }
 
 @media (max-width: 767px) {
   .hero-cinema-scrim {
     background:
-      linear-gradient(180deg, rgba(8, 18, 30, 0.72) 0%, rgba(8, 18, 30, 0.56) 54%, rgba(8, 18, 30, 0.78) 100%);
+      linear-gradient(180deg, rgba(8, 18, 30, 0.86) 0%, rgba(8, 18, 30, 0.80) 54%, rgba(8, 18, 30, 0.90) 100%);
   }
 }
 
