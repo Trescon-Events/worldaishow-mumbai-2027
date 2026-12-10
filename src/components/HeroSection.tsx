@@ -183,14 +183,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </div>
 
-            {/* Proportional 2-Line Editorial Tagline (Space Grotesk + High-Contrast Signal Teal 300 highlight) */}
+            {/* Proportional 2-Line Editorial Tagline (Space Grotesk + Pulse Orange highlight) */}
             <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),52px)] font-bold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(8,18,30,0.92)]">
               <span className="block sm:whitespace-nowrap">
                 The World&apos;s Longest Running
               </span>
               <span className="block sm:whitespace-nowrap">
                 AI Show Series{' '}
-                <span className="whitespace-nowrap text-[#66C5CE] drop-shadow-[0_4px_24px_rgba(8,18,30,0.95)]">comes back to India</span>
+                <span className="whitespace-nowrap text-[#F15928] drop-shadow-[0_4px_24px_rgba(8,18,30,0.95)]">comes back to India</span>
               </span>
             </h1>
 
