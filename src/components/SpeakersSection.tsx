@@ -24,13 +24,9 @@ const VISIBLE_OFFSETS: Record<StageTier, number[]> = {
   mobile: [-1, 0, 1],
 };
 
-// Brand Book studio portrait auras (Cloud White core -> Sovereign Blue 50/200 -> Signal Teal highlight)
-const ARCH_AURAS = [
-  'radial-gradient(120% 95% at 50% 40%, #FFFFFF 0%, #F2F7FB 36%, #99C3E3 72%, #0069B8 100%)',
-  'radial-gradient(120% 95% at 44% 38%, #FFFFFF 0%, #E5F5F7 34%, #66C5CE 70%, #009EAD 100%)',
-  'radial-gradient(120% 95% at 56% 40%, #FFFFFF 0%, #E5F0F8 36%, #66A5D4 72%, #005493 100%)',
-  'radial-gradient(120% 95% at 50% 36%, #FFFFFF 0%, #E5F5F7 36%, #99D8DE 70%, #007E8A 100%)',
-];
+// Uniform Sovereign Blue studio portrait aura for all speakers
+const UNIFORM_SPEAKER_AURA =
+  'radial-gradient(120% 95% at 50% 40%, #FFFFFF 0%, #F2F7FB 36%, #99C3E3 72%, #0069B8 100%)';
 
 export const SpeakersSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(2); // CP Gurnani / balanced center start
@@ -258,7 +254,7 @@ export const SpeakersSection: React.FC = () => {
               const isCenter = rel === 0;
               const isFocused = rel === focusRel;
               const dims = getCardDimensions(focusDist);
-              const aura = ARCH_AURAS[idx % ARCH_AURAS.length];
+              const aura = UNIFORM_SPEAKER_AURA;
 
               return (
                 <motion.button

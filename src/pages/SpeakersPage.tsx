@@ -7,12 +7,8 @@ import { SmartImage } from '../components/SmartImage';
 import { AppLink } from '../router/Router';
 import { OFFICIAL_LINKS } from '../data/siteData';
 
-const SPEAKER_AURAS = [
-  'radial-gradient(120% 95% at 50% 40%, #FFFFFF 0%, #F2F7FB 36%, #99C3E3 72%, #0069B8 100%)',
-  'radial-gradient(120% 95% at 44% 38%, #FFFFFF 0%, #E5F5F7 34%, #66C5CE 70%, #009EAD 100%)',
-  'radial-gradient(120% 95% at 56% 40%, #FFFFFF 0%, #E5F0F8 36%, #66A5D4 72%, #005493 100%)',
-  'radial-gradient(120% 95% at 50% 36%, #FFFFFF 0%, #E5F5F7 36%, #99D8DE 70%, #007E8A 100%)',
-];
+const UNIFORM_SPEAKER_AURA =
+  'radial-gradient(120% 95% at 50% 40%, #FFFFFF 0%, #F2F7FB 36%, #99C3E3 72%, #0069B8 100%)';
 
 export const SpeakersPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -82,14 +78,14 @@ export const SpeakersPage: React.FC = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {filteredSpeakers.map((speaker, idx) => (
+              {filteredSpeakers.map((speaker) => (
                 <article
                   key={speaker.id}
                   className="group flex flex-col overflow-hidden rounded-[8px] border border-[#CCE1F1] bg-white shadow-[0_10px_28px_rgba(8,18,30,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0069B8] hover:shadow-[0_20px_46px_rgba(0,105,184,0.12)]"
                 >
                   <div
                     className="relative aspect-[4/4.35] w-full overflow-hidden border-b-[3px] border-[#0069B8]"
-                    style={{ background: SPEAKER_AURAS[idx % SPEAKER_AURAS.length] }}
+                    style={{ background: UNIFORM_SPEAKER_AURA }}
                   >
                     <SmartImage
                       src={speaker.image}
