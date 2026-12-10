@@ -8,13 +8,17 @@ import { DigitalPulseRings, IsometricDataVortex } from './BrandElements';
 
 interface HeroSectionProps {
   videoSrc?: string;
+  videoWebmSrc?: string;
   posterSrc?: string;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  videoSrc = '/videos/hero-ai-network-fast.mp4',
+  videoSrc = '/videos/hero-ai-network-qhd.mp4',
+  videoWebmSrc,
   posterSrc = '/images/hero-ai-tech-poster.jpg',
 }) => {
+  const resolvedWebmSrc =
+    videoWebmSrc ?? (videoSrc === '/videos/hero-ai-network-qhd.mp4' ? '/videos/hero-ai-network-qhd.webm' : undefined);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoPaused, setIsVideoPaused] = useState(false);
@@ -28,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     offset: ['start start', 'end start'],
   });
   const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   // Start immediately when ready and auto-pause off-screen to preserve GPU/battery
   useEffect(() => {
@@ -115,6 +119,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             }}
             className="hero-video-grade h-full w-full object-cover object-center"
           >
+            {resolvedWebmSrc && <source src={assetUrl(resolvedWebmSrc)} type="video/webm" />}
             <source src={assetUrl(videoSrc)} type="video/mp4" />
           </video>
           <div className="hero-brand-duotone absolute inset-0" />
