@@ -83,170 +83,42 @@ export const HeroSection: React.FC = () => {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#F1F5FA] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between"
+      className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#030814] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between text-white"
     >
-      {/* ================= VIBRANT AI PROCESSOR BACKDROP + LIVE ISOMETRIC TELEMETRY ================= */}
-      <div
-        className={`pointer-events-none absolute inset-0 overflow-hidden ${isVideoPaused ? 'hero-ai-paused' : ''}`}
-        aria-hidden="true"
-      >
-        {/* Layer 1: High-Key Vibrant 3D AI Neural Processor & Photonic Silicon Architecture */}
+      {/* ================= FULL-BLEED VIBRANT AI TECHNOLOGY VIDEO BACKGROUND ================= */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {/* Layer 1: Full-bleed vibrant sapphire & gold AI technology video */}
         <motion.div
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 h-full w-full will-change-transform isolate"
         >
-          <img
-            src={assetUrl('/images/hero-ai-vibrant-bg.jpg')}
-            alt=""
-            width={1344}
-            height={756}
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-            className="h-full w-full object-cover object-[76%_center] sm:object-[68%_center] lg:object-center saturate-[1.28] contrast-[1.06]"
-          />
+          <video
+            key="hero-ai-tech-bg"
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster={assetUrl('/images/hero-mumbai-enterprise.jpg')}
+            className="hero-video-grade h-full w-full object-cover object-center"
+          >
+            <source src={assetUrl('/videos/hero-ai-tech-bg.mp4')} type="video/mp4" />
+          </video>
           <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
 
-        {/* Layer 2: Precision Isometric AI Circuit Data-Bus Pulses & Photonic Core Telemetry */}
-        <svg
-          viewBox="0 0 1440 810"
-          preserveAspectRatio="xMidYMid slice"
-          className="hidden md:block absolute inset-0 h-full w-full opacity-[0.9]"
-        >
-          <defs>
-            <linearGradient id="ai-stream-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00C4FF" stopOpacity="0" />
-              <stop offset="50%" stopColor="#00A6FF" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#0052A8" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="ai-stream-gold" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#F4C542" stopOpacity="0" />
-              <stop offset="50%" stopColor="#FFD152" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#D49B00" stopOpacity="0" />
-            </linearGradient>
-            <radialGradient id="ai-core-bloom" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.48" />
-              <stop offset="45%" stopColor="#0091F0" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#0091F0" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="ai-node-glow-blue" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#00C4FF" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#0091F0" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="ai-node-glow-gold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#F4C542" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#F4C542" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          {/* Breathing Photonic Core Glow Aligned Over AI Silicon Core */}
-          <circle
-            cx="1024"
-            cy="332"
-            r="138"
-            fill="url(#ai-core-bloom)"
-            className="hero-ai-node"
-          />
-
-          {/* Isometric Circuit Signal Traces Radiating from Processor Core */}
-          <path
-            d="M 1024 332 L 845 215 L 705 215"
-            fill="none"
-            stroke="url(#ai-stream-gold)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            className="hero-ai-stream"
-          />
-          <path
-            d="M 1024 332 L 1195 215 L 1365 215"
-            fill="none"
-            stroke="url(#ai-stream-blue)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            className="hero-ai-stream-slow"
-          />
-          <path
-            d="M 1024 332 L 820 495 L 650 495"
-            fill="none"
-            stroke="url(#ai-stream-blue)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            className="hero-ai-stream"
-            style={{ animationDelay: '-2.4s' }}
-          />
-          <path
-            d="M 1024 332 L 1225 495 L 1400 495"
-            fill="none"
-            stroke="url(#ai-stream-gold)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            className="hero-ai-stream-slow"
-            style={{ animationDelay: '-4.1s' }}
-          />
-          <path
-            d="M 1024 332 L 905 585 L 770 585"
-            fill="none"
-            stroke="url(#ai-stream-blue)"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            className="hero-ai-stream"
-            style={{ animationDelay: '-5.2s' }}
-          />
-          <path
-            d="M 1024 332 L 1165 590 L 1320 590"
-            fill="none"
-            stroke="url(#ai-stream-gold)"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            className="hero-ai-stream-slow"
-            style={{ animationDelay: '-1.8s' }}
-          />
-
-          {/* Precision Synaptic Circuit Beacons */}
-          {[
-            { cx: 1024, cy: 332, r: 5.5, tone: 'blue', delay: '0s' },
-            { cx: 845, cy: 215, r: 4, tone: 'gold', delay: '0.7s' },
-            { cx: 1195, cy: 215, r: 4.5, tone: 'blue', delay: '1.3s' },
-            { cx: 820, cy: 495, r: 4.5, tone: 'blue', delay: '1.9s' },
-            { cx: 1225, cy: 495, r: 4.5, tone: 'gold', delay: '0.5s' },
-            { cx: 705, cy: 215, r: 3.5, tone: 'gold', delay: '2.2s' },
-            { cx: 1365, cy: 215, r: 3.5, tone: 'blue', delay: '1.6s' },
-            { cx: 1320, cy: 590, r: 3.5, tone: 'gold', delay: '2.8s' },
-          ].map((node, i) => (
-            <g
-              key={i}
-              className="hero-ai-node"
-              style={{ animationDelay: node.delay }}
-            >
-              <circle
-                cx={node.cx}
-                cy={node.cy}
-                r={node.r * 3.4}
-                fill={node.tone === 'gold' ? 'url(#ai-node-glow-gold)' : 'url(#ai-node-glow-blue)'}
-              />
-              <circle
-                cx={node.cx}
-                cy={node.cy}
-                r={node.r}
-                fill={node.tone === 'gold' ? '#F4C542' : '#00A6FF'}
-                stroke="#FFFFFF"
-                strokeWidth="1.5"
-              />
-            </g>
-          ))}
-        </svg>
-
-        {/* Layer 3: Left-Only Text-Safe Editorial Veil (Keeps Right AI Processor 100% Crisp & Vibrant) */}
+        {/* Layer 2: Directional Midnight Obsidian Readability Scrim */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
-        {/* Layer 4: Vibrant Interactive Cobalt-Cyan & Executive-Gold Cursor Illumination */}
+        {/* Layer 3: Subtle Film Grain & Interactive Electric-Blue / Gold Cursor Glow */}
+        <div className="hero-cinema-grain absolute inset-0" />
         <div
           className="absolute inset-0 transition-opacity duration-700"
           style={{
             background: spotlight.active
-              ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(0, 180, 255, 0.17), rgba(244, 197, 66, 0.14) 44%, transparent 72%)`
-              : 'radial-gradient(520px at 72% 42%, rgba(0, 166, 255, 0.18), transparent 60%), radial-gradient(460px at 78% 66%, rgba(244, 197, 66, 0.16), transparent 62%)',
+              ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(0, 145, 240, 0.22), rgba(244, 197, 66, 0.14) 45%, transparent 72%)`
+              : 'radial-gradient(560px at 80% 30%, rgba(0, 145, 240, 0.18), transparent 64%), radial-gradient(520px at 66% 80%, rgba(244, 197, 66, 0.14), transparent 66%)',
           }}
         />
       </div>
@@ -255,21 +127,21 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-5 sm:px-8 lg:px-10 py-7 sm:py-[clamp(16px,3vh,44px)]">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-12">
-            {/* Official Hero Banner Dark Logo + 50th Global Edition • India Pill */}
+            {/* Official Hero Banner White Logo + 50th Global Edition • India Pill */}
             <div className="mb-5 sm:mb-[clamp(20px,3.6vh,38px)]">
               <SmartImage
-                src={SITE_META.logos.headerDark}
-                fallbackSrc={SITE_META.logos.remoteHeaderDark}
+                src={SITE_META.logos.heroWhite}
+                fallbackSrc={SITE_META.logos.remoteHeroWhite}
                 alt="World AI Show: The Enterprise Edition — Mumbai 2027 (50th Global Edition • India)"
                 fallbackText="WORLD AI SHOW MUMBAI 2027"
-                fallbackClassName="font-display text-2xl font-bold text-[#071224]"
+                fallbackClassName="font-display text-2xl font-bold text-white"
                 width={420}
                 height={145}
                 loading="eager"
-                className="w-full max-w-[270px] h-auto sm:w-auto sm:max-w-none sm:h-[clamp(86px,14.5vh,148px)] object-contain"
+                className="w-full max-w-[270px] h-auto sm:w-auto sm:max-w-none sm:h-[clamp(86px,14.5vh,148px)] object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
               />
               <div className="mt-3 sm:mt-3.5">
-                <span className="inline-flex items-center gap-2.5 rounded-[6px] border border-[#E7B62D] bg-white/80 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-[#071224] backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2.5 rounded-[6px] border border-[#F4C542]/55 bg-[#030814]/65 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-white backdrop-blur-md">
                   <span>50th Global Edition</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F4C542]" aria-hidden="true" />
                   <span>India</span>
@@ -278,30 +150,30 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Proportional 2-Line Editorial Tagline */}
-            <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),48px)] font-bold leading-[1.22] sm:leading-[1.18] tracking-[-0.025em] text-[#071224]">
+            <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),48px)] font-bold leading-[1.22] sm:leading-[1.18] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               <span className="block sm:whitespace-nowrap">
                 The World&apos;s Longest Running
               </span>
               <span className="block sm:whitespace-nowrap">
                 AI Show Series{' '}
-                <span className="whitespace-nowrap text-[#D49B00]">comes back to India</span>
+                <span className="whitespace-nowrap text-[#F4C542]">comes back to India</span>
               </span>
             </h1>
 
             {/* Highlighted Date & Venue — Clean Minimal Scale + Icons */}
             <div className="mt-4 sm:mt-[clamp(18px,3.2vh,34px)] flex flex-wrap items-center gap-x-4 sm:gap-x-8 gap-y-2">
-              <span className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-[#071224]">
-                <Calendar className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#D49B00]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                <Calendar className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-[#071224]">
-                <MapPin className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#D49B00]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                <MapPin className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
 
             {/* Concise Executive Description */}
-            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14px] sm:text-[clamp(14.5px,min(1.4vw,2.1vh),18px)] leading-[1.6] sm:leading-[1.68] text-[#3D4F69]">
+            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14px] sm:text-[clamp(14.5px,min(1.4vw,2.1vh),18px)] leading-[1.6] sm:leading-[1.68] text-[#DCE7F6] drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
               {SITE_META.subheadline}
             </p>
 
@@ -312,7 +184,7 @@ export const HeroSection: React.FC = () => {
                   href={OFFICIAL_LINKS.sponsor}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-11 sm:h-[clamp(46px,6vh,56px)] items-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#F4C542] px-5 sm:px-8 text-[14px] sm:text-[16px] font-semibold text-[#060A12] shadow-[0_10px_28px_rgba(212,155,0,0.24)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                  className="group inline-flex h-11 sm:h-[clamp(46px,6vh,56px)] items-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#F4C542] px-5 sm:px-8 text-[14px] sm:text-[16px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.32)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
                 >
                   <span>Enquire for Sponsorship</span>
                   <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -322,7 +194,7 @@ export const HeroSection: React.FC = () => {
                   href={OFFICIAL_LINKS.delegate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 border-b border-[#071224]/45 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-[#071224] transition-colors hover:border-[#0091F0] hover:text-[#0091F0]"
+                  className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
                 >
                   <span>Book Tickets</span>
                   <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -333,21 +205,21 @@ export const HeroSection: React.FC = () => {
                 <a
                   href="#aftermovie"
                   onClick={scrollToAftermovie}
-                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-white/90 bg-white/92 px-5 text-[13px] sm:text-[13.5px] font-semibold text-[#071224] shadow-[0_8px_24px_rgba(7,18,36,0.12)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-white active:scale-[0.98]"
+                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-white/28 bg-[#030814]/65 px-5 text-[13px] sm:text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#030814]/85 active:scale-[0.98]"
                 >
-                  <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#D49B00]" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#F4C542]" aria-hidden="true" />
                   <span>Watch Aftermovie</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={toggleVideo}
-                  aria-label={isVideoPaused ? 'Play background animation' : 'Pause background animation'}
+                  aria-label={isVideoPaused ? 'Play background video' : 'Pause background video'}
                   aria-pressed={isVideoPaused}
-                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white/92 text-[#071224] shadow-[0_8px_24px_rgba(7,18,36,0.12)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-white hover:text-[#D49B00] active:scale-[0.98]"
+                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-white/28 bg-[#030814]/65 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#030814]/85 hover:text-[#F4C542] active:scale-[0.98]"
                 >
                   {isVideoPaused ? (
-                    <Play className="h-3.5 w-3.5 fill-current text-[#D49B00]" aria-hidden="true" />
+                    <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
                   ) : (
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
