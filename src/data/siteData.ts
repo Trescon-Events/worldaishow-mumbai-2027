@@ -4,7 +4,7 @@ export interface NavItem {
 }
 
 export const OFFICIAL_LINKS = {
-  delegate: 'https://worldaishow.com/mumbai/enterprise/attend/delegate',
+  delegate: 'https://konfhub.com/world-ai-show-government-enterprise-ai',
   sponsor: 'https://worldaishow.com/mumbai/enterprise/sponsorship-enquiry',
   speaker: 'https://worldaishow.com/mumbai/enterprise/speaker-enquiry',
   partnership: 'https://worldaishow.com/mumbai/enterprise/media-enquiry',

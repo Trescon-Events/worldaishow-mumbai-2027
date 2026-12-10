@@ -15,6 +15,7 @@ import {
 } from '../components/inner/InnerPageShell';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { AppLink } from '../router/Router';
+import { OFFICIAL_LINKS } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 
 /* ================= 1. /networking — NETWORKING OVERVIEW ================= */
@@ -35,7 +36,7 @@ export const NetworkingOverviewPage: React.FC = () => {
         }
         description="300+ qualified enterprise CXOs across 2 Days in Mumbai (20–21 April 2027). Algorithmic pre-scheduled 20-minute 1-on-1 meetings, closed-door 15-CXO roundtables, and a personalized 2-day agenda builder."
         ctas={[
-          { label: 'Book tickets', href: '/attend/delegate', variant: 'primary' },
+          { label: 'Book tickets', href: OFFICIAL_LINKS.delegate, variant: 'primary' },
           { label: 'Enquire for Sponsorship', href: '/sponsorship-enquiry', variant: 'secondary' },
         ]}
       />

@@ -5,6 +5,7 @@ import { InnerHero } from '../components/inner/InnerPageShell';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SmartImage } from '../components/SmartImage';
 import { AppLink } from '../router/Router';
+import { OFFICIAL_LINKS } from '../data/siteData';
 
 const SPEAKER_AURAS = [
   'radial-gradient(120% 95% at 50% 42%, #FFFFFF 0%, #EEF9FF 36%, #9EE3FF 68%, #F4C542 100%)',
@@ -143,7 +144,7 @@ export const SpeakersPage: React.FC = () => {
                 </div>
                 <div className="mt-7 border-t border-[#E6ECF4] pt-6">
                   <AppLink
-                    to="/attend/delegate"
+                    to={OFFICIAL_LINKS.delegate}
                     className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                   >
                     <span>Book tickets</span>

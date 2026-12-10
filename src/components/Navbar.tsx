@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
-import { SITE_META } from '../data/siteData';
+import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { buildBrowserUrl, useRouter } from '../router/Router';
 
@@ -411,11 +411,9 @@ export const Navbar: React.FC = () => {
             {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Primary) */}
             <div className="flex items-center gap-2 sm:gap-2.5">
               <a
-                href={buildBrowserUrl('/attend/delegate')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/attend/delegate');
-                }}
+                href={OFFICIAL_LINKS.delegate}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hidden md:inline-flex h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4 text-[13px] xl:text-[13.5px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
               >
                 <span>Book Tickets</span>
@@ -572,11 +570,10 @@ export const Navbar: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href={buildBrowserUrl('/attend/delegate')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleSubRouteClick('/attend/delegate');
-                }}
+                href={OFFICIAL_LINKS.delegate}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-white/24 text-sm font-semibold text-[#F4F7FB]"
               >
                 <span>Book Tickets</span>

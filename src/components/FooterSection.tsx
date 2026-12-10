@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Instagram, Linkedin, Youtube } from 'lucide-react';
-import { FOOTER_LINKS, SITE_META } from '../data/siteData';
+import { FOOTER_LINKS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { ScrollToTopButton } from './ScrollToTopButton';
@@ -17,7 +17,7 @@ const FOOTER_EVENT_ROUTES = [
 ];
 
 const FOOTER_ENQUIRY_ROUTES = [
-  { label: 'Book Tickets', to: '/attend/delegate' },
+  { label: 'Book Tickets', to: OFFICIAL_LINKS.delegate },
   { label: 'Apply to Speak', to: '/speaker-enquiry' },
   { label: 'Apply for Partnership', to: '/media-enquiry' },
   { label: 'Enquire for Sponsorship', to: '/sponsorship-enquiry' },
@@ -107,26 +107,35 @@ export const FooterSection: React.FC = () => {
                   ENQUIRIES
                 </h3>
                 <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
-                  {FOOTER_ENQUIRY_ROUTES.map((item, index) => (
-                    <li key={item.label} className="inline-flex items-center gap-x-3">
-                      <a
-                        href={item.to}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigate(item.to);
-                        }}
-                        className="inline-flex items-center gap-1 text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
-                      >
-                        <span>{item.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-                      </a>
-                      {index < FOOTER_ENQUIRY_ROUTES.length - 1 && (
-                        <span aria-hidden="true" className="select-none text-white/25">
-                          |
-                        </span>
-                      )}
-                    </li>
-                  ))}
+                  {FOOTER_ENQUIRY_ROUTES.map((item, index) => {
+                    const isExternal = /^https?:\/\//i.test(item.to);
+                    return (
+                      <li key={item.label} className="inline-flex items-center gap-x-3">
+                        <a
+                          href={item.to}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          onClick={
+                            isExternal
+                              ? undefined
+                              : (e) => {
+                                  e.preventDefault();
+                                  navigate(item.to);
+                                }
+                          }
+                          className="inline-flex items-center gap-1 text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                        </a>
+                        {index < FOOTER_ENQUIRY_ROUTES.length - 1 && (
+                          <span aria-hidden="true" className="select-none text-white/25">
+                            |
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </ScrollReveal>
             </div>

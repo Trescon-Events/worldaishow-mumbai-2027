@@ -18,6 +18,7 @@ import {
 } from '../components/inner/InnerPageShell';
 import { AnimatedCounter, ScrollReveal } from '../components/ScrollReveal';
 import { AppLink } from '../router/Router';
+import { OFFICIAL_LINKS } from '../data/siteData';
 
 /* ================= 1. /attend — ATTEND OVERVIEW ================= */
 
@@ -36,7 +37,7 @@ export const AttendOverviewPage: React.FC = () => {
         }
         description="This is a two-day executive conference featuring 300+ CIOs, CTOs, Chief AI Officers, CDOs, CISOs, COOs, and enterprise transformation leaders turning AI pilots into governed, measurable enterprise performance."
         ctas={[
-          { label: 'Book tickets', href: '/attend/delegate', variant: 'primary' },
+          { label: 'Book tickets', href: OFFICIAL_LINKS.delegate, variant: 'primary' },
           { label: 'Enquire for Sponsorship', href: '/sponsorship-enquiry', variant: 'secondary' },
         ]}
       />
@@ -175,7 +176,7 @@ export const AttendOverviewPage: React.FC = () => {
 
                 <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   <AppLink
-                    to="/attend/delegate"
+                    to={OFFICIAL_LINKS.delegate}
                     className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                   >
                     <span>Book tickets</span>
@@ -240,7 +241,7 @@ export const AttendDelegatePage: React.FC = () => {
         }
         description="Join an exclusive cohort of 300+ pre-qualified enterprise peers, from CIOs to CISOs and Transformation Heads. Access is by qualification, strictly validated to ensure every seat represents active deployment authority."
         ctas={[
-          { label: 'Book tickets', href: '/general-enquiry', variant: 'primary' },
+          { label: 'Book tickets', href: OFFICIAL_LINKS.delegate, variant: 'primary' },
           { label: 'View 2-Day Programme', href: '/agenda', variant: 'secondary' },
         ]}
       />
@@ -256,7 +257,7 @@ export const AttendDelegatePage: React.FC = () => {
           </>
         }
         ctaLabel="Book tickets"
-        ctaHref="/general-enquiry"
+        ctaHref={OFFICIAL_LINKS.delegate}
         imageSrc="/images/Attend/AI-decision-maker.webp"
         imageAlt="Invited Enterprise CXOs at World AI Show"
         theme="white"

@@ -4,6 +4,7 @@ import { AppLink, useRouter } from '../../router/Router';
 import { assetUrl } from '../../utils/assetUrl';
 import { ScrollReveal } from '../ScrollReveal';
 import { AnimatedVortex } from '../AnimatedVortex';
+import { OFFICIAL_LINKS } from '../../data/siteData';
 import type { InnerCardItem, SubNavTab } from '../../data/innerPagesData';
 
 /* ================= SHARED SUB-NAVIGATION STRIP ================= */
@@ -454,7 +455,7 @@ export const InnerClosingCta: React.FC<InnerClosingCtaProps> = ({
 
               <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
                 <AppLink
-                  to="/attend/delegate"
+                  to={OFFICIAL_LINKS.delegate}
                   className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
                 >
                   <span>Book Tickets</span>

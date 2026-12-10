@@ -242,10 +242,13 @@ interface AppLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   to: string;
 }
 
-export const AppLink: React.FC<AppLinkProps> = ({ to, onClick, children, ...rest }) => {
+export const AppLink: React.FC<AppLinkProps> = ({ to, onClick, target, rel, children, ...rest }) => {
   const { navigate } = useRouter();
   const resolved = resolveInternalHref(to);
+  const isExternal = !resolved && /^https?:\/\//i.test(to);
   const href = resolved ? buildBrowserUrl(resolved.pathname || '/', resolved.hash) : to;
+  const effectiveTarget = target ?? (isExternal ? '_blank' : undefined);
+  const effectiveRel = rel ?? (effectiveTarget === '_blank' ? 'noopener noreferrer' : undefined);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
@@ -266,7 +269,7 @@ export const AppLink: React.FC<AppLinkProps> = ({ to, onClick, children, ...rest
   };
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a href={href} target={effectiveTarget} rel={effectiveRel} onClick={handleClick} {...rest}>
       {children}
     </a>
   );
