@@ -149,11 +149,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             loading="eager"
             style={{
               WebkitMaskImage:
-                'linear-gradient(108deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.48) 38%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.92) 100%)',
+                'linear-gradient(100deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.82) 35%, rgba(0,0,0,1) 100%)',
               maskImage:
-                'linear-gradient(108deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.48) 38%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.92) 100%)',
+                'linear-gradient(100deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.82) 35%, rgba(0,0,0,1) 100%)',
             }}
-            className="absolute max-w-none select-none opacity-[0.26] sm:opacity-[0.28] lg:opacity-[0.30] mix-blend-screen w-[155%] -right-[18%] bottom-[84px] sm:w-[130%] sm:-right-[10%] sm:bottom-[58px] md:w-[112%] md:-right-[8%] md:bottom-[44px] lg:w-[96%] xl:w-[90%] 2xl:max-w-[1680px] lg:-right-[5%] lg:bottom-auto lg:top-1/2 lg:-translate-y-[46%]"
+            className="absolute select-none opacity-[0.24] sm:opacity-[0.26] lg:opacity-[0.28] mix-blend-screen w-[92%] max-w-[380px] -right-[10%] bottom-[86px] sm:w-[74%] sm:max-w-[520px] sm:-right-[6%] sm:bottom-[64px] md:w-[62%] md:max-w-[580px] md:-right-[4%] md:bottom-[54px] lg:w-[52%] lg:max-w-[660px] lg:-right-[2%] lg:bottom-auto lg:top-1/2 lg:-translate-y-[48%] xl:w-[46%] xl:max-w-[740px] xl:right-0 2xl:max-w-[820px] 2xl:right-[2%]"
           />
         </motion.div>
 
