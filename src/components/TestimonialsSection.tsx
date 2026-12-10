@@ -10,6 +10,7 @@ import {
 import { assetUrl } from '../utils/assetUrl';
 import { SmartImage } from './SmartImage';
 import { ScrollReveal } from './ScrollReveal';
+import { DigitalPulseRings } from './BrandElements';
 
 const LOGO_WALL_AUTO_MS = 7000;
 const SLOW_GLIDE_EASE: [number, number, number, number] = [0.25, 0.85, 0.3, 1];
@@ -189,11 +190,11 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-[#1A4B9C]/45 bg-[#02122B]"
+      className="relative overflow-hidden border-t border-[#0069B8]/40 bg-[#08121E]"
     >
       {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
       <div ref={sponsorsSectionRef} className="relative overflow-hidden">
-        {/* Logo-Blue & Gold Graded AI Data Stream Video Background */}
+        {/* Sovereign Blue & Signal Teal Graded AI Data Stream Video Background */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <video
             key="past-sponsors-ai-stream"
@@ -215,7 +216,12 @@ export const TestimonialsSection: React.FC = () => {
               <source src={assetUrl('/videos/past-sponsors-ai-stream.mp4')} type="video/mp4" />
             )}
           </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#021028]/58 via-[#021433]/38 to-[#021028]/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#08121E]/68 via-[#002A4A]/48 to-[#08121E]/78" />
+          <div className="brand-micro-texture-dark absolute inset-0 opacity-45" />
+          <DigitalPulseRings
+            theme="dark"
+            className="hidden lg:block absolute -right-28 -top-24 w-[380px] opacity-35"
+          />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">
@@ -223,9 +229,9 @@ export const TestimonialsSection: React.FC = () => {
           <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
             <h2 className="type-h2 text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
               Past Series{' '}
-              <span className="text-[#F4C542]">Sponsors &amp; Partners</span>
+              <span className="text-[#33B1BD]">Sponsors &amp; Partners</span>
             </h2>
-            <p className="mx-auto mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#CDE1FA]">
+            <p className="mx-auto mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#CCE1F1]">
               Global enterprise technology leaders and public sector institutions
             </p>
           </ScrollReveal>
@@ -235,7 +241,7 @@ export const TestimonialsSection: React.FC = () => {
             y={32}
             scale={0.985}
             duration={0.65}
-            className="rounded-[10px] border border-white/20 bg-white p-1.5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.42)]"
+            className="rounded-[10px] border border-[#009EAD]/30 bg-white p-1.5 sm:p-6 shadow-[0_24px_64px_rgba(8,18,30,0.52)]"
           >
             <div
               ref={logoWallRef}
@@ -248,7 +254,7 @@ export const TestimonialsSection: React.FC = () => {
                 <div
                   role="tablist"
                   aria-label="Past series sponsors, partners, and governments"
-                  className="inline-flex max-w-full rounded-[6px] border border-[#DCE4EE] bg-[#F4F8FD] p-1"
+                  className="inline-flex max-w-full rounded-[6px] border border-[#CCE1F1] bg-[#F2F7FB] p-1"
                 >
                 {(
                   [
@@ -268,8 +274,8 @@ export const TestimonialsSection: React.FC = () => {
                       onClick={() => setLogoWallTab(tab.key)}
                       className={`relative whitespace-nowrap rounded-[4px] px-2.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12.5px] font-semibold transition-colors ${
                         isSelected
-                          ? 'text-[#F4C542]'
-                          : 'text-[#475569] hover:text-[#071224]'
+                          ? 'text-white'
+                          : 'text-[#334A63] hover:text-[#08121E]'
                       }`}
                     >
                       {isSelected && (
@@ -280,7 +286,7 @@ export const TestimonialsSection: React.FC = () => {
                               ? { duration: 0.1 }
                               : { duration: 0.65, ease: SLOW_GLIDE_EASE }
                           }
-                          className="absolute inset-0 rounded-[4px] bg-[#071224] shadow-xs"
+                          className="absolute inset-0 rounded-[4px] bg-[#0069B8] shadow-xs"
                         />
                       )}
                       <span className="relative z-10">{tab.label}</span>
@@ -296,13 +302,13 @@ export const TestimonialsSection: React.FC = () => {
               aria-roledescription="carousel"
               aria-label="Past series sponsors, partners, and government bodies"
               aria-live="polite"
-              className="relative overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]"
+              className="relative overflow-hidden rounded-[6px] border border-[#CCE1F1] bg-[#CCE1F1]"
             >
               <div
                 id={`logo-wall-panel-${logoWallTab}`}
                 role="tabpanel"
                 aria-labelledby={`logo-wall-tab-${logoWallTab}`}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#CCE1F1]"
               >
                 {(logoWallTab === 'sponsors' ? PAST_SPONSORS : GOVERNMENTS_AND_ASSOCIATIONS).map(
                   (partner, idx) => {
@@ -339,7 +345,7 @@ export const TestimonialsSection: React.FC = () => {
                               fallbackSrc={partner.remoteImage}
                               alt={partner.name}
                               fallbackText={partner.name}
-                              fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                              fallbackClassName="font-display text-xs font-semibold text-[#08121E] text-center"
                               loading="eager"
                               className={
                                 isSponsor
@@ -364,7 +370,7 @@ export const TestimonialsSection: React.FC = () => {
             href={OFFICIAL_LINKS.sponsor}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_12px_32px_rgba(244,197,66,0.32)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-7 text-[14.5px] font-semibold text-white shadow-[0_12px_32px_rgba(241,89,40,0.34)] transition-all hover:bg-[#C14720] active:scale-[0.98]"
           >
             <span>Enquire Now</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -382,9 +388,9 @@ export const TestimonialsSection: React.FC = () => {
           if (e.key === 'ArrowLeft') handleStep('prev');
           if (e.key === 'ArrowRight') handleStep('next');
         }}
-        className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-10 sm:py-12 lg:py-14"
+        className="relative overflow-hidden border-t border-[#CCE1F1] bg-[#F2F7FB] py-10 sm:py-12 lg:py-14"
       >
-        {/* Full-Bleed Existing Conference Video Background + Light #EBF6FE Editorial Wash */}
+        {/* Full-Bleed Existing Conference Video Background + Light Sovereign Blue Tint Wash */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <video
             key="partners-say-conference-bg"
@@ -402,7 +408,7 @@ export const TestimonialsSection: React.FC = () => {
                 v.play().catch(() => {});
               }
             }}
-            className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.08] contrast-[1.02] saturate-[0.85]"
+            className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.08] contrast-[1.02] saturate-[0.82]"
           >
             {shouldLoadPartnerVideo && (
               <>
@@ -415,22 +421,26 @@ export const TestimonialsSection: React.FC = () => {
             )}
           </video>
 
-          {/* Soft Frosted Sky-Blue Wash keeping footage visible while preserving crisp dark typography */}
+          {/* Soft Cloud White / Sovereign Blue-0 Editorial Wash */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(235, 246, 254, 0.92) 0%, rgba(235, 246, 254, 0.72) 24%, rgba(235, 246, 254, 0.70) 74%, rgba(235, 246, 254, 0.92) 100%)',
+                'linear-gradient(180deg, rgba(247, 249, 252, 0.94) 0%, rgba(229, 240, 248, 0.78) 28%, rgba(229, 240, 248, 0.76) 74%, rgba(247, 249, 252, 0.95) 100%)',
             }}
+          />
+          <DigitalPulseRings
+            theme="light"
+            className="hidden md:block absolute -left-24 top-8 w-[340px] opacity-45"
           />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Centered Main-Style Heading */}
           <ScrollReveal y={24} className="mb-8 text-center">
-            <h3 className="type-h2 text-[#071224]">
+            <h3 className="type-h2 text-[#08121E]">
               What our{' '}
-              <span className="text-[#D49B00]">partners say</span>
+              <span className="text-[#0069B8]">partners say</span>
             </h3>
           </ScrollReveal>
 
@@ -502,18 +512,18 @@ export const TestimonialsSection: React.FC = () => {
                     isFlank ? 'cursor-pointer hover:!opacity-90' : ''
                   } ${slot === 'back' ? 'pointer-events-none' : ''}`}
                 >
-                  {/* Card Surface: Dimensional Midnight Sapphire Gradient Built on #030814 (Center) vs. Crisp White Depth Card (Flanks) */}
+                  {/* Card Surface: Dimensional Midnight Core -> Sovereign Blue Gradient (Center) vs. Crisp White Depth Card (Flanks) */}
                   <div
                     className={`relative flex min-h-[360px] sm:min-h-[395px] flex-col justify-between overflow-hidden rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 transition-colors duration-300 ${
                       isCenter
-                        ? 'border border-white/20 text-white shadow-[0_28px_72px_rgba(3,8,20,0.38)]'
-                        : 'border border-[#D2EAFC] bg-white/95 text-[#0B1220] shadow-[0_18px_46px_rgba(7,18,36,0.10)]'
+                        ? 'border border-[#009EAD]/40 text-white shadow-[0_28px_72px_rgba(8,18,30,0.42)]'
+                        : 'border border-[#CCE1F1] bg-white/95 text-[#08121E] shadow-[0_18px_46px_rgba(8,18,30,0.09)]'
                     }`}
                     style={
                       isCenter
                         ? {
                             background:
-                              'linear-gradient(148deg, #16305A 0%, #0A1935 45%, #030814 100%)',
+                              'linear-gradient(148deg, #003F6E 0%, #002A4A 42%, #08121E 100%)',
                           }
                         : undefined
                     }
@@ -522,7 +532,7 @@ export const TestimonialsSection: React.FC = () => {
                     {isCenter && (
                       <>
                         <div
-                          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F4C542]/65 to-transparent"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0069B8] via-[#009EAD] to-[#33B1BD]"
                           aria-hidden="true"
                         />
                         <div
@@ -536,7 +546,7 @@ export const TestimonialsSection: React.FC = () => {
                     <span
                       aria-hidden="true"
                       className={`pointer-events-none absolute right-5 bottom-12 select-none font-display text-[210px] font-bold leading-[0.65] ${
-                        isCenter ? 'text-white/[0.05]' : 'text-[#0B1220]/[0.05]'
+                        isCenter ? 'text-white/[0.05]' : 'text-[#0069B8]/[0.06]'
                       }`}
                     >
                       &ldquo;
@@ -547,7 +557,7 @@ export const TestimonialsSection: React.FC = () => {
                       <span
                         aria-hidden="true"
                         className={`font-display text-[54px] font-bold leading-[0.6] select-none translate-y-2 ${
-                          isCenter ? 'text-[#F4C542]' : 'text-[#1E344D]'
+                          isCenter ? 'text-[#33B1BD]' : 'text-[#0069B8]'
                         }`}
                       >
                         &ldquo;
@@ -556,8 +566,8 @@ export const TestimonialsSection: React.FC = () => {
                       <div
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-[13px] font-bold tracking-tight ${
                           isCenter
-                            ? 'border border-[#F4C542]/55 bg-[#081224] text-[#F4C542] shadow-[0_6px_18px_rgba(0,0,0,0.35)]'
-                            : 'border border-[#D8E2EE] bg-[#0B1220] text-[#F4C542]'
+                            ? 'border border-[#009EAD]/60 bg-[#08121E] text-[#33B1BD] shadow-[0_6px_18px_rgba(0,0,0,0.35)]'
+                            : 'border border-[#CCE1F1] bg-[#0069B8] text-white'
                         }`}
                       >
                         {monogram}
@@ -566,14 +576,14 @@ export const TestimonialsSection: React.FC = () => {
                       <div className="min-w-0">
                         <div
                           className={`font-display text-[18px] font-bold leading-tight tracking-[-0.02em] ${
-                            isCenter ? 'text-white' : 'text-[#0B1220]'
+                            isCenter ? 'text-white' : 'text-[#08121E]'
                           }`}
                         >
                           {item.organization}
                         </div>
                         <div
                           className={`mt-0.5 truncate text-[12.5px] font-medium ${
-                            isCenter ? 'text-[#B8CAE0]' : 'text-[#526075]'
+                            isCenter ? 'text-[#CCE1F1]' : 'text-[#475D75]'
                           }`}
                         >
                           {item.partnerType}
@@ -584,7 +594,7 @@ export const TestimonialsSection: React.FC = () => {
                     {/* Prominent Quote Body */}
                     <blockquote
                       className={`relative z-10 my-5 sm:my-7 font-display text-[16.5px] sm:text-[19.5px] font-medium leading-[1.5] sm:leading-[1.52] tracking-[-0.01em] ${
-                        isCenter ? 'text-white/95' : 'text-[#1E293B]'
+                        isCenter ? 'text-white/95' : 'text-[#08121E]'
                       }`}
                     >
                       {item.quote}
@@ -593,19 +603,19 @@ export const TestimonialsSection: React.FC = () => {
                     {/* Bottom Partner Theme & Slide Counter */}
                     <footer
                       className={`relative z-10 flex items-center justify-between gap-3 border-t pt-4 ${
-                        isCenter ? 'border-white/14' : 'border-[#E4DFD4]'
+                        isCenter ? 'border-white/14' : 'border-[#CCE1F1]'
                       }`}
                     >
                       <div className="flex items-center gap-2">
                         <ShieldCheck
                           className={`h-4 w-4 shrink-0 ${
-                            isCenter ? 'text-[#F4C542]' : 'text-[#8A6700]'
+                            isCenter ? 'text-[#33B1BD]' : 'text-[#0069B8]'
                           }`}
                           aria-hidden="true"
                         />
                         <span
                           className={`text-[12px] font-semibold ${
-                            isCenter ? 'text-[#F4C542]' : 'text-[#8A6700]'
+                            isCenter ? 'text-[#33B1BD]' : 'text-[#0069B8]'
                           }`}
                         >
                           {item.theme}
@@ -624,7 +634,7 @@ export const TestimonialsSection: React.FC = () => {
               type="button"
               onClick={() => handleStep('prev')}
               aria-label="Previous testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7E4FA] bg-white/95 text-[#071224] shadow-xs backdrop-blur-md transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#99C3E3] bg-white/95 text-[#0069B8] shadow-xs backdrop-blur-md transition-all hover:border-[#0069B8] hover:bg-[#0069B8] hover:text-white active:scale-95"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -633,7 +643,7 @@ export const TestimonialsSection: React.FC = () => {
               type="button"
               onClick={() => handleStep('next')}
               aria-label="Next testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7E4FA] bg-white/95 text-[#071224] shadow-xs backdrop-blur-md transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#99C3E3] bg-white/95 text-[#0069B8] shadow-xs backdrop-blur-md transition-all hover:border-[#0069B8] hover:bg-[#0069B8] hover:text-white active:scale-95"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -645,7 +655,7 @@ export const TestimonialsSection: React.FC = () => {
               href={OFFICIAL_LINKS.delegate}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.26)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#0069B8] px-7 text-[14.5px] font-semibold text-white shadow-[0_10px_28px_rgba(0,105,184,0.26)] transition-all hover:bg-[#005493] active:scale-[0.98]"
             >
               <span>Book Tickets</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

@@ -32,7 +32,7 @@ export const AttendOverviewPage: React.FC = () => {
         title={
           <>
             Where AI becomes{' '}
-            <span className="text-[#F4C542]">the operating model.</span>
+            <span className="text-[#33B1BD]">the operating model.</span>
           </>
         }
         description="This is a two-day executive conference featuring 300+ CIOs, CTOs, Chief AI Officers, CDOs, CISOs, COOs, and enterprise transformation leaders turning AI pilots into governed, measurable enterprise performance."
@@ -44,29 +44,29 @@ export const AttendOverviewPage: React.FC = () => {
       <SubNavBar items={ATTEND_SUBNAV} />
 
       {/* The Scale — Swiss 4-Column Counter Ledger */}
-      <section className="border-b border-[#E2E8F0] bg-white py-10 sm:py-12">
+      <section className="border-b border-[#CCE1F1] bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={22} className="mb-10 text-center">
-            <h2 className="type-h2 text-[#071224]">
-              The <span className="text-[#D49B00]">Scale</span>
+            <h2 className="type-h2 text-[#08121E]">
+              The <span className="text-[#0069B8]">Scale</span>
             </h2>
           </ScrollReveal>
 
           <ScrollReveal y={26} delay={0.06}>
-            <div className="overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+            <div className="overflow-hidden rounded-[6px] border border-[#CCE1F1] bg-[#CCE1F1]">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-px">
                 {ATTEND_STATS.map((stat) => (
                   <article
                     key={stat.label}
-                    className="group relative flex flex-col justify-center bg-white px-5 py-7 text-center transition-colors hover:bg-[#F2F9FF]"
+                    className="group relative flex flex-col justify-center bg-white px-5 py-7 text-center transition-colors hover:bg-[#F2F7FB]"
                   >
-                    <strong className="font-display text-[32px] sm:text-[38px] font-bold leading-none tracking-[-0.03em] text-[#071224] tabular-nums">
+                    <strong className="font-display text-[32px] sm:text-[38px] font-bold leading-none tracking-[-0.03em] text-[#0069B8] tabular-nums">
                       <AnimatedCounter value={stat.value} />
                     </strong>
-                    <span className="mt-2.5 text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.09em] text-[#3D4F69]">
+                    <span className="mt-2.5 text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.09em] text-[#334A63]">
                       {stat.label}
                     </span>
-                    <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
+                    <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#009EAD] transition-transform duration-300 group-hover:scale-x-100" />
                   </article>
                 ))}
               </div>
@@ -81,7 +81,7 @@ export const AttendOverviewPage: React.FC = () => {
         title={
           <>
             Where AI Decision-Makers and Enablers{' '}
-            <span className="text-[#D49B00]">Scale What Works</span>
+            <span className="text-[#0069B8]">Scale What Works</span>
           </>
         }
         imageSrc="/images/agenda/Mumbai-agenda-about.jpg"
@@ -105,7 +105,7 @@ export const AttendOverviewPage: React.FC = () => {
       <NumberedFeatureGrid
         heading={
           <>
-            The Key Focus Areas of <span className="text-[#D49B00]">This Event</span>
+            The Key Focus Areas of <span className="text-[#0069B8]">This Event</span>
           </>
         }
         items={ATTEND_VALUE_CARDS}
@@ -116,40 +116,40 @@ export const AttendOverviewPage: React.FC = () => {
       {/* Your Access Pathway — Light Corporate Executive Credential Card */}
       <section
         id="pass-matrix"
-        className="border-y border-[#DCE4EE] bg-[#F1F6FC] py-9 sm:py-11 lg:py-12 text-[#071224]"
+        className="border-y border-[#CCE1F1] bg-[#E5F0F8] py-9 sm:py-11 lg:py-12 text-[#08121E]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-10 text-center">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
               Mumbai 2027 · Executive Credential
             </span>
-            <h2 className="mt-2 type-h2 text-[#071224]">
-              Your <span className="text-[#D49B00]">access pathway</span>
+            <h2 className="mt-2 type-h2 text-[#08121E]">
+              Your <span className="text-[#0069B8]">access pathway</span>
             </h2>
           </ScrollReveal>
 
           <ScrollReveal y={26} delay={0.05} className="mx-auto max-w-[920px]">
-            <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_40px_rgba(7,18,36,0.06)]">
+            <div className="relative overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white text-[#08121E] shadow-[0_14px_40px_rgba(8,18,30,0.06)]">
               <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#071224] via-[#0091F0] to-[#F4C542]"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0069B8] via-[#009EAD] to-[#F15928]"
                 aria-hidden="true"
               />
-              <div className="border-b border-[#E6ECF4] bg-[#F8FAFD] px-6 py-3.5 sm:px-9">
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+              <div className="border-b border-[#CCE1F1] bg-[#F2F7FB] px-6 py-3.5 sm:px-9">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
                   QUALIFICATION &amp; ACCESS · MUMBAI 2027
                 </span>
               </div>
               <div className="p-6 sm:p-9 lg:p-10">
-                <h3 className="font-display text-[23px] sm:text-[28px] font-bold leading-tight tracking-[-0.025em] text-[#071224]">
+                <h3 className="font-display text-[23px] sm:text-[28px] font-bold leading-tight tracking-[-0.025em] text-[#08121E]">
                   Delegate Pass — By qualification
                 </h3>
-                <p className="mt-3.5 text-[15px] leading-[1.68] text-[#475569]">
+                <p className="mt-3.5 text-[15px] leading-[1.68] text-[#334A63]">
                   For enterprise technology, operations, and risk leaders. Senior enterprise technology, data, operations, and risk leaders attend by qualification based on an active mandate to deploy enterprise AI.
                 </p>
 
-                <ul className="mt-6 space-y-3 border-y border-[#E6ECF4] py-6 text-[14.5px] text-[#1E293B]">
+                <ul className="mt-6 space-y-3 border-y border-[#CCE1F1] py-6 text-[14.5px] text-[#08121E]">
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#BFDFF9] bg-[#EBF5FE] text-[#0052A8]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8]">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
@@ -157,7 +157,7 @@ export const AttendOverviewPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#BFDFF9] bg-[#EBF5FE] text-[#0052A8]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8]">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
@@ -165,7 +165,7 @@ export const AttendOverviewPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#BFDFF9] bg-[#EBF5FE] text-[#0052A8]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8]">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span>
@@ -177,14 +177,14 @@ export const AttendOverviewPage: React.FC = () => {
                 <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   <AppLink
                     to={OFFICIAL_LINKS.delegate}
-                    className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+                    className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-7 text-[14.5px] font-semibold text-white transition-all hover:bg-[#C14720] active:scale-[0.98]"
                   >
                     <span>Book tickets</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </AppLink>
                   <AppLink
                     to="/attend/sponsor"
-                    className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-6 text-[14px] font-semibold text-[#071224] transition-colors hover:border-[#071224] hover:bg-[#F8FAFC]"
+                    className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#0069B8] bg-white px-6 text-[14px] font-semibold text-[#0069B8] transition-colors hover:bg-[#E5F0F8]"
                   >
                     <span>Explore Sponsor Packages</span>
                   </AppLink>
@@ -199,14 +199,14 @@ export const AttendOverviewPage: React.FC = () => {
       <section className="bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-10 text-center">
-            <h2 className="type-h2 mx-auto max-w-[820px] text-[#071224]">
+            <h2 className="type-h2 mx-auto max-w-[820px] text-[#08121E]">
               Look Back at the Previous Edition of{' '}
-              <span className="text-[#D49B00]">World AI Show.</span>
+              <span className="text-[#0069B8]">World AI Show.</span>
             </h2>
           </ScrollReveal>
 
           <ScrollReveal y={28} delay={0.08}>
-            <div className="relative mx-auto aspect-video w-full max-w-[920px] overflow-hidden rounded-[12px] border-2 border-[#071224]/15 bg-[#030814] shadow-[0_28px_70px_rgba(7,18,36,0.18)]">
+            <div className="relative mx-auto aspect-video w-full max-w-[920px] overflow-hidden rounded-[12px] border-2 border-[#0069B8]/20 bg-[#08121E] shadow-[0_28px_70px_rgba(8,18,30,0.18)]">
               <iframe
                 src="https://www.youtube.com/embed/rIHUrmsdY2U?rel=0&modestbranding=1"
                 title="World AI Show India Aftermovie"
@@ -236,7 +236,7 @@ export const AttendDelegatePage: React.FC = () => {
         backgroundPosition="center 27%"
         title={
           <>
-            Built for <span className="text-[#F4C542]">Enterprise CXOs.</span>
+            Built for <span className="text-[#33B1BD]">Enterprise CXOs.</span>
           </>
         }
         description="Join an exclusive cohort of 300+ pre-qualified enterprise peers, from CIOs to CISOs and Transformation Heads. Access is by qualification, strictly validated to ensure every seat represents active deployment authority."
@@ -253,7 +253,7 @@ export const AttendDelegatePage: React.FC = () => {
         title={
           <>
             2-Day Plenary Access &amp;{' '}
-            <span className="text-[#D49B00]">Executive Networking</span>
+            <span className="text-[#0069B8]">Executive Networking</span>
           </>
         }
         ctaLabel="Book tickets"
@@ -263,13 +263,13 @@ export const AttendDelegatePage: React.FC = () => {
         theme="white"
       >
         <p>
-          <strong className="text-[#071224]">Target Audience:</strong> CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers.
+          <strong className="text-[#08121E]">Target Audience:</strong> CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, Transformation Heads, VPs, Directors and Senior IT Decision-Makers.
         </p>
         <p>
-          <strong className="text-[#071224]">Inclusions:</strong> 2-day plenary access, executive case studies, and VIP networking lounges.
+          <strong className="text-[#08121E]">Inclusions:</strong> 2-day plenary access, executive case studies, and VIP networking lounges.
         </p>
         <p>
-          <strong className="text-[#071224]">Privacy &amp; Consent Qualifier:</strong> Mandatory separate unbundled consent checkboxes for name/title and contact details. Delegate contact details are shared only where consented.
+          <strong className="text-[#08121E]">Privacy &amp; Consent Qualifier:</strong> Mandatory separate unbundled consent checkboxes for name/title and contact details. Delegate contact details are shared only where consented.
         </p>
       </InnerSplitSection>
 
@@ -277,7 +277,7 @@ export const AttendDelegatePage: React.FC = () => {
         id="delegate-inclusions"
         heading={
           <>
-            Delegate Pass <span className="text-[#D49B00]">Inclusions &amp; Standards</span>
+            Delegate Pass <span className="text-[#0069B8]">Inclusions &amp; Standards</span>
           </>
         }
         items={DELEGATE_GATEWAY_CARDS}
@@ -302,7 +302,7 @@ export const AttendSponsorPage: React.FC = () => {
         title={
           <>
             Your buyers are redesigning workflows now,{' '}
-            <span className="text-[#F4C542]">not after the pilot.</span>
+            <span className="text-[#33B1BD]">not after the pilot.</span>
           </>
         }
         description="Enterprise AI decisions involve up to 39 cross-functional stakeholders (Foundry, 2026). Engage active buying units directly through plenary stage thought leadership, standardized exhibition spaces, and closed-door curated boardrooms."
@@ -319,7 +319,7 @@ export const AttendSponsorPage: React.FC = () => {
         title={
           <>
             Put Your Solutions in Front of the{' '}
-            <span className="text-[#D49B00]">Cross-Functional Buying Unit</span>
+            <span className="text-[#0069B8]">Cross-Functional Buying Unit</span>
           </>
         }
         ctaLabel="Enquire for Sponsorship"
@@ -340,7 +340,7 @@ export const AttendSponsorPage: React.FC = () => {
         id="sponsor-benefits"
         heading={
           <>
-            Sponsorship Benefits &amp; <span className="text-[#D49B00]">Deliverables</span>
+            Sponsorship Benefits &amp; <span className="text-[#0069B8]">Deliverables</span>
           </>
         }
         items={SPONSOR_BENEFITS_LIST}
@@ -365,7 +365,7 @@ export const AttendMediaPartnerPage: React.FC = () => {
         title={
           <>
             Cover the Launch of the{' '}
-            <span className="text-[#F4C542]">World AI Show Series in India</span>
+            <span className="text-[#33B1BD]">World AI Show Series in India</span>
           </>
         }
         description="Secure accredited press credentials, dedicated broadcast suite access, and 1-on-1 briefings with CXOs, AI and transformation heads, setting the standard for India’s AI race."
@@ -381,7 +381,7 @@ export const AttendMediaPartnerPage: React.FC = () => {
         title={
           <>
             Press Credentials &amp;{' '}
-            <span className="text-[#D49B00]">Executive Interview Access</span>
+            <span className="text-[#0069B8]">Executive Interview Access</span>
           </>
         }
         ctaLabel="Apply for Media Accreditation"
@@ -402,7 +402,7 @@ export const AttendMediaPartnerPage: React.FC = () => {
         id="media-benefits"
         heading={
           <>
-            Media Partner <span className="text-[#D49B00]">Privileges</span>
+            Media Partner <span className="text-[#0069B8]">Privileges</span>
           </>
         }
         items={MEDIA_BENEFITS}
@@ -427,7 +427,7 @@ export const AttendAssociationPartnerPage: React.FC = () => {
         title={
           <>
             Partner with the{' '}
-            <span className="text-[#F4C542]">World AI Show Series</span>
+            <span className="text-[#33B1BD]">World AI Show Series</span>
           </>
         }
         description="Connect and collaborate with regional associations, federations, and regulatory bodies to foster and influence bilateral delegations across the India."
@@ -443,7 +443,7 @@ export const AttendAssociationPartnerPage: React.FC = () => {
         title={
           <>
             Industry Councils, Trade Chambers &amp;{' '}
-            <span className="text-[#D49B00]">Professional AI Bodies</span>
+            <span className="text-[#0069B8]">Professional AI Bodies</span>
           </>
         }
         ctaLabel="Partner with the World AI Show Series"
@@ -464,7 +464,7 @@ export const AttendAssociationPartnerPage: React.FC = () => {
         id="association-benefits"
         heading={
           <>
-            Association Alliance <span className="text-[#D49B00]">Deliverables</span>
+            Association Alliance <span className="text-[#0069B8]">Deliverables</span>
           </>
         }
         items={ASSOCIATION_BENEFITS}

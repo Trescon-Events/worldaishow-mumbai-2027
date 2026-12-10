@@ -6,6 +6,7 @@ import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
+import { DigitalPulseRings } from './BrandElements';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
 
@@ -23,12 +24,12 @@ const VISIBLE_OFFSETS: Record<StageTier, number[]> = {
   mobile: [-1, 0, 1],
 };
 
-// Luminous brand-harmonized iridescent auras behind each arched portrait (crisp white core -> logo cyan-aqua -> #F4C542 gold)
+// Brand Book studio portrait auras (Cloud White core -> Sovereign Blue 50/200 -> Signal Teal highlight)
 const ARCH_AURAS = [
-  'radial-gradient(120% 95% at 50% 42%, #FFFFFF 0%, #EEF9FF 36%, #9EE3FF 68%, #F4C542 100%)',
-  'radial-gradient(120% 95% at 44% 38%, #FFFFFF 0%, #F2FAFF 34%, #82D8FF 66%, #F9C74F 100%)',
-  'radial-gradient(120% 95% at 56% 40%, #FFFFFF 0%, #ECFAFF 36%, #7BE0F5 66%, #F4C542 100%)',
-  'radial-gradient(120% 95% at 50% 36%, #FFFFFF 0%, #F0F9FF 34%, #8CD6FF 66%, #FAD161 100%)',
+  'radial-gradient(120% 95% at 50% 40%, #FFFFFF 0%, #F2F7FB 36%, #99C3E3 72%, #0069B8 100%)',
+  'radial-gradient(120% 95% at 44% 38%, #FFFFFF 0%, #E5F5F7 34%, #66C5CE 70%, #009EAD 100%)',
+  'radial-gradient(120% 95% at 56% 40%, #FFFFFF 0%, #E5F0F8 36%, #66A5D4 72%, #005493 100%)',
+  'radial-gradient(120% 95% at 50% 36%, #FFFFFF 0%, #E5F5F7 36%, #99D8DE 70%, #007E8A 100%)',
 ];
 
 export const SpeakersSection: React.FC = () => {
@@ -167,9 +168,9 @@ export const SpeakersSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-10 sm:py-12 lg:py-14 text-white"
+      className="relative overflow-hidden border-t border-[#0069B8]/40 bg-[#08121E] py-10 sm:py-12 lg:py-14 text-white"
     >
-      {/* Full-Bleed AI Silicon Processor Background Video + Cobalt Glaze + Animated Brandbook Vortex */}
+      {/* Full-Bleed AI Silicon Processor Background Video + Sovereign Blue Glaze + Animated Brandbook Vortex */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <video
           key="speakers-ai-processor-bg"
@@ -187,31 +188,26 @@ export const SpeakersSection: React.FC = () => {
               v.play().catch(() => {});
             }
           }}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.48] contrast-[1.08] saturate-[1.15]"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.42] contrast-[1.08] saturate-[1.05]"
         >
           {shouldLoadVideo && (
             <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
           )}
         </video>
 
-        {/* Royal Cobalt Sapphire Stage Glaze — preserves blue-and-gold AI silicon glow while keeping portraits & text razor crisp */}
+        {/* Sovereign Blue 900 -> Midnight Core Stage Glaze */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(85% 65% at 50% 18%, rgba(14, 78, 168, 0.62) 0%, rgba(9, 50, 117, 0.72) 52%, rgba(6, 29, 74, 0.88) 100%)',
+              'radial-gradient(85% 65% at 50% 16%, rgba(0, 105, 184, 0.56) 0%, rgba(0, 42, 74, 0.78) 54%, rgba(8, 18, 30, 0.94) 100%)',
           }}
         />
 
-        <div
-          className="absolute inset-0 opacity-[0.16]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(165, 224, 255, 0.55) 1px, transparent 1px)',
-            backgroundSize: '26px 26px',
-            maskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
-          }}
+        <div className="brand-micro-texture-dark absolute inset-0 opacity-60" />
+        <DigitalPulseRings
+          theme="dark"
+          className="absolute -left-24 -top-24 w-[380px] opacity-40"
         />
 
         <AnimatedVortex
@@ -225,7 +221,7 @@ export const SpeakersSection: React.FC = () => {
           className="absolute inset-x-0 bottom-0 h-56"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6, 29, 74, 0) 0%, rgba(4, 18, 48, 0.78) 100%)',
+              'linear-gradient(180deg, rgba(8, 18, 30, 0) 0%, rgba(8, 18, 30, 0.86) 100%)',
           }}
         />
       </div>
@@ -235,9 +231,9 @@ export const SpeakersSection: React.FC = () => {
         <ScrollReveal y={28} className="mx-auto max-w-[740px] text-center">
           <h2 className="type-h2 text-white">
             Past Series{' '}
-            <span className="text-[#F4C542]">Speakers</span>
+            <span className="text-[#33B1BD]">Speakers</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#CDE1FA]">
+          <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#CCE1F1]">
             Senior government directors, bank managing directors, CIOs, CTOs, and enterprise AI leaders who have anchored World AI Show stages across India.
           </p>
         </ScrollReveal>
@@ -295,8 +291,8 @@ export const SpeakersSection: React.FC = () => {
                   <div
                     className={`relative w-full overflow-hidden rounded-none transition-[height,border-color,box-shadow,opacity,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${dims.frameHeight} ${
                       isFocused
-                        ? 'border-[2.5px] border-white opacity-100 shadow-[0_24px_60px_rgba(0,18,56,0.58),0_0_32px_rgba(142,216,255,0.36)]'
-                        : 'border-[1.5px] border-white/65 opacity-90 shadow-[0_14px_34px_rgba(0,18,56,0.42)]'
+                        ? 'border-[2.5px] border-[#009EAD] opacity-100 shadow-[0_24px_60px_rgba(8,18,30,0.65),0_0_32px_rgba(0,158,173,0.38)]'
+                        : 'border-[1.5px] border-[#CCE1F1]/55 opacity-90 shadow-[0_14px_34px_rgba(8,18,30,0.46)]'
                     }`}
                     style={{ background: aura }}
                   >
@@ -312,7 +308,7 @@ export const SpeakersSection: React.FC = () => {
                       fallbackSrc={speaker.remoteImage}
                       alt={`${speaker.name}, ${speaker.shortOrg}`}
                       fallbackText={speaker.initials}
-                      fallbackClassName="absolute inset-0 flex items-center justify-center font-display text-3xl font-bold text-[#093275]/45"
+                      fallbackClassName="absolute inset-0 flex items-center justify-center font-display text-3xl font-bold text-[#003F6E]/45"
                       className={`pointer-events-none absolute bottom-0 left-1/2 h-auto w-[106%] max-w-none -translate-x-1/2 contrast-[1.03] saturate-[1.05] transition-transform duration-500 ease-out ${
                         isFocused ? 'scale-[1.03]' : 'scale-100'
                       }`}
@@ -334,14 +330,14 @@ export const SpeakersSection: React.FC = () => {
                         {speaker.name}
                       </h3>
                       <p
-                        className={`mt-1 line-clamp-2 leading-[1.35] text-[#C4DBF8] transition-all duration-300 ${
+                        className={`mt-1 line-clamp-2 leading-[1.35] text-[#CCE1F1] transition-all duration-300 ${
                           isFocused ? 'text-[12px] opacity-100' : 'text-[10.5px] opacity-85'
                         }`}
                       >
                         {speaker.role}
                       </p>
                       <div
-                        className={`mt-1.5 font-company font-bold uppercase leading-none tracking-[0.06em] text-[#F4C542] transition-all duration-300 ${
+                        className={`mt-1.5 font-display font-bold uppercase leading-none tracking-[0.06em] text-[#33B1BD] transition-all duration-300 ${
                           isFocused ? 'text-[12px] opacity-100' : 'text-[10.5px] opacity-90'
                         }`}
                       >
@@ -360,10 +356,10 @@ export const SpeakersSection: React.FC = () => {
               <h3 className="font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-white">
                 {activeSpeaker.name}
               </h3>
-              <p className="mt-1 text-[13.5px] leading-[1.48] text-[#C4DBF8]">
+              <p className="mt-1 text-[13.5px] leading-[1.48] text-[#CCE1F1]">
                 {activeSpeaker.role}
               </p>
-              <div className="mt-2 font-company text-[12.5px] font-bold uppercase leading-none tracking-[0.07em] text-[#F4C542]">
+              <div className="mt-2 font-display text-[12.5px] font-bold uppercase leading-none tracking-[0.07em] text-[#33B1BD]">
                 {activeSpeaker.shortOrg}
               </div>
             </div>
@@ -377,7 +373,7 @@ export const SpeakersSection: React.FC = () => {
             type="button"
             onClick={() => handleStep('prev')}
             aria-label="Previous speaker"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D] active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#66A5D4]/35 bg-[#002A4A]/70 text-white backdrop-blur-sm transition-all hover:border-[#009EAD] hover:bg-[#009EAD] hover:text-white active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -386,7 +382,7 @@ export const SpeakersSection: React.FC = () => {
             type="button"
             onClick={() => handleStep('next')}
             aria-label="Next speaker"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D] active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#66A5D4]/35 bg-[#002A4A]/70 text-white backdrop-blur-sm transition-all hover:border-[#009EAD] hover:bg-[#009EAD] hover:text-white active:scale-95"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -398,7 +394,7 @@ export const SpeakersSection: React.FC = () => {
             href={OFFICIAL_LINKS.speaker}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#06183D] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-7 text-[14.5px] font-semibold text-white shadow-[0_12px_32px_rgba(241,89,40,0.32)] transition-all hover:bg-[#C14720] active:scale-[0.98]"
           >
             <span>Apply to Speak</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

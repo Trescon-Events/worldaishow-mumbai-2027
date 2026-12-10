@@ -6,6 +6,7 @@ import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
+import { DataVortexTileBg } from './BrandElements';
 
 const MEDIA_DELIVERABLES = [
   'Accredited access to main-stage keynotes & closed executive briefings',
@@ -23,9 +24,10 @@ export const PartnerWithUsSection: React.FC = () => {
   return (
     <section
       id="partners"
-      className="relative overflow-hidden border-t border-[#C5E0FA] bg-gradient-to-b from-[#E3F1FE] via-[#EBF5FF] to-[#DFEEFD] py-10 sm:py-12 lg:py-14"
+      className="relative overflow-hidden border-t border-[#CCE1F1] bg-gradient-to-b from-[#E5F0F8] via-[#F2F7FB] to-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
-      {/* Official World AI Show Brandbook Vortex Background — Soft Compact Top-Right Arc */}
+      {/* Official Brand Book Data Vortex Pattern + Sweeping Top-Right Vortex */}
+      <DataVortexTileBg theme="light" />
       <div
         className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden"
         aria-hidden="true"
@@ -45,13 +47,13 @@ export const PartnerWithUsSection: React.FC = () => {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 text-center"
         >
-          <h2 className="type-h2 text-[#0B1220]">
+          <h2 className="type-h2 text-[#08121E]">
             Partner{' '}
-            <span className="text-[#D49B00]">
+            <span className="text-[#0069B8]">
               with us
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[56ch] text-[15.5px] leading-relaxed text-[#475569]">
+          <p className="mx-auto mt-3 max-w-[56ch] text-[15.5px] leading-relaxed text-[#334A63]">
             Join leading publications, industry chambers, and global technology alliances shaping the Mumbai 2027 enterprise AI narrative.
           </p>
         </motion.div>
@@ -64,9 +66,9 @@ export const PartnerWithUsSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]"
+            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white text-[#08121E] shadow-[0_14px_38px_rgba(8,18,30,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0069B8]/60 hover:shadow-[0_22px_54px_rgba(0,105,184,0.12)]"
           >
-            <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2px] border-[#F4C542] bg-[#0B1220]">
+            <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[3px] border-[#0069B8] bg-[#08121E]">
               <img
                 src={assetUrl('/images/media-partner-on-air.png')}
                 alt="Live On Air executive media partner interview studio"
@@ -77,22 +79,22 @@ export const PartnerWithUsSection: React.FC = () => {
 
             <div className="flex flex-1 flex-col justify-between p-5 sm:p-8 lg:p-9">
               <div>
-                <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0066B8]">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
                   Editorial &amp; Press Accreditation
                 </span>
-                <h3 className="mt-2 font-display text-[25px] sm:text-[32px] font-bold leading-tight tracking-[-0.025em] text-[#071224]">
+                <h3 className="mt-2 font-display text-[25px] sm:text-[32px] font-bold leading-tight tracking-[-0.025em] text-[#08121E]">
                   Media Partner
                 </h3>
-                <p className="mt-3 text-[14.5px] sm:text-[15px] leading-[1.68] text-[#475569]">
+                <p className="mt-3 text-[14.5px] sm:text-[15px] leading-[1.68] text-[#334A63]">
                   Collaborate with World AI Show: Mumbai 2027 for executive press access, on-site CXO interviews, keynote coverage, and cross-channel visibility across our global media footprint.
                 </p>
 
                 {/* Crisp Stat Callout Strip */}
-                <div className="mt-6 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 rounded-[6px] border border-[#DCEBFA] bg-[#F2F9FF] px-4 py-3.5">
-                  <span className="font-display text-[30px] font-bold leading-none tracking-tight text-[#D49B00] tabular-nums">
+                <div className="mt-6 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 rounded-[6px] border border-[#CCE1F1] bg-[#F2F7FB] px-4 py-3.5">
+                  <span className="font-display text-[30px] font-bold leading-none tracking-tight text-[#0069B8] tabular-nums">
                     35M+
                   </span>
-                  <span className="text-[13px] font-medium text-[#334E68]">
+                  <span className="text-[13px] font-medium text-[#334A63]">
                     Combined general &amp; targeted enterprise media reach
                   </span>
                 </div>
@@ -100,10 +102,10 @@ export const PartnerWithUsSection: React.FC = () => {
                 {/* Clean Editorial Dash List */}
                 <ul className="mt-6 space-y-3">
                   {MEDIA_DELIVERABLES.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#334155]">
+                    <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#334A63]">
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-[2px] w-3.5 shrink-0 bg-[#F4C542]"
+                        className="mt-2.5 h-[2px] w-3.5 shrink-0 bg-[#009EAD]"
                       />
                       <span>{item}</span>
                     </li>
@@ -116,7 +118,7 @@ export const PartnerWithUsSection: React.FC = () => {
                   href={OFFICIAL_LINKS.partnership}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+                  className="group/btn inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-[#0069B8] px-6 text-[14px] font-semibold text-white transition-all hover:bg-[#005493] active:scale-[0.98]"
                 >
                   <span>Apply as Media Partner</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" aria-hidden="true" />
@@ -131,9 +133,9 @@ export const PartnerWithUsSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.62, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]"
+            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white text-[#08121E] shadow-[0_14px_38px_rgba(8,18,30,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#009EAD]/65 hover:shadow-[0_22px_54px_rgba(0,105,184,0.12)]"
           >
-            <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2px] border-[#F4C542] bg-[#0B1220]">
+            <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[3px] border-[#009EAD] bg-[#08121E]">
               <img
                 src={assetUrl('/images/association-partner-dialogue.jpg?v=3')}
                 alt="Senior association and enterprise leaders conversing at World AI Show"
@@ -144,22 +146,22 @@ export const PartnerWithUsSection: React.FC = () => {
 
             <div className="flex flex-1 flex-col justify-between p-5 sm:p-8 lg:p-9">
               <div>
-                <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0066B8]">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
                   Industry Bodies &amp; Ecosystem Alliances
                 </span>
-                <h3 className="mt-2 font-display text-[25px] sm:text-[32px] font-bold leading-tight tracking-[-0.025em] text-[#071224]">
+                <h3 className="mt-2 font-display text-[25px] sm:text-[32px] font-bold leading-tight tracking-[-0.025em] text-[#08121E]">
                   Association Partner
                 </h3>
-                <p className="mt-3 text-[14.5px] sm:text-[15px] leading-[1.68] text-[#475569]">
+                <p className="mt-3 text-[14.5px] sm:text-[15px] leading-[1.68] text-[#334A63]">
                   Align your chamber, sovereign body, or technology alliance with India&apos;s flagship enterprise AI forum—unlocking priority member delegation privileges and joint industry policy perspectives.
                 </p>
 
                 {/* Crisp Stat Callout Strip */}
-                <div className="mt-6 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 rounded-[6px] border border-[#DCEBFA] bg-[#F2F9FF] px-4 py-3.5">
-                  <span className="font-display text-[30px] font-bold leading-none tracking-tight text-[#D49B00] tabular-nums">
+                <div className="mt-6 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 rounded-[6px] border border-[#CCE1F1] bg-[#F2F7FB] px-4 py-3.5">
+                  <span className="font-display text-[30px] font-bold leading-none tracking-tight text-[#0069B8] tabular-nums">
                     16+
                   </span>
-                  <span className="text-[13px] font-medium text-[#334E68]">
+                  <span className="text-[13px] font-medium text-[#334A63]">
                     Ministries, sovereign bodies &amp; trade chambers partnered globally
                   </span>
                 </div>
@@ -167,10 +169,10 @@ export const PartnerWithUsSection: React.FC = () => {
                 {/* Clean Editorial Dash List */}
                 <ul className="mt-6 space-y-3">
                   {ASSOCIATION_DELIVERABLES.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#334155]">
+                    <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#334A63]">
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-[2px] w-3.5 shrink-0 bg-[#F4C542]"
+                        className="mt-2.5 h-[2px] w-3.5 shrink-0 bg-[#009EAD]"
                       />
                       <span>{item}</span>
                     </li>
@@ -183,7 +185,7 @@ export const PartnerWithUsSection: React.FC = () => {
                   href={OFFICIAL_LINKS.associationPartner}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+                  className="group/btn inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-[#0069B8] px-6 text-[14px] font-semibold text-white transition-all hover:bg-[#005493] active:scale-[0.98]"
                 >
                   <span>Apply as Association Partner</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" aria-hidden="true" />
@@ -196,12 +198,12 @@ export const PartnerWithUsSection: React.FC = () => {
         {/* Clean Strategic & Media Partners Strip */}
         <ScrollReveal y={26} delay={0.08} className="mt-12">
           <div className="mb-5 text-center">
-            <h3 className="text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.16em] text-[#0B1220]">
+            <h3 className="text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.16em] text-[#08121E]">
               Past Series Media Partners
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[6px] border border-[#CCE1F1] bg-[#CCE1F1]">
             {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
@@ -245,7 +247,7 @@ export const PartnerWithUsSection: React.FC = () => {
                     fallbackSrc={partner.remoteImage}
                     alt={partner.name}
                     fallbackText={partner.name}
-                    fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                    fallbackClassName="font-display text-xs font-semibold text-[#08121E] text-center"
                     className={`${opticalSizeClass} w-auto h-auto object-contain opacity-100 transition-transform duration-300 group-hover:scale-[1.06]`}
                   />
                 </motion.div>

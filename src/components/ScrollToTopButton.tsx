@@ -63,7 +63,7 @@ export const ScrollToTopButton: React.FC = () => {
       style={{
         transform: visible ? `translateY(-${liftPixels}px)` : 'translateY(16px)',
       }}
-      className={`fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#061A3A]/95 text-white shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-200 hover:bg-[#F4C542] hover:text-[#030814] ${
+      className={`fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#08121E]/95 text-white shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-200 hover:bg-[#0069B8] hover:text-white ${
         visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
@@ -85,7 +85,7 @@ export const ScrollToTopButton: React.FC = () => {
           cy="22"
           r={radius}
           fill="none"
-          stroke="#F4C542"
+          stroke="#009EAD"
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeDasharray={circumference}

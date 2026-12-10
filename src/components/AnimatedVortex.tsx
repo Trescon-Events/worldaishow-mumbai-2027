@@ -117,22 +117,22 @@ export const AnimatedVortex: React.FC<AnimatedVortexProps> = ({
         const drawRy = Math.max(0.75, ry * scale * scaleY);
 
         if (isDark) {
-          // Royal cobalt stage: ice-white base -> luminous sky-cyan crest -> subtle #F4C542 gold shimmer
-          const goldMix = Math.min(1, goldCrest * (rx > 8 ? 0.9 : 0.3));
-          const r = Math.round(188 + (244 - 188) * goldMix - 52 * crest * (1 - goldMix));
-          const g = Math.round(224 + (197 - 224) * goldMix + 14 * crest * (1 - goldMix));
-          const b = Math.round(255 + (66 - 255) * goldMix);
+          // Brand Book Dark Canvas: Sovereign Blue #0069B8 base -> Signal Teal #009EAD luminous crest
+          const tealMix = Math.min(1, goldCrest * (rx > 8 ? 0.95 : 0.45) + crest * 0.55);
+          const r = Math.round(0 + 51 * tealMix * crest);
+          const g = Math.round(105 + (177 - 105) * tealMix);
+          const b = Math.round(184 + (189 - 184) * tealMix);
           const alpha = Math.min(
-            0.52,
-            0.12 + crest * 0.24 + goldMix * 0.12 + cursorBoost * 0.22
+            0.54,
+            0.16 + crest * 0.22 + tealMix * 0.10 + cursorBoost * 0.22
           );
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
         } else {
-          // Light canvas: official brand teal #009EAD -> vibrant logo blue #0091F0 crest
+          // Brand Book Light Canvas: Sovereign Blue #0069B8 -> Signal Teal #009EAD crest
           const r = 0;
-          const g = Math.round(158 - 13 * crest);
-          const b = Math.round(173 + 67 * crest);
-          const alpha = Math.min(0.44, 0.16 + crest * 0.18 + cursorBoost * 0.18);
+          const g = Math.round(105 + 53 * crest);
+          const b = Math.round(184 - 11 * crest);
+          const alpha = Math.min(0.42, 0.14 + crest * 0.18 + cursorBoost * 0.16);
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
         }
 

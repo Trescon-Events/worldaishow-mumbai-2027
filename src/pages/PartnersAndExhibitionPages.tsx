@@ -32,7 +32,7 @@ const PartnerLogoTile: React.FC<{ item: PartnerLogoItem }> = ({ item }) => {
         src={item.logo}
         alt={item.name}
         fallbackText={item.name}
-        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+        fallbackClassName="font-display text-xs font-semibold text-[#08121E] text-center"
         className={`max-h-[88px] sm:max-h-[102px] max-w-[94%] w-auto h-auto object-contain mix-blend-multiply opacity-100 transition-transform duration-300 ${
           isLightLockup
             ? 'scale-[0.88] sm:scale-[0.86] group-hover:scale-[0.92] sm:group-hover:scale-[0.90] contrast-[1.06]'
@@ -54,11 +54,11 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
   const mediaPartners = useMemo(() => getArchivedMediaPartners(), []);
 
   return (
-    <section id="sponsors" className="border-t border-[#D2EAFC] bg-[#EBF6FE] py-10 sm:py-12 lg:py-14">
+    <section id="sponsors" className="border-t border-[#CCE1F1] bg-[#E5F0F8] py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={22} className="mb-10 text-center">
-          <h2 className="type-h2 text-[#071224]">
-            Past Sponsors &amp; <span className="text-[#D49B00]">Partners</span>
+          <h2 className="type-h2 text-[#08121E]">
+            Past Sponsors &amp; <span className="text-[#0069B8]">Partners</span>
           </h2>
         </ScrollReveal>
 
@@ -67,7 +67,7 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
           <div
             role="tablist"
             aria-label="Past sponsors and institutional partners"
-            className="inline-flex flex-wrap justify-center gap-1 rounded-[6px] border border-[#C7E4FA] bg-white p-1 shadow-xs"
+            className="inline-flex flex-wrap justify-center gap-1 rounded-[6px] border border-[#CCE1F1] bg-white p-1 shadow-xs"
           >
             <button
               type="button"
@@ -76,8 +76,8 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
               onClick={() => setActiveTab('sponsors-exhibitors')}
               className={`rounded-[4px] px-4 sm:px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-semibold transition-all cursor-pointer ${
                 activeTab === 'sponsors-exhibitors'
-                  ? 'bg-[#071224] text-[#F4C542]'
-                  : 'text-[#3D4F69] hover:text-[#071224]'
+                  ? 'bg-[#0069B8] text-white'
+                  : 'text-[#334A63] hover:text-[#08121E]'
               }`}
             >
               Sponsors &amp; Exhibitors
@@ -89,8 +89,8 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
               onClick={() => setActiveTab('associations-media')}
               className={`rounded-[4px] px-4 sm:px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-semibold transition-all cursor-pointer ${
                 activeTab === 'associations-media'
-                  ? 'bg-[#071224] text-[#F4C542]'
-                  : 'text-[#3D4F69] hover:text-[#071224]'
+                  ? 'bg-[#0069B8] text-white'
+                  : 'text-[#334A63] hover:text-[#08121E]'
               }`}
             >
               Government, Association &amp; Media Partners
@@ -100,7 +100,7 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
 
         {/* Tab 1: 36 Past India Sponsors */}
         {activeTab === 'sponsors-exhibitors' && (
-          <div className="overflow-hidden rounded-[8px] border border-[#DCE4EE] bg-[#DCE4EE] shadow-[0_14px_38px_rgba(7,18,36,0.06)]">
+          <div className="overflow-hidden rounded-[8px] border border-[#CCE1F1] bg-[#CCE1F1] shadow-[0_14px_38px_rgba(8,18,30,0.06)]">
             <div className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-4">
               {INDIA_PAST_SPONSORS_FULL.map((item) => (
                 <PartnerLogoTile key={item.name} item={item} />
@@ -113,10 +113,10 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
         {activeTab === 'associations-media' && (
           <div className="space-y-12">
             <div>
-              <h3 className="mb-5 text-center font-display text-[20px] sm:text-[22px] font-bold text-[#071224]">
+              <h3 className="mb-5 text-center font-display text-[20px] sm:text-[22px] font-bold text-[#08121E]">
                 Government &amp; Institutional Partners (India)
               </h3>
-              <div className="overflow-hidden rounded-[8px] border border-[#DCE4EE] bg-[#DCE4EE] shadow-[0_12px_34px_rgba(7,18,36,0.05)]">
+              <div className="overflow-hidden rounded-[8px] border border-[#CCE1F1] bg-[#CCE1F1] shadow-[0_12px_34px_rgba(8,18,30,0.05)]">
                 <div className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-4">
                   {INDIA_GOVERNMENT_PARTNERS.map((item) => (
                     <PartnerLogoTile key={item.name} item={item} />
@@ -127,10 +127,10 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
 
             {mediaPartners.length > 0 && (
               <div>
-                <h3 className="mb-5 text-center font-display text-[20px] sm:text-[22px] font-bold text-[#071224]">
+                <h3 className="mb-5 text-center font-display text-[20px] sm:text-[22px] font-bold text-[#08121E]">
                   Media Partners
                 </h3>
-                <div className="overflow-hidden rounded-[8px] border border-[#DCE4EE] bg-[#DCE4EE] shadow-[0_12px_34px_rgba(7,18,36,0.05)]">
+                <div className="overflow-hidden rounded-[8px] border border-[#CCE1F1] bg-[#CCE1F1] shadow-[0_12px_34px_rgba(8,18,30,0.05)]">
                   <div className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-4">
                     {mediaPartners.map((item, idx) => (
                       <PartnerLogoTile key={`${item.name}-${idx}`} item={item} />
@@ -149,28 +149,28 @@ const PastSponsorsAndPartnersGrid: React.FC = () => {
 const PartnerShowcaseBand: React.FC = () => (
   <>
     {/* Split Showcase Intro */}
-    <section id="showcase-benefits" className="border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-14">
+    <section id="showcase-benefits" className="border-t border-[#CCE1F1] bg-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <ScrollReveal y={26} className="lg:col-span-6">
-            <h2 className="type-h2 text-[#071224]">
+            <h2 className="type-h2 text-[#08121E]">
               Your buyers are redesigning workflows now,{' '}
-              <span className="text-[#D49B00]">not after the pilot.</span>
+              <span className="text-[#0069B8]">not after the pilot.</span>
             </h2>
-            <p className="mt-5 text-[15.5px] leading-[1.7] text-[#3D4F69]">
+            <p className="mt-5 text-[15.5px] leading-[1.7] text-[#334A63]">
               World AI Show: The Enterprise Edition | Mumbai 2027 convenes 300+ qualified enterprise CXOs across technology leadership, architecture &amp; data, operations &amp; transformation, and risk, security &amp; compliance.
             </p>
           </ScrollReveal>
 
           <ScrollReveal y={28} delay={0.08} className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-[#071224] shadow-[0_22px_54px_rgba(7,18,36,0.14)]">
+            <div className="overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-[#08121E] shadow-[0_22px_54px_rgba(8,18,30,0.14)]">
               <img
                 src={assetUrl('/images/sponsors/Mumbai-partner-showcase.jpg')}
                 alt="Enterprise AI Showcase at World AI Show"
                 loading="lazy"
                 className="aspect-[1.7/1] w-full object-cover object-[center_24%]"
               />
-              <div className="h-[3px] w-full bg-[#F4C542]" />
+              <div className="h-[3px] w-full bg-gradient-to-r from-[#0069B8] to-[#009EAD]" />
             </div>
           </ScrollReveal>
         </div>
@@ -181,7 +181,7 @@ const PartnerShowcaseBand: React.FC = () => (
     <NumberedFeatureGrid
       heading={
         <>
-          Sponsorship <span className="text-[#D49B00]">Benefits</span>
+          Sponsorship <span className="text-[#0069B8]">Benefits</span>
         </>
       }
       items={SPONSOR_BENEFITS_LIST}
@@ -189,13 +189,13 @@ const PartnerShowcaseBand: React.FC = () => (
       theme="offwhite"
     />
 
-    {/* Commercial Presence CTA Banner — Light Corporate UI */}
-    <section className="border-t border-[#DCE4EE] bg-[#F4F7FB] py-9 sm:py-11 lg:py-12 text-[#071224]">
+    {/* Commercial Presence CTA Banner — Brand Book Light UI */}
+    <section className="border-t border-[#CCE1F1] bg-[#F7F9FC] py-9 sm:py-11 lg:py-12 text-[#08121E]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={24}>
-          <div className="relative overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_12px_36px_rgba(7,18,36,0.05)]">
+          <div className="relative overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white shadow-[0_12px_36px_rgba(8,18,30,0.05)]">
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#071224] via-[#0091F0] to-[#F4C542]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0069B8] via-[#009EAD] to-[#F15928]"
               aria-hidden="true"
             />
             <div
@@ -203,19 +203,19 @@ const PartnerShowcaseBand: React.FC = () => (
               aria-hidden="true"
               style={{
                 background:
-                  'radial-gradient(560px circle at 100% 0%, rgba(0, 145, 240, 0.055), transparent 60%)',
+                  'radial-gradient(560px circle at 100% 0%, rgba(0, 105, 184, 0.06), transparent 60%)',
               }}
             />
             <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-12">
               <div className="lg:col-span-7">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
                   Commercial Partnerships · Mumbai 2027
                 </span>
-                <h2 className="mt-2.5 font-display text-[26px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.14] tracking-[-0.028em] text-[#071224]">
+                <h2 className="mt-2.5 font-display text-[26px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.16] tracking-[-0.025em] text-[#08121E]">
                   Put your solutions in front of{' '}
-                  <span className="text-[#D49B00]">the cross-functional buying unit.</span>
+                  <span className="text-[#0069B8]">the cross-functional buying unit.</span>
                 </h2>
-                <p className="mt-3.5 max-w-[58ch] text-[15px] leading-[1.68] text-[#475569]">
+                <p className="mt-3.5 max-w-[58ch] text-[15px] leading-[1.68] text-[#334A63]">
                   Secure your enterprise presence for Mumbai 2027 (20–21 April 2027 · 2 Days) across Presenting, Powered by, Signature, Gold, Silver, Bronze, VIP Experiences, or Turnkey Exhibitor packages.
                 </p>
               </div>
@@ -223,14 +223,14 @@ const PartnerShowcaseBand: React.FC = () => (
               <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
                 <AppLink
                   to="/sponsorship-enquiry"
-                  className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+                  className="group inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-6 text-[14px] font-semibold text-white transition-all hover:bg-[#C14720] active:scale-[0.98]"
                 >
                   <span>Enquire for Sponsorship</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </AppLink>
                 <AppLink
                   to="/attend/sponsor"
-                  className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-6 text-[14px] font-semibold text-[#071224] transition-colors hover:border-[#071224] hover:bg-[#F8FAFC]"
+                  className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-[4px] border border-[#0069B8] bg-white px-6 text-[14px] font-semibold text-[#0069B8] transition-colors hover:bg-[#E5F0F8]"
                 >
                   <span>View Commercial Standards</span>
                 </AppLink>
@@ -253,7 +253,7 @@ export const PartnersPage: React.FC = () => (
       backgroundPosition="center 17%"
       title={
         <>
-          <span className="text-[#F4C542]">Partner</span> at World AI Show
+          <span className="text-[#33B1BD]">Partner</span> at World AI Show
         </>
       }
       description="Commercial partnerships are structured around stage thought leadership, standardized exhibition spaces, and curated closed-door CXO boardrooms."
@@ -279,7 +279,7 @@ export const ExhibitionPage: React.FC = () => (
       title={
         <>
           Exhibition &amp;{' '}
-          <span className="text-[#F4C542]">Standardized Footprints</span>
+          <span className="text-[#33B1BD]">Standardized Footprints</span>
         </>
       }
       description="Commercial partnerships are structured around stage thought leadership, standardized 9 sqm and 12 sqm exhibition spaces, and curated closed-door CXO boardrooms."
@@ -291,17 +291,17 @@ export const ExhibitionPage: React.FC = () => (
     <SubNavBar items={PARTNERS_SUBNAV} />
 
     {/* Standardized Booth Footprints & Spaces — Light Corporate Grid */}
-    <section className="border-b border-[#DCE4EE] bg-white py-9 sm:py-11 lg:py-12 text-[#071224]">
+    <section className="border-b border-[#CCE1F1] bg-white py-9 sm:py-11 lg:py-12 text-[#08121E]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={24} className="mb-10 text-center">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
             Exhibition Floorplan Specifications
           </span>
-          <h2 className="mt-2 type-h2 text-[#071224]">
+          <h2 className="mt-2 type-h2 text-[#08121E]">
             Standardized Booth{' '}
-            <span className="text-[#D49B00]">Footprints &amp; Spaces</span>
+            <span className="text-[#0069B8]">Footprints &amp; Spaces</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[64ch] text-[15px] leading-relaxed text-[#475569]">
+          <p className="mx-auto mt-3 max-w-[64ch] text-[15px] leading-relaxed text-[#334A63]">
             360° Panorama Nodes: Main Plenary Stage · Exhibition Arena · VIP Boardroom Lounge.
           </p>
         </ScrollReveal>
@@ -309,15 +309,15 @@ export const ExhibitionPage: React.FC = () => (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXHIBITION_FOOTPRINTS.map((fp, idx) => (
             <ScrollReveal key={fp.title} y={24} delay={idx * 0.06}>
-              <article className="flex h-full flex-col justify-between rounded-[10px] border border-[#DCE4EE] bg-[#F8FAFD] p-6 sm:p-7 shadow-[0_8px_24px_rgba(7,18,36,0.04)] transition-all hover:-translate-y-1 hover:border-[#F4C542] hover:bg-white hover:shadow-[0_16px_38px_rgba(7,18,36,0.08)]">
+              <article className="flex h-full flex-col justify-between rounded-[10px] border border-[#CCE1F1] bg-[#F7F9FC] p-6 sm:p-7 shadow-[0_8px_24px_rgba(8,18,30,0.04)] transition-all hover:-translate-y-1 hover:border-[#0069B8] hover:bg-white hover:shadow-[0_16px_38px_rgba(0,105,184,0.1)]">
                 <div>
-                  <span className="inline-flex rounded-[4px] bg-[#F4C542] px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#071224]">
+                  <span className="inline-flex rounded-[4px] bg-[#0069B8] px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-white">
                     {fp.size}
                   </span>
-                  <h3 className="mt-4 font-display text-[18.5px] font-bold leading-snug text-[#071224]">
+                  <h3 className="mt-4 font-display text-[18.5px] font-bold leading-snug text-[#08121E]">
                     {fp.title}
                   </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.65] text-[#475569]">
+                  <p className="mt-2.5 text-[14px] leading-[1.65] text-[#334A63]">
                     {fp.desc}
                   </p>
                 </div>

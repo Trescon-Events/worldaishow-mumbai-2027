@@ -180,8 +180,9 @@ export const AgendaSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative scroll-mt-20 overflow-x-clip border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-14"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-[#CCE1F1] bg-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
+      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Exact Approved Header */}
         <motion.div
@@ -192,11 +193,11 @@ export const AgendaSection: React.FC = () => {
           className="mb-12 sm:mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
-            <h2 className="type-h2 text-[#071224]">
+            <h2 className="type-h2 text-[#08121E]">
               Five Talking Points.{' '}
-              <span className="text-[#D49B00]">Two Days.</span>
+              <span className="text-[#0069B8]">Two Days.</span>
             </h2>
-            <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-[#475569]">
+            <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-[#334A63]">
               Workforce restructuring, operating-model change, and verified ROI run across all five.
             </p>
           </div>
@@ -205,7 +206,7 @@ export const AgendaSection: React.FC = () => {
             href={OFFICIAL_LINKS.agenda}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.22)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#0069B8] px-6 text-[14.5px] font-semibold text-white shadow-[0_10px_28px_rgba(0,105,184,0.22)] transition-all hover:bg-[#005493] active:scale-[0.98]"
           >
             <span>Explore the Agenda</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -296,9 +297,9 @@ export const AgendaSection: React.FC = () => {
                       onClick={() => {
                         if (!isHero) goToIndex(idx);
                       }}
-                      className={`group absolute overflow-hidden rounded-none bg-[#071224] will-change-transform ${
+                      className={`group absolute overflow-hidden rounded-none bg-[#08121E] will-change-transform ${
                         isHero
-                          ? 'shadow-[0_34px_70px_-16px_rgba(7,18,36,0.38),-18px_22px_48px_-18px_rgba(7,18,36,0.22)]'
+                          ? 'shadow-[0_34px_70px_-16px_rgba(8,18,30,0.42),-18px_22px_48px_-18px_rgba(0,42,74,0.24)]'
                           : 'cursor-pointer'
                       }`}
                     >
@@ -313,16 +314,16 @@ export const AgendaSection: React.FC = () => {
                         }`}
                       />
 
-                      {/* Atmospheric Scrim: rich bottom gradient on active hero, subtle dark wash on adjacent slots */}
+                      {/* Atmospheric Scrim: Brand Book Midnight Core -> Sovereign Blue overlay */}
                       {isHero ? (
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030814]/98 via-[#030814]/76 via-[46%] to-[#030814]/10"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08121E]/98 via-[#002A4A]/76 via-[46%] to-[#08121E]/12"
                         />
                       ) : (
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030814]/88 via-[#030814]/34 to-[#030814]/20 transition-opacity duration-300 group-hover:opacity-75"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08121E]/90 via-[#08121E]/38 to-[#08121E]/22 transition-opacity duration-300 group-hover:opacity-75"
                         />
                       )}
 
@@ -343,9 +344,9 @@ export const AgendaSection: React.FC = () => {
                           transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute inset-x-0 bottom-0 z-10 px-6 py-6 sm:px-8 sm:py-7 xl:px-10 xl:py-8"
                         >
-                          {/* Sharp Emblem Index Number Badge */}
+                          {/* Sharp Emblem Index Number Badge (Pulse Orange 5% focal badge) */}
                           <div className="mb-2.5">
-                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-[#F4C542] font-display text-[11px] font-bold tracking-tight text-[#071224]">
+                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-[#F15928] font-display text-[11px] font-bold tracking-tight text-white">
                               {pillar.index}
                             </span>
                           </div>
@@ -354,19 +355,19 @@ export const AgendaSection: React.FC = () => {
                             {pillar.title}
                           </h3>
 
-                          <p className="mt-2 text-[13px] sm:text-[13.5px] xl:text-[14px] leading-[1.5] text-white/86">
+                          <p className="mt-2 text-[13px] sm:text-[13.5px] xl:text-[14px] leading-[1.5] text-[#CCE1F1]">
                             {pillar.description}
                           </p>
 
-                          {/* Signature Gold Accent Bottom Edge */}
-                          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#F4C542]" />
+                          {/* Signature Signal Teal Accent Bottom Edge */}
+                          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#0069B8] via-[#009EAD] to-[#009EAD]" />
                         </motion.div>
                       ) : (
                         <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 px-6 py-5 sm:px-7 sm:py-6 xl:px-8 xl:py-7">
-                          <span className="block font-display text-[11.5px] font-bold tracking-[0.12em] text-[#F4C542]">
+                          <span className="block font-display text-[11.5px] font-bold tracking-[0.12em] text-[#33B1BD]">
                             {pillar.index}
                           </span>
-                          <p className="mt-1 font-display text-[15px] xl:text-[16.5px] font-bold leading-[1.22] tracking-[-0.01em] text-white transition-colors group-hover:text-[#F4C542]">
+                          <p className="mt-1 font-display text-[15px] xl:text-[16.5px] font-bold leading-[1.22] tracking-[-0.01em] text-white transition-colors group-hover:text-[#33B1BD]">
                             {pillar.shortTitle}
                           </p>
                         </div>
@@ -390,10 +391,10 @@ export const AgendaSection: React.FC = () => {
               onPointerCancel={onTrackPointerUp}
               className="group/slider relative flex h-8 w-56 sm:w-64 lg:w-72 cursor-pointer touch-none items-center"
             >
-              {/* Sleek Hairline Track + Animated Gold Fill */}
-              <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-[#DCE4EE] transition-all duration-200 group-hover/slider:h-[5px]">
+              {/* Sleek Hairline Track + Animated Sovereign Blue -> Signal Teal Fill */}
+              <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-[#CCE1F1] transition-all duration-200 group-hover/slider:h-[5px]">
                 <motion.div
-                  className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[#D49B00]"
+                  className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#0069B8] to-[#009EAD]"
                   animate={{ width: `${progressPercent}%` }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
@@ -404,7 +405,7 @@ export const AgendaSection: React.FC = () => {
                     <span
                       key={pillar.index}
                       className={`h-full transition-colors ${
-                        idx > activeIndex ? 'group-hover/slider:hover:bg-[#071224]/20' : ''
+                        idx > activeIndex ? 'group-hover/slider:hover:bg-[#0069B8]/20' : ''
                       }`}
                     />
                   ))}
@@ -427,7 +428,7 @@ export const AgendaSection: React.FC = () => {
                         e.stopPropagation();
                         goToIndex(idx);
                       }}
-                      className="h-full w-full cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D49B00]"
+                      className="h-full w-full cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0069B8]"
                     />
                   );
                 })}

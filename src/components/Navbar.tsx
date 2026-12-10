@@ -253,17 +253,17 @@ export const Navbar: React.FC = () => {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-[4px] focus:bg-[#F4C542] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#030814]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-[4px] focus:bg-[#0069B8] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
-      {/* Section 1: Sticky Nav — Full-Width 100% Solid #030814 Header */}
+      {/* Section 1: Sticky Nav — Full-Width 100% Solid #08121E Midnight Core Header */}
       <header className="fixed inset-x-0 top-0 z-40 w-full">
         <div
-          className={`flex w-full items-center border-b bg-[#030814] transition-all duration-300 ${
+          className={`flex w-full items-center border-b bg-[#08121E] transition-all duration-300 ${
             isScrolled
-              ? 'h-[52px] sm:h-14 xl:h-[60px] 2xl:h-16 border-white/14 shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+              ? 'h-[52px] sm:h-14 xl:h-[60px] 2xl:h-16 border-[#0069B8]/35 shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
               : 'h-[60px] sm:h-16 xl:h-[68px] 2xl:h-[72px] border-white/10'
           }`}
         >
@@ -343,7 +343,7 @@ export const Navbar: React.FC = () => {
                             handleNavClick(item);
                           }}
                           className={`relative flex h-9 items-center gap-1 whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
-                            active || isMenuOpen ? 'text-white' : 'text-[#B4C4DA] hover:text-white'
+                            active || isMenuOpen ? 'text-white' : 'text-[#CCE1F1] hover:text-white'
                           }`}
                         >
                           <span>{item.label}</span>
@@ -356,13 +356,13 @@ export const Navbar: React.FC = () => {
                                 setOpenDesktopMenu(isMenuOpen ? null : item.label);
                               }}
                               className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                                isMenuOpen ? 'rotate-180 opacity-100 text-[#F4C542]' : 'opacity-65'
+                                isMenuOpen ? 'rotate-180 opacity-100 text-[#33B1BD]' : 'opacity-65'
                               }`}
                               aria-hidden="true"
                             />
                           )}
                           {active && (
-                            <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#F4C542]" />
+                            <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#009EAD]" />
                           )}
                         </a>
                       </div>
@@ -378,7 +378,7 @@ export const Navbar: React.FC = () => {
                               : 'invisible pointer-events-none z-40 opacity-0'
                           }`}
                         >
-                          <div className="min-w-[218px] overflow-hidden rounded-[6px] border border-white/14 bg-[#061124]/98 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+                          <div className="min-w-[218px] overflow-hidden rounded-[6px] border border-[#0069B8]/40 bg-[#08121E]/98 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
                             {dropdownItems.map((sub) => {
                               const subActive = pathname === sub.to;
                               return (
@@ -391,8 +391,8 @@ export const Navbar: React.FC = () => {
                                   }}
                                   className={`flex items-center justify-between rounded-[4px] px-3.5 py-2 text-[13px] font-medium transition-colors ${
                                     subActive
-                                      ? 'bg-[#F4C542]/14 text-[#F4C542]'
-                                      : 'text-[#C2D0E3] hover:bg-white/[0.06] hover:text-white'
+                                      ? 'bg-[#0069B8]/25 text-[#33B1BD]'
+                                      : 'text-[#CCE1F1] hover:bg-[#002A4A]/70 hover:text-white'
                                   }`}
                                 >
                                   <span>{sub.label}</span>
@@ -408,13 +408,13 @@ export const Navbar: React.FC = () => {
               </ul>
             </nav>
 
-            {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Primary) */}
+            {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Pulse Orange Primary) */}
             <div className="flex items-center gap-2 sm:gap-2.5">
               <a
                 href={OFFICIAL_LINKS.delegate}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:inline-flex h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4 text-[13px] xl:text-[13.5px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
+                className="hidden md:inline-flex h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-[#66A5D4]/40 bg-[#002A4A]/45 px-3.5 xl:px-4 text-[13px] xl:text-[13.5px] font-semibold text-[#F7F9FC] transition-all hover:border-[#33B1BD] hover:text-[#33B1BD] active:scale-[0.98]"
               >
                 <span>Book Tickets</span>
               </a>
@@ -425,7 +425,7 @@ export const Navbar: React.FC = () => {
                   e.preventDefault();
                   navigate('/sponsorship-enquiry');
                 }}
-                className="inline-flex h-8.5 sm:h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F4C542] px-3 sm:px-3.5 xl:px-4 text-[12.5px] sm:text-[13px] xl:text-[13.5px] font-semibold text-[#030814] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                className="inline-flex h-8.5 sm:h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F15928] px-3 sm:px-3.5 xl:px-4 text-[12.5px] sm:text-[13px] xl:text-[13.5px] font-semibold text-white transition-all hover:bg-[#C14720] active:scale-[0.98]"
               >
                 <span>Enquire Now</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -437,7 +437,7 @@ export const Navbar: React.FC = () => {
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav-drawer"
-                className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-[4px] border border-white/18 bg-white/[0.04] text-[#F4F7FB] transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-[4px] border border-[#66A5D4]/35 bg-[#002A4A]/45 text-[#F7F9FC] transition-colors hover:border-[#33B1BD] hover:text-[#33B1BD]"
               >
                 <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
@@ -456,23 +456,23 @@ export const Navbar: React.FC = () => {
           id="mobile-nav-drawer"
         >
           <div
-            className="absolute inset-0 bg-[#020610]/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#08121E]/85 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
           <div
             ref={drawerRef}
             tabIndex={-1}
-            className="absolute right-0 top-0 flex h-[100dvh] w-[min(360px,90vw)] flex-col border-l border-white/14 bg-[#030814] shadow-2xl focus:outline-none"
+            className="absolute right-0 top-0 flex h-[100dvh] w-[min(360px,90vw)] flex-col border-l border-[#0069B8]/35 bg-[#08121E] shadow-2xl focus:outline-none"
           >
             <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-              <span className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#F4C542]">
+              <span className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#33B1BD]">
                 MUMBAI 2027 · NAVIGATION
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 text-[#F4F7FB] hover:border-[#F4C542]"
+                className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 text-[#F7F9FC] hover:border-[#33B1BD]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -497,7 +497,7 @@ export const Navbar: React.FC = () => {
                         >
                           <span
                             className={`font-display text-[18px] font-semibold transition-colors ${
-                              isExpanded ? 'text-[#F4C542]' : 'text-[#F4F7FB]'
+                              isExpanded ? 'text-[#33B1BD]' : 'text-[#F7F9FC]'
                             }`}
                           >
                             {item.label}
@@ -505,8 +505,8 @@ export const Navbar: React.FC = () => {
                           <span
                             className={`flex h-9 w-9 items-center justify-center rounded-[4px] border transition-colors ${
                               isExpanded
-                                ? 'border-[#F4C542] text-[#F4C542]'
-                                : 'border-white/14 text-[#9FB0C9]'
+                                ? 'border-[#009EAD] text-[#33B1BD]'
+                                : 'border-white/14 text-[#99C3E3]'
                             }`}
                           >
                             <ChevronDown
@@ -522,15 +522,15 @@ export const Navbar: React.FC = () => {
                             e.preventDefault();
                             handleNavClick(item);
                           }}
-                          className="flex min-h-[50px] items-center justify-between font-display text-[18px] font-semibold text-[#F4F7FB] transition-colors hover:text-[#F4C542]"
+                          className="flex min-h-[50px] items-center justify-between font-display text-[18px] font-semibold text-[#F7F9FC] transition-colors hover:text-[#33B1BD]"
                         >
                           <span>{item.label}</span>
-                          <ArrowUpRight className="h-4 w-4 text-[#7E92AE]" aria-hidden="true" />
+                          <ArrowUpRight className="h-4 w-4 text-[#66A5D4]" aria-hidden="true" />
                         </a>
                       )}
 
                       {dropdownItems && isExpanded && (
-                        <ul className="mb-3 ml-2 space-y-1 border-l border-white/12 pl-3">
+                        <ul className="mb-3 ml-2 space-y-1 border-l border-[#009EAD]/35 pl-3">
                           {dropdownItems.map((sub) => (
                             <li key={sub.to}>
                               <a
@@ -541,8 +541,8 @@ export const Navbar: React.FC = () => {
                                 }}
                                 className={`block py-2 text-[14px] font-medium transition-colors ${
                                   pathname === sub.to
-                                    ? 'text-[#F4C542]'
-                                    : 'text-[#B4C4DA] hover:text-white'
+                                    ? 'text-[#33B1BD]'
+                                    : 'text-[#CCE1F1] hover:text-white'
                                 }`}
                               >
                                 {sub.label}
@@ -557,14 +557,14 @@ export const Navbar: React.FC = () => {
               </ul>
             </nav>
 
-            <div className="border-t border-white/10 bg-[#061124] p-5 space-y-2.5">
+            <div className="border-t border-white/10 bg-[#002A4A]/55 p-5 space-y-2.5">
               <a
                 href={buildBrowserUrl('/sponsorship-enquiry')}
                 onClick={(e) => {
                   e.preventDefault();
                   handleSubRouteClick('/sponsorship-enquiry');
                 }}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#F4C542] text-sm font-semibold text-[#030814]"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#F15928] text-sm font-semibold text-white"
               >
                 <span>Enquire Now</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -574,7 +574,7 @@ export const Navbar: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-white/24 text-sm font-semibold text-[#F4F7FB]"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-[#66A5D4]/45 text-sm font-semibold text-[#F7F9FC]"
               >
                 <span>Book Tickets</span>
               </a>

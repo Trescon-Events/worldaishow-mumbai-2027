@@ -47,7 +47,7 @@ export const FooterSection: React.FC = () => {
     <>
       <footer
         id="footer"
-        className="relative border-t border-[#F4C542]/30 bg-[#030814] pt-10 sm:pt-11 pb-14 lg:pb-10 text-[#C2D0E3]"
+        className="relative border-t border-[#009EAD]/35 bg-[#08121E] pt-10 sm:pt-11 pb-14 lg:pb-10 text-[#CCE1F1]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Top Footer Bar: Brand Bio + Stacked Horizontal Navigation Rows */}
@@ -67,7 +67,7 @@ export const FooterSection: React.FC = () => {
                     className="block w-[70%] h-auto object-contain"
                   />
                 </div>
-                <p className="mt-4 whitespace-nowrap text-[13px] sm:text-[14px] leading-[1.55] text-[#9FB0C9]">
+                <p className="mt-4 whitespace-nowrap text-[13px] sm:text-[14px] leading-[1.55] text-[#99C3E3]">
                   The World&apos;s Longest Running AI Show Series
                 </p>
               </div>
@@ -88,7 +88,7 @@ export const FooterSection: React.FC = () => {
                           e.preventDefault();
                           navigate(link.to);
                         }}
-                        className="inline-flex items-center text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
+                        className="inline-flex items-center text-[#99C3E3] transition-colors hover:text-[#33B1BD]"
                       >
                         {link.label}
                       </a>
@@ -123,7 +123,7 @@ export const FooterSection: React.FC = () => {
                                   navigate(item.to);
                                 }
                           }
-                          className="inline-flex items-center gap-1 text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
+                          className="inline-flex items-center gap-1 text-[#99C3E3] transition-colors hover:text-[#33B1BD]"
                         >
                           <span>{item.label}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
@@ -147,7 +147,7 @@ export const FooterSection: React.FC = () => {
               id="footer-bottom-bar"
               className="flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center"
             >
-              <p className="text-[12.5px] leading-relaxed text-[#7E92AE]">
+              <p className="text-[12.5px] leading-relaxed text-[#66A5D4]">
                 © 2026–2027 World AI Show: Mumbai 2027. All rights reserved. Organised by Trescon
               </p>
 
@@ -161,7 +161,7 @@ export const FooterSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/16 bg-white/[0.03] text-[#C2D0E3] transition-all hover:border-[#F4C542] hover:bg-[#F4C542]/14 hover:text-[#F4C542]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#66A5D4]/30 bg-[#002A4A]/45 text-[#CCE1F1] transition-all hover:border-[#009EAD] hover:bg-[#009EAD]/20 hover:text-[#33B1BD]"
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </a>

@@ -214,10 +214,10 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
 
   if (isSubmitted) {
     return (
-      <div className="flex min-h-[340px] flex-col items-center justify-center rounded-[10px] border border-[#F4C542]/35 bg-[#061124] p-8 text-center">
-        <CheckCircle2 className="mb-4 h-12 w-12 text-[#F4C542]" aria-hidden="true" />
+      <div className="flex min-h-[340px] flex-col items-center justify-center rounded-[10px] border border-[#009EAD]/40 bg-[#002A4A]/50 p-8 text-center">
+        <CheckCircle2 className="mb-4 h-12 w-12 text-[#33B1BD]" aria-hidden="true" />
         <h3 className="font-display text-[22px] font-bold text-white">Enquiry Received</h3>
-        <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-[#C2D0E3]">
+        <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-[#CCE1F1]">
           Thank you for reaching out! Your information has been securely captured. A representative from our team will contact you shortly.
         </p>
       </div>
@@ -227,8 +227,8 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
   if (loadError) {
     return (
       <div className="w-full">
-        <div className="mb-6 flex items-start gap-3 rounded-[6px] border border-[#F4C542]/30 bg-[#F4C542]/[0.07] p-4 text-[13.5px] leading-relaxed text-[#D4DCE8]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#F4C542]" aria-hidden="true" />
+        <div className="mb-6 flex items-start gap-3 rounded-[6px] border border-[#009EAD]/35 bg-[#009EAD]/[0.09] p-4 text-[13.5px] leading-relaxed text-[#CCE1F1]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#33B1BD]" aria-hidden="true" />
           <p>
             HubSpot Form scripts are blocked by your browser shield/ad-blocker. Displaying our direct secure fallback form to capture your enquiry.
           </p>
@@ -237,7 +237,7 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
         <form onSubmit={handleFallbackSubmit} className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#A8BEDB]">
+              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#99C3E3]">
                 Full Name *
               </label>
               <input
@@ -246,11 +246,11 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="John Doe"
-                className="h-12 w-full rounded-[6px] border border-white/16 bg-[#030814]/80 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#F4C542] focus:outline-none"
+                className="h-12 w-full rounded-[6px] border border-[#CCE1F1]/22 bg-[#002A4A]/45 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#009EAD] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#A8BEDB]">
+              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#99C3E3]">
                 Company Email *
               </label>
               <input
@@ -259,14 +259,14 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="john@company.com"
-                className="h-12 w-full rounded-[6px] border border-white/16 bg-[#030814]/80 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#F4C542] focus:outline-none"
+                className="h-12 w-full rounded-[6px] border border-[#CCE1F1]/22 bg-[#002A4A]/45 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#009EAD] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#A8BEDB]">
+              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#99C3E3]">
                 Phone Number
               </label>
               <input
@@ -274,11 +274,11 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="h-12 w-full rounded-[6px] border border-white/16 bg-[#030814]/80 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#F4C542] focus:outline-none"
+                className="h-12 w-full rounded-[6px] border border-[#CCE1F1]/22 bg-[#002A4A]/45 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#009EAD] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#A8BEDB]">
+              <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#99C3E3]">
                 Job Title
               </label>
               <input
@@ -286,13 +286,13 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="Chief AI Officer"
-                className="h-12 w-full rounded-[6px] border border-white/16 bg-[#030814]/80 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#F4C542] focus:outline-none"
+                className="h-12 w-full rounded-[6px] border border-[#CCE1F1]/22 bg-[#002A4A]/45 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#009EAD] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#A8BEDB]">
+            <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#99C3E3]">
               Company Name
             </label>
             <input
@@ -300,12 +300,12 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="Your Organization"
-              className="h-12 w-full rounded-[6px] border border-white/16 bg-[#030814]/80 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#F4C542] focus:outline-none"
+              className="h-12 w-full rounded-[6px] border border-[#CCE1F1]/22 bg-[#002A4A]/45 px-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#009EAD] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#A8BEDB]">
+            <label className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#99C3E3]">
               Message / Requirements
             </label>
             <textarea
@@ -313,13 +313,13 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell us about your interests..."
-              className="w-full resize-none rounded-[6px] border border-white/16 bg-[#030814]/80 p-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#F4C542] focus:outline-none"
+              className="w-full resize-none rounded-[6px] border border-[#CCE1F1]/22 bg-[#002A4A]/45 p-4 text-[14.5px] text-white placeholder:text-white/35 focus:border-[#009EAD] focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#F4C542] text-[14.5px] font-semibold text-[#030814] shadow-[0_12px_32px_rgba(244,197,66,0.24)] transition-all hover:bg-[#FAD364] active:scale-[0.99]"
+            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#F15928] text-[14.5px] font-semibold text-white shadow-[0_12px_32px_rgba(241,89,40,0.28)] transition-all hover:bg-[#C14720] active:scale-[0.99]"
           >
             <span>Submit Enquiry</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -333,8 +333,8 @@ export const HubspotFormCard: React.FC<HubspotFormCardProps> = ({
     <div className={`w-full ${className}`}>
       <div id={containerId} className="hubspot-form-container block w-full min-h-[480px]">
         <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/14 border-t-[#F4C542]" />
-          <span className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C9]">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/14 border-t-[#009EAD]" />
+          <span className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#99C3E3]">
             Loading Form...
           </span>
         </div>

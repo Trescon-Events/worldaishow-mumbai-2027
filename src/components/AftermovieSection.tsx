@@ -433,18 +433,18 @@ export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
   return (
     <section
       id={id}
-      className={`relative scroll-mt-[60px] overflow-x-clip bg-white ${
+      className={`relative scroll-mt-[60px] overflow-x-clip bg-[#F7F9FC] ${
         showTopBorder
-          ? 'border-t border-[#E2E8F0] py-9 sm:py-11 lg:py-12'
+          ? 'border-t border-[#CCE1F1] py-9 sm:py-11 lg:py-12'
           : 'pt-3 sm:pt-4 lg:pt-4 pb-9 sm:pb-11 lg:pb-12'
       }`}
     >
       {/* Editorial Header — Center Aligned Tightly Above Video Stage */}
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={20} className="mb-5 sm:mb-6 text-center">
-          <h2 className="type-h2 text-[#071224]">
+          <h2 className="type-h2 text-[#08121E]">
             {headingLead}{' '}
-            <span className="text-[#D49B00]">{headingAccent}</span>
+            <span className="text-[#0069B8]">{headingAccent}</span>
           </h2>
         </ScrollReveal>
       </div>
@@ -465,9 +465,9 @@ export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
                   transformOrigin: 'top center',
                 }
           }
-          className="relative isolate overflow-hidden rounded-[10px] sm:rounded-[12px] bg-[#020610] ring-1 ring-[#071224]/10 shadow-[0_28px_80px_rgba(7,18,36,0.18)] [transform:translateZ(0)] will-change-transform"
+          className="relative isolate overflow-hidden rounded-[10px] sm:rounded-[12px] bg-[#08121E] ring-1 ring-[#0069B8]/18 shadow-[0_28px_80px_rgba(8,18,30,0.18)] [transform:translateZ(0)] will-change-transform"
         >
-          <div className="relative aspect-video w-full overflow-hidden rounded-[inherit] bg-[#020610] [transform:translateZ(0)]">
+          <div className="relative aspect-video w-full overflow-hidden rounded-[inherit] bg-[#08121E] [transform:translateZ(0)]">
             {hasActivated && (
               <iframe
                 ref={iframeRef}
@@ -498,7 +498,7 @@ export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
                 style={prefersReducedMotion ? undefined : { scale: posterScale }}
                 className="h-full w-full object-cover brightness-[0.84] contrast-[1.06] will-change-transform"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020610]/86 via-[#020610]/18 to-[#020610]/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08121E]/88 via-[#002A4A]/22 to-[#08121E]/32" />
             </div>
 
             {/* Interactive Pre-Play Trigger Overlay (shown before scroll/click activation or when reduced motion is enabled) */}
@@ -507,13 +507,13 @@ export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
                 type="button"
                 onClick={handleManualPlay}
                 aria-label={`Play ${videoTitle}`}
-                className="group absolute inset-0 z-20 block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-inset"
+                className="group absolute inset-0 z-20 block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009EAD] focus-visible:ring-inset"
               >
-                <span className="absolute top-1/2 left-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F4C542] bg-[#F4C542] text-[#030814] shadow-[0_14px_40px_rgba(244,197,66,0.36)] transition-transform duration-300 group-hover:scale-108 group-hover:bg-[#FAD364] group-active:scale-95">
+                <span className="absolute top-1/2 left-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F15928] bg-[#F15928] text-white shadow-[0_14px_40px_rgba(241,89,40,0.42)] transition-transform duration-300 group-hover:scale-108 group-hover:bg-[#C14720] group-active:scale-95">
                   <Play className="ml-1 h-7 w-7 sm:h-8 sm:w-8 fill-current" aria-hidden="true" />
                 </span>
 
-                <div className="absolute inset-x-4 sm:inset-x-8 bottom-3.5 sm:bottom-6 flex items-center font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.11em] text-[#F4F7FB]">
+                <div className="absolute inset-x-4 sm:inset-x-8 bottom-3.5 sm:bottom-6 flex items-center font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.11em] text-[#F7F9FC]">
                   <span className="truncate">{posterCaption}</span>
                 </div>
               </button>

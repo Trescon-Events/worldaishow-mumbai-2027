@@ -49,7 +49,7 @@ export const WhosInTheRoomSection: React.FC = () => {
   return (
     <section
       id="networking"
-      className="relative border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-14"
+      className="relative border-t border-[#CCE1F1] bg-white py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Header Row */}
@@ -61,13 +61,13 @@ export const WhosInTheRoomSection: React.FC = () => {
           className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
-            <h2 className="type-h2 text-[#071224]">
+            <h2 className="type-h2 text-[#08121E]">
               The complete enterprise{' '}
-              <span className="text-[#D49B00]">
+              <span className="text-[#0069B8]">
                 buying unit.
               </span>
             </h2>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-[#3D4F69] xl:whitespace-nowrap">
+            <p className="mt-3 text-[15.5px] leading-relaxed text-[#334A63] xl:whitespace-nowrap">
               300+ qualified enterprise technology, data, operations, and risk leaders convening across 2 Days in Mumbai.
             </p>
           </div>
@@ -76,7 +76,7 @@ export const WhosInTheRoomSection: React.FC = () => {
             href={OFFICIAL_LINKS.sponsor}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#0069B8] px-6 text-[14px] font-semibold text-white transition-all hover:bg-[#005493] active:scale-[0.98]"
           >
             <span>Enquire for Sponsorship</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -84,7 +84,7 @@ export const WhosInTheRoomSection: React.FC = () => {
         </motion.div>
 
         {/* Approved 4 Executive Leadership Columns (4x1 Desktop, 2x2 Tablet, 1fr Mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-[4px] border border-[#D8E2EE] bg-[#D8E2EE]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-[6px] border border-[#CCE1F1] bg-[#CCE1F1]">
           {AUDIENCE_PROFILES.map((profile, idx) => {
             const Icon = profileIcons[idx] || Cpu;
             return (
@@ -94,20 +94,20 @@ export const WhosInTheRoomSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.56, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex flex-col justify-between bg-white p-6 transition-colors duration-300 hover:bg-[#E2F2FE]"
+                className="group flex flex-col justify-between bg-white p-6 transition-colors duration-300 hover:bg-[#F2F7FB]"
               >
                 <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-[#F4C542]/60 bg-[#F4C542]/18 text-[#071224] transition-colors group-hover:border-[#F4C542] group-hover:bg-[#F4C542] group-hover:text-[#071224]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8] transition-colors group-hover:border-[#0069B8] group-hover:bg-[#0069B8] group-hover:text-white">
                     <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   </div>
 
-                  <p className="mt-5 font-sans text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#0052A8]">
+                  <p className="mt-5 font-sans text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#0069B8]">
                     {profile.rolesSummary}
                   </p>
-                  <h3 className="mt-2 font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#071224]">
+                  <h3 className="mt-2 font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#08121E]">
                     {profile.title}
                   </h3>
-                  <p className="mt-3 text-[14px] leading-[1.62] text-[#3D4F69]">
+                  <p className="mt-3 text-[14px] leading-[1.62] text-[#334A63]">
                     {profile.description}
                   </p>
                 </div>
@@ -125,10 +125,10 @@ export const WhosInTheRoomSection: React.FC = () => {
           className="mt-12"
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#071224]">
+            <h3 className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#08121E]">
               PRIORITY INDUSTRIES REPRESENTED
             </h3>
-            <span className="font-sans text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#465872]">
+            <span className="font-sans text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#0069B8]">
               12 ENTERPRISE SECTORS
             </span>
           </div>
@@ -158,12 +158,12 @@ export const WhosInTheRoomSection: React.FC = () => {
                       return (
                         <div
                           key={`row1-${dupIdx}-${idx}-${sector.name}`}
-                          className="group flex shrink-0 items-center gap-3.5 rounded-[6px] border border-[#D8E2EE] bg-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_2px_10px_rgba(7,18,36,0.03)] transition-all duration-200 hover:border-[#F4C542] hover:shadow-[0_6px_18px_rgba(7,18,36,0.07)]"
+                          className="group flex shrink-0 items-center gap-3.5 rounded-[6px] border border-[#CCE1F1] bg-[#F7F9FC] px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_2px_10px_rgba(8,18,30,0.03)] transition-all duration-200 hover:border-[#009EAD] hover:bg-white hover:shadow-[0_6px_18px_rgba(0,105,184,0.09)]"
                         >
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[#F4C542]/45 bg-[#F4C542]/16 text-[#071224] transition-all duration-200 group-hover:scale-105 group-hover:border-[#F4C542] group-hover:bg-[#F4C542] group-hover:text-[#071224]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8] transition-all duration-200 group-hover:scale-105 group-hover:border-[#009EAD] group-hover:bg-[#009EAD] group-hover:text-white">
                             <Icon className="h-4 w-4" aria-hidden="true" />
                           </div>
-                          <span className="whitespace-nowrap text-[14px] font-semibold text-[#071224]">
+                          <span className="whitespace-nowrap text-[14px] font-semibold text-[#08121E]">
                             {sector.name}
                           </span>
                         </div>
@@ -188,12 +188,12 @@ export const WhosInTheRoomSection: React.FC = () => {
                       return (
                         <div
                           key={`row2-${dupIdx}-${idx}-${sector.name}`}
-                          className="group flex shrink-0 items-center gap-3.5 rounded-[6px] border border-[#D8E2EE] bg-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_2px_10px_rgba(7,18,36,0.03)] transition-all duration-200 hover:border-[#F4C542] hover:shadow-[0_6px_18px_rgba(7,18,36,0.07)]"
+                          className="group flex shrink-0 items-center gap-3.5 rounded-[6px] border border-[#CCE1F1] bg-[#F7F9FC] px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_2px_10px_rgba(8,18,30,0.03)] transition-all duration-200 hover:border-[#009EAD] hover:bg-white hover:shadow-[0_6px_18px_rgba(0,105,184,0.09)]"
                         >
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[#F4C542]/45 bg-[#F4C542]/16 text-[#071224] transition-all duration-200 group-hover:scale-105 group-hover:border-[#F4C542] group-hover:bg-[#F4C542] group-hover:text-[#071224]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8] transition-all duration-200 group-hover:scale-105 group-hover:border-[#009EAD] group-hover:bg-[#009EAD] group-hover:text-white">
                             <Icon className="h-4 w-4" aria-hidden="true" />
                           </div>
-                          <span className="whitespace-nowrap text-[14px] font-semibold text-[#071224]">
+                          <span className="whitespace-nowrap text-[14px] font-semibold text-[#08121E]">
                             {sector.name}
                           </span>
                         </div>
@@ -218,7 +218,7 @@ export const WhosInTheRoomSection: React.FC = () => {
             href={OFFICIAL_LINKS.sponsor}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.26)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-7 text-[14.5px] font-semibold text-white shadow-[0_10px_28px_rgba(241,89,40,0.28)] transition-all hover:bg-[#C14720] active:scale-[0.98]"
           >
             <span>Enquire for Sponsorship</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

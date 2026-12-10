@@ -121,8 +121,9 @@ export const SeriesHighlightsSection: React.FC = () => {
         if (e.key === 'ArrowRight') selectTab('reach');
         if (e.key === 'ArrowLeft') selectTab('highlights');
       }}
-      className="relative border-t border-[#E2E8F0] bg-white pt-9 sm:pt-11 lg:pt-12 pb-4 sm:pb-5 lg:pb-6"
+      className="relative overflow-hidden border-t border-[#CCE1F1] bg-[#F7F9FC] pt-9 sm:pt-11 lg:pt-12 pb-4 sm:pb-5 lg:pb-6"
     >
+      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <span id="our-reach" className="sr-only" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
@@ -153,11 +154,11 @@ export const SeriesHighlightsSection: React.FC = () => {
                 transition={{ duration: slideDuration, ease: EXECUTIVE_EASE }}
                 className="col-start-1 row-start-1 pr-2 will-change-transform"
               >
-                <h2 className="type-h2 text-[#071224]">
+                <h2 className="type-h2 text-[#08121E]">
                   {current.headingLead}{' '}
-                  <span className="text-[#D49B00]">{current.headingAccent}</span>
+                  <span className="text-[#0069B8]">{current.headingAccent}</span>
                 </h2>
-                <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[#475569]">
+                <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[#334A63]">
                   {current.description}
                 </p>
               </motion.div>
@@ -167,7 +168,7 @@ export const SeriesHighlightsSection: React.FC = () => {
           <div
             role="tablist"
             aria-label="Global series highlights and media reach"
-            className="inline-flex w-full sm:w-auto shrink-0 rounded-full border border-[#DCE4EE] bg-[#F6F8FC] p-1 lg:self-end"
+            className="inline-flex w-full sm:w-auto shrink-0 rounded-full border border-[#CCE1F1] bg-[#E5F0F8] p-1 lg:self-end"
           >
             {SLIDE_LIST.map((slide) => {
               const isSelected = activeTab === slide.key;
@@ -182,8 +183,8 @@ export const SeriesHighlightsSection: React.FC = () => {
                   onClick={() => selectTab(slide.key)}
                   className={`relative flex-1 sm:flex-initial whitespace-nowrap rounded-full px-4 sm:px-5 py-2 text-center text-[13px] sm:text-[13.5px] font-semibold transition-colors duration-300 ${
                     isSelected
-                      ? 'text-[#F4C542]'
-                      : 'text-[#475569] hover:text-[#071224]'
+                      ? 'text-white'
+                      : 'text-[#334A63] hover:text-[#08121E]'
                   }`}
                 >
                   {isSelected && (
@@ -194,7 +195,7 @@ export const SeriesHighlightsSection: React.FC = () => {
                           ? { duration: 0.01 }
                           : { type: 'spring', stiffness: 380, damping: 32 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#071224] shadow-xs"
+                      className="absolute inset-0 rounded-full bg-[#0069B8] shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{slide.label}</span>
@@ -213,13 +214,13 @@ export const SeriesHighlightsSection: React.FC = () => {
             aria-live="polite"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
-            className="relative overflow-hidden border border-[#E2E8F0]"
+            className="relative overflow-hidden rounded-[6px] border border-[#CCE1F1]"
           >
             <div
               id={`metrics-panel-${activeTab}`}
               role="tabpanel"
               aria-labelledby={`metrics-tab-${activeTab}`}
-              className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-px bg-[#E2E8F0]"
+              className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-px bg-[#CCE1F1]"
             >
               {current.metrics.map((item, idx) => {
                 const spanClass =
@@ -234,9 +235,9 @@ export const SeriesHighlightsSection: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className={`${spanClass} group relative overflow-hidden bg-white px-4 py-5 sm:px-6 sm:py-7 transition-colors duration-300 hover:bg-[#FAFBFD]`}
+                    className={`${spanClass} group relative overflow-hidden bg-white px-4 py-5 sm:px-6 sm:py-7 transition-colors duration-300 hover:bg-[#F2F7FB]`}
                   >
-                    <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
+                    <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#009EAD] transition-transform duration-300 group-hover:scale-x-100" />
 
                     {/* Masked 1x1 Grid Cell prevents height shifts while items glide upward */}
                     <div className="grid overflow-hidden">
@@ -268,10 +269,10 @@ export const SeriesHighlightsSection: React.FC = () => {
                           }}
                           className="col-start-1 row-start-1 flex flex-col justify-center will-change-transform"
                         >
-                          <div className="font-display text-[28px] sm:text-[32px] lg:text-[36px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#071224]">
+                          <div className="font-display text-[28px] sm:text-[32px] lg:text-[36px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#08121E]">
                             {hasSwitched ? item.value : <AnimatedCounter value={item.value} />}
                           </div>
-                          <div className="mt-2 font-sans text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] text-[#475569]">
+                          <div className="mt-2 font-sans text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] text-[#334A63]">
                             {item.label}
                           </div>
                         </motion.div>

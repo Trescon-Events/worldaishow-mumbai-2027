@@ -229,7 +229,7 @@ const AppRoutes: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030814] text-[#071224]">
+    <div className="min-h-screen bg-[#08121E] text-[#08121E]">
       {/* Subtle Global Top Scroll Progress Rail */}
       <ScrollProgressBar />
 

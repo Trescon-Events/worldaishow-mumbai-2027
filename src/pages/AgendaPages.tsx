@@ -26,17 +26,18 @@ import { assetUrl } from '../utils/assetUrl';
 /* ================= SHARED FIVE PILLARS EDITORIAL GRID ================= */
 
 const FivePillarsEditorialBand: React.FC = () => (
-  <section className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+  <section className="relative overflow-hidden border-t border-[#CCE1F1] bg-[#F7F9FC] py-10 sm:py-12 lg:py-14">
+    <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+    <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
       <ScrollReveal y={24} className="mb-12 text-center">
-        <span className="mb-2.5 inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#0052A8]">
+        <span className="mb-2.5 inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#0069B8]">
           Curated Agenda
         </span>
-        <h2 className="type-h2 text-[#071224]">
+        <h2 className="type-h2 text-[#08121E]">
           Five Talking Points.{' '}
-          <span className="text-[#D49B00]">Two Days.</span>
+          <span className="text-[#0069B8]">Two Days.</span>
         </h2>
-        <p className="mx-auto mt-3 max-w-[60ch] text-[15.5px] leading-relaxed text-[#475569]">
+        <p className="mx-auto mt-3 max-w-[60ch] text-[15.5px] leading-relaxed text-[#334A63]">
           Workforce restructuring, operating-model change, and verified ROI run across all five.
         </p>
       </ScrollReveal>
@@ -49,30 +50,30 @@ const FivePillarsEditorialBand: React.FC = () => (
             delay={idx * 0.05}
             className={idx === 3 ? 'lg:col-span-2' : ''}
           >
-            <article className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_10px_32px_rgba(7,18,36,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F4C542] hover:shadow-[0_20px_48px_rgba(7,18,36,0.1)]">
-              <div className="relative h-48 sm:h-52 w-full overflow-hidden border-b-[3px] border-[#F4C542] bg-[#071224]">
+            <article className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white shadow-[0_10px_32px_rgba(8,18,30,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0069B8] hover:shadow-[0_20px_48px_rgba(0,105,184,0.12)]">
+              <div className="relative h-48 sm:h-52 w-full overflow-hidden border-b-[3px] border-[#0069B8] bg-[#08121E]">
                 <img
                   src={assetUrl(pillar.image)}
                   alt={pillar.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030814]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08121E]/82 via-transparent to-transparent" />
               </div>
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <h3 className="font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#071224]">
+                  <h3 className="font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#08121E]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#475569]">
+                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#334A63]">
                     {pillar.description}
                   </p>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E2E8F0] pt-4">
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-[#CCE1F1] pt-4">
                   {pillar.keyFocus.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-[4px] border border-[#DCE4EE] bg-[#F6F8FC] px-2.5 py-1 text-[11.5px] font-semibold text-[#2C4766]"
+                      className="rounded-[4px] border border-[#CCE1F1] bg-[#F2F7FB] px-2.5 py-1 text-[11.5px] font-semibold text-[#005493]"
                     >
                       {tag}
                     </span>
@@ -100,7 +101,7 @@ export const AgendaOverviewPage: React.FC = () => {
           <>
             Two days,
             <br />
-            <span className="text-[#F4C542]">five operational decisions.</span>
+            <span className="text-[#33B1BD]">five operational decisions.</span>
           </>
         }
         ctas={[
@@ -115,7 +116,7 @@ export const AgendaOverviewPage: React.FC = () => {
         title={
           <>
             Operational ownership over{' '}
-            <span className="text-[#D49B00]">technology demonstrations</span>
+            <span className="text-[#0069B8]">technology demonstrations</span>
           </>
         }
         imageSrc="/images/agenda/Mumbai-agenda-operational-ownership.jpg"
@@ -133,33 +134,33 @@ export const AgendaOverviewPage: React.FC = () => {
       </InnerSplitSection>
 
       {/* Formats Driving Execution */}
-      <section className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 sm:py-12 lg:py-14">
+      <section className="border-t border-[#CCE1F1] bg-[#F7F9FC] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
-            <h2 className="type-h2 text-[#071224]">
-              The formats <span className="text-[#D49B00]">driving execution.</span>
+            <h2 className="type-h2 text-[#08121E]">
+              The formats <span className="text-[#0069B8]">driving execution.</span>
             </h2>
-            <p className="mx-auto mt-3 max-w-[60ch] text-[15.5px] leading-relaxed text-[#475569]">
+            <p className="mx-auto mt-3 max-w-[60ch] text-[15.5px] leading-relaxed text-[#334A63]">
               A working executive programme across 2 Days — every session structured for production evidence.
             </p>
           </ScrollReveal>
 
           {/* 2-Column Day 1 & Day 2 Focus Table */}
           <ScrollReveal y={24} delay={0.05} className="mb-12">
-            <div className="grid grid-cols-1 overflow-hidden rounded-[10px] border border-[#071224]/14 bg-[#071224] text-white shadow-[0_20px_54px_rgba(7,18,36,0.14)] md:grid-cols-2">
+            <div className="grid grid-cols-1 overflow-hidden rounded-[10px] border border-[#0069B8]/35 bg-[#08121E] text-white shadow-[0_20px_54px_rgba(8,18,30,0.16)] md:grid-cols-2">
               <div className="border-b border-white/12 p-7 sm:p-9 md:border-b-0 md:border-r">
-                <span className="inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#F4C542]">
+                <span className="inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#33B1BD]">
                   Day 01 · Enterprise Execution
                 </span>
-                <p className="mt-3 text-[16.5px] font-medium leading-relaxed text-[#E2E8F0]">
+                <p className="mt-3 text-[16.5px] font-medium leading-relaxed text-[#E5F0F8]">
                   Day 1 focuses on enterprise execution, architectures, and agentic autonomy.
                 </p>
               </div>
               <div className="p-7 sm:p-9">
-                <span className="inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#38BDF8]">
+                <span className="inline-block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#66A5D4]">
                   Day 02 · Strategy to Scale
                 </span>
-                <p className="mt-3 text-[16.5px] font-medium leading-relaxed text-[#E2E8F0]">
+                <p className="mt-3 text-[16.5px] font-medium leading-relaxed text-[#E5F0F8]">
                   Day 2 focuses on repeatable delivery, operating models, governance, and measuring enterprise business value.
                 </p>
               </div>
@@ -170,8 +171,8 @@ export const AgendaOverviewPage: React.FC = () => {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {AGENDA_FORMATS.map((item, idx) => (
               <ScrollReveal key={item.title} y={24} delay={idx * 0.06}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_12px_36px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F4C542]">
-                  <div className="h-56 w-full overflow-hidden border-b-[3px] border-[#F4C542] bg-[#071224]">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white shadow-[0_12px_36px_rgba(8,18,30,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0069B8]">
+                  <div className="h-56 w-full overflow-hidden border-b-[3px] border-[#0069B8] bg-[#08121E]">
                     <img
                       src={assetUrl(item.image)}
                       alt={item.title}
@@ -180,10 +181,10 @@ export const AgendaOverviewPage: React.FC = () => {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <h3 className="font-display text-[20px] font-bold leading-snug text-[#071224]">
+                    <h3 className="font-display text-[20px] font-bold leading-snug text-[#08121E]">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-[14.5px] leading-[1.68] text-[#475569]">
+                    <p className="mt-3 text-[14.5px] leading-[1.68] text-[#334A63]">
                       {item.text}
                     </p>
                   </div>
@@ -245,7 +246,7 @@ export const AgendaSchedulePage: React.FC = () => {
         backgroundPosition="center 36%"
         title={
           <>
-            Event <span className="text-[#F4C542]">Agenda</span>
+            Event <span className="text-[#33B1BD]">Agenda</span>
           </>
         }
         description="Explore the complete Day 1 (Enterprise Execution) and Day 2 (Strategy to Scale) schedule across Main Plenary Stage sessions and Closed-Door CXO Boardrooms."
@@ -253,12 +254,12 @@ export const AgendaSchedulePage: React.FC = () => {
       />
       <SubNavBar items={AGENDA_SUBNAV} />
 
-      <section id="agenda-timeline" className="bg-[#F7F8FA] py-9 sm:py-11 lg:py-12">
+      <section id="agenda-timeline" className="bg-[#F7F9FC] py-9 sm:py-11 lg:py-12">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={22} className="mb-10 text-center">
-            <h2 className="type-h2 text-[#071224]">
+            <h2 className="type-h2 text-[#08121E]">
               Two days,{' '}
-              <span className="text-[#D49B00]">five operational decisions.</span>
+              <span className="text-[#0069B8]">five operational decisions.</span>
             </h2>
           </ScrollReveal>
 
@@ -278,13 +279,13 @@ export const AgendaSchedulePage: React.FC = () => {
                   }}
                   className={`flex flex-col items-start rounded-[8px] border p-5 sm:p-6 text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#F4C542] bg-[#071224] text-white shadow-[0_18px_40px_rgba(7,18,36,0.18)]'
-                      : 'border-[#DCE4EE] bg-white text-[#071224] hover:border-[#071224]/35'
+                      ? 'border-[#009EAD] bg-[#08121E] text-white shadow-[0_18px_40px_rgba(8,18,30,0.18)]'
+                      : 'border-[#CCE1F1] bg-white text-[#08121E] hover:border-[#0069B8]'
                   }`}
                 >
                   <span
                     className={`text-[11.5px] font-bold uppercase tracking-[0.14em] ${
-                      isSelected ? 'text-[#F4C542]' : 'text-[#0052A8]'
+                      isSelected ? 'text-[#33B1BD]' : 'text-[#0069B8]'
                     }`}
                   >
                     {day.dateFormatted}
@@ -294,7 +295,7 @@ export const AgendaSchedulePage: React.FC = () => {
                   </strong>
                   <small
                     className={`mt-1 text-[13.5px] ${
-                      isSelected ? 'text-[#C2D0E3]' : 'text-[#475569]'
+                      isSelected ? 'text-[#CCE1F1]' : 'text-[#334A63]'
                     }`}
                   >
                     {day.subtheme}
@@ -305,7 +306,7 @@ export const AgendaSchedulePage: React.FC = () => {
           </div>
 
           {/* Filter Toolbar */}
-          <div className="mb-6 flex flex-col gap-4 rounded-[8px] border border-[#DCE4EE] bg-white p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mb-6 flex flex-col gap-4 rounded-[8px] border border-[#CCE1F1] bg-white p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             {/* Track Filter Pills */}
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -313,8 +314,8 @@ export const AgendaSchedulePage: React.FC = () => {
                 onClick={() => setActiveTrack('all')}
                 className={`rounded-[4px] px-3.5 py-2 text-[12.5px] font-semibold transition-colors cursor-pointer ${
                   activeTrack === 'all'
-                    ? 'bg-[#071224] text-[#F4C542]'
-                    : 'bg-[#F2F6FC] text-[#3D4F69] hover:text-[#071224]'
+                    ? 'bg-[#0069B8] text-white'
+                    : 'bg-[#E5F0F8] text-[#334A63] hover:text-[#08121E]'
                 }`}
               >
                 All Tracks
@@ -326,8 +327,8 @@ export const AgendaSchedulePage: React.FC = () => {
                   onClick={() => setActiveTrack(track.id)}
                   className={`rounded-[4px] px-3.5 py-2 text-[12.5px] font-semibold transition-colors cursor-pointer ${
                     activeTrack === track.id
-                      ? 'bg-[#071224] text-[#F4C542]'
-                      : 'bg-[#F2F6FC] text-[#3D4F69] hover:text-[#071224]'
+                      ? 'bg-[#0069B8] text-white'
+                      : 'bg-[#E5F0F8] text-[#334A63] hover:text-[#08121E]'
                   }`}
                 >
                   {track.title}
@@ -338,13 +339,13 @@ export const AgendaSchedulePage: React.FC = () => {
             {/* Search + Format Dropdown */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative flex-1 min-w-[220px] sm:w-[270px]">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475D75]" aria-hidden="true" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search sessions, topics, or formats"
-                  className="h-10 w-full rounded-[4px] border border-[#CBD5E1] bg-[#FAFBFD] pl-10 pr-3 text-[13.5px] text-[#071224] placeholder:text-[#64748B] focus:border-[#071224] focus:outline-none"
+                  className="h-10 w-full rounded-[4px] border border-[#99C3E3] bg-[#F7F9FC] pl-10 pr-3 text-[13.5px] text-[#08121E] placeholder:text-[#475D75] focus:border-[#0069B8] focus:outline-none"
                 />
               </div>
 
@@ -352,7 +353,7 @@ export const AgendaSchedulePage: React.FC = () => {
                 value={activeSessionType}
                 onChange={(e) => setActiveSessionType(e.target.value)}
                 aria-label="Filter by session type"
-                className="h-10 rounded-[4px] border border-[#CBD5E1] bg-[#FAFBFD] px-3 text-[13.5px] font-medium text-[#071224] focus:border-[#071224] focus:outline-none"
+                className="h-10 rounded-[4px] border border-[#99C3E3] bg-[#F7F9FC] px-3 text-[13.5px] font-medium text-[#08121E] focus:border-[#0069B8] focus:outline-none"
               >
                 <option value="">All Formats</option>
                 {sessionTypes.map((type) => (
@@ -370,7 +371,7 @@ export const AgendaSchedulePage: React.FC = () => {
                     setActiveSessionType('');
                     setQuery('');
                   }}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-[#CBD5E1] px-3 text-[12.5px] font-semibold text-[#3D4F69] hover:border-[#071224] hover:text-[#071224] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-[#99C3E3] px-3 text-[12.5px] font-semibold text-[#334A63] hover:border-[#0069B8] hover:text-[#0069B8] cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Clear</span>
@@ -380,40 +381,40 @@ export const AgendaSchedulePage: React.FC = () => {
           </div>
 
           {/* Schedule Table Container */}
-          <div className="overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_14px_40px_rgba(7,18,36,0.06)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4C542]/40 bg-[#071224] px-5 py-4 sm:px-7 text-white">
-              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[#F4C542]">
+          <div className="overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-white shadow-[0_14px_40px_rgba(8,18,30,0.06)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#009EAD]/40 bg-[#08121E] px-5 py-4 sm:px-7 text-white">
+              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[#33B1BD]">
                 {activeDayObj.headLabel}
               </span>
-              <span className="text-[12.5px] font-semibold text-[#C2D0E3]">
+              <span className="text-[12.5px] font-semibold text-[#CCE1F1]">
                 Mumbai, India · 2 Days
               </span>
             </div>
 
             {filteredItems.length === 0 ? (
-              <div className="px-6 py-14 text-center text-[15px] text-[#475569]">
+              <div className="px-6 py-14 text-center text-[15px] text-[#334A63]">
                 No sessions match the selected filters.
               </div>
             ) : (
-              <div className="divide-y divide-[#E2E8F0]">
+              <div className="divide-y divide-[#CCE1F1]">
                 {filteredItems.map((session) => {
                   const isBoardroom = session.trackId === 'boardroom';
                   return (
                     <article
                       key={session.id}
                       className={`grid grid-cols-1 gap-4 px-5 py-6 sm:px-7 lg:grid-cols-[170px_180px_minmax(0,1fr)] lg:items-start transition-colors ${
-                        isBoardroom ? 'bg-[#FFFDF5] hover:bg-[#FEF8E2]' : 'bg-white hover:bg-[#F8FAFD]'
+                        isBoardroom ? 'bg-[#E5F5F7]/45 hover:bg-[#E5F5F7]/85' : 'bg-white hover:bg-[#F2F7FB]'
                       }`}
                     >
                       {/* Time */}
                       <div className="flex flex-col">
-                        <div className="inline-flex items-center gap-1.5 font-display text-[15.5px] font-bold text-[#071224] tabular-nums">
-                          <Clock className="h-3.5 w-3.5 text-[#D49B00]" aria-hidden="true" />
+                        <div className="inline-flex items-center gap-1.5 font-display text-[15.5px] font-bold text-[#08121E] tabular-nums">
+                          <Clock className="h-3.5 w-3.5 text-[#009EAD]" aria-hidden="true" />
                           <span>
                             {session.startTime} – {session.endTime}
                           </span>
                         </div>
-                        <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+                        <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#475D75]">
                           IST (UTC+5:30)
                         </span>
                       </div>
@@ -423,10 +424,10 @@ export const AgendaSchedulePage: React.FC = () => {
                         <span
                           className={`inline-flex items-center rounded-[4px] px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-[0.08em] ${
                             isBoardroom
-                              ? 'bg-[#F4C542] text-[#071224]'
+                              ? 'bg-[#F15928] text-white'
                               : session.typeTitle === 'Keynote'
-                                ? 'bg-[#071224] text-[#F4C542]'
-                                : 'border border-[#DCE4EE] bg-[#F2F6FC] text-[#0052A8]'
+                                ? 'bg-[#08121E] text-[#33B1BD]'
+                                : 'border border-[#CCE1F1] bg-[#E5F0F8] text-[#0069B8]'
                           }`}
                         >
                           {session.typeTitle}
@@ -435,16 +436,16 @@ export const AgendaSchedulePage: React.FC = () => {
 
                       {/* Title, Description, Location */}
                       <div>
-                        <h3 className="font-display text-[18px] sm:text-[19.5px] font-bold leading-snug text-[#071224]">
+                        <h3 className="font-display text-[18px] sm:text-[19.5px] font-bold leading-snug text-[#08121E]">
                           {session.title}
                         </h3>
                         {session.description && (
-                          <p className="mt-2 text-[14.5px] leading-[1.65] text-[#475569]">
+                          <p className="mt-2 text-[14.5px] leading-[1.65] text-[#334A63]">
                             {session.description}
                           </p>
                         )}
                         {session.location && (
-                          <div className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0052A8]">
+                          <div className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0069B8]">
                             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{session.location}</span>
                           </div>
@@ -479,7 +480,7 @@ export const AgendaVisionPage: React.FC = () => {
           <>
             Enterprise AI Value &amp;
             <br />
-            <span className="text-[#F4C542]">The India Series Trajectory.</span>
+            <span className="text-[#33B1BD]">The India Series Trajectory.</span>
           </>
         }
       />
@@ -490,7 +491,7 @@ export const AgendaVisionPage: React.FC = () => {
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Left Image */}
             <ScrollReveal y={26} className="lg:col-span-6">
-              <div className="h-full min-h-[360px] overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-[#071224] shadow-[0_20px_54px_rgba(7,18,36,0.12)]">
+              <div className="h-full min-h-[360px] overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-[#08121E] shadow-[0_20px_54px_rgba(8,18,30,0.12)]">
                 <img
                   src={assetUrl('/images/agenda/India-enterprise-2030Vision.jpg')}
                   alt="Executive panel discussion at World AI Show"
@@ -511,20 +512,20 @@ export const AgendaVisionPage: React.FC = () => {
                     onClick={() => setActiveCard(idx)}
                     className={`flex flex-1 cursor-pointer flex-col justify-center rounded-[10px] border p-6 sm:p-8 transition-all duration-300 ${
                       isSelected
-                        ? 'border-[#F4C542] bg-[#071224] text-white shadow-[0_20px_50px_rgba(7,18,36,0.2)]'
-                        : 'border-[#DCE4EE] bg-[#F7F8FA] text-[#071224] hover:border-[#F4C542]/70'
+                        ? 'border-[#009EAD] bg-[#08121E] text-white shadow-[0_20px_50px_rgba(8,18,30,0.2)]'
+                        : 'border-[#CCE1F1] bg-[#F7F9FC] text-[#08121E] hover:border-[#0069B8]'
                     }`}
                   >
                     <h3
                       className={`mb-3 font-display text-[20px] sm:text-[22px] font-bold leading-snug ${
-                        isSelected ? 'text-[#F4C542]' : 'text-[#071224]'
+                        isSelected ? 'text-[#33B1BD]' : 'text-[#08121E]'
                       }`}
                     >
                       {card.title}
                     </h3>
                     <p
                       className={`text-[15px] leading-[1.68] ${
-                        isSelected ? 'text-[#C2D0E3]' : 'text-[#475569]'
+                        isSelected ? 'text-[#CCE1F1]' : 'text-[#334A63]'
                       }`}
                     >
                       {card.text}
@@ -540,7 +541,7 @@ export const AgendaVisionPage: React.FC = () => {
       <NumberedFeatureGrid
         heading={
           <>
-            The 3-Stage <span className="text-[#D49B00]">India Series Roadmap.</span>
+            The 3-Stage <span className="text-[#0069B8]">India Series Roadmap.</span>
           </>
         }
         subheading="How Edition 1 in Mumbai initiates a nationwide executive dialogue culminating in the Q4 Series Finale."
@@ -568,7 +569,7 @@ export const AgendaThemesPage: React.FC = () => {
           <>
             Five Talking Points.
             <br />
-            <span className="text-[#F4C542]">Two Days.</span>
+            <span className="text-[#33B1BD]">Two Days.</span>
           </>
         }
         description="Workforce restructuring, operating-model change, and verified ROI run across all five content pillars."
@@ -578,21 +579,21 @@ export const AgendaThemesPage: React.FC = () => {
       <FivePillarsEditorialBand />
 
       {/* Commercial Partnership Prospectus Callout */}
-      <section className="border-t border-[#E2E8F0] bg-white py-9 sm:py-10">
+      <section className="border-t border-[#CCE1F1] bg-white py-9 sm:py-10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24}>
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[10px] border border-[#DCE4EE] bg-[#E2F2FE] p-7 sm:p-10 lg:flex-row lg:items-center">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-[10px] border border-[#CCE1F1] bg-[#E5F0F8] p-7 sm:p-10 lg:flex-row lg:items-center">
               <div className="max-w-[740px]">
-                <h3 className="font-display text-[24px] sm:text-[28px] font-bold leading-snug text-[#071224]">
+                <h3 className="font-display text-[24px] sm:text-[28px] font-bold leading-snug text-[#08121E]">
                   Get the commercial partnership prospectus.
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#2C4766]">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#334A63]">
                   Full 2-day session architecture, 30-minute stage sessions, standardized 9 sqm and 12 sqm booth specifications, and closed-door CXO boardrooms.
                 </p>
               </div>
               <AppLink
                 to="/sponsorship-enquiry"
-                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#071224] px-7 text-[14.5px] font-semibold text-[#F4C542] transition-all hover:bg-[#15284B] active:scale-[0.98]"
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F15928] px-7 text-[14.5px] font-semibold text-white transition-all hover:bg-[#C14720] active:scale-[0.98]"
               >
                 <span>Enquire for Sponsorship</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -621,7 +622,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
         title={
           <>
             If You Have Scaled AI in Production,{' '}
-            <span className="text-[#F4C542]">Join us on the Stage</span>
+            <span className="text-[#33B1BD]">Join us on the Stage</span>
           </>
         }
         ctas={[{ label: 'Apply to Speak', href: '/speaker-enquiry', variant: 'primary' }]}
@@ -632,32 +633,32 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
       <section id="call-for-speakers" className="bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">
-            <h2 className="type-h2 text-[#071224]">
+            <h2 className="type-h2 text-[#08121E]">
               Take the Stage at{' '}
-              <span className="text-[#D49B00]">World AI Show: The Enterprise Edition</span>
+              <span className="text-[#0069B8]">World AI Show: The Enterprise Edition</span>
             </h2>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <ScrollReveal y={26} className="lg:col-span-7">
-              <h3 className="font-display text-[24px] sm:text-[28px] font-bold leading-tight text-[#071224]">
+              <h3 className="font-display text-[24px] sm:text-[28px] font-bold leading-tight text-[#08121E]">
                 Call for Enterprise Speakers: Live Production Evidence
               </h3>
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#3D4F69]">
+              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#334A63]">
                 We are looking for enterprise leaders — CIOs, CAIOs, CTOs, CDOs, CISOs, COOs, and Transformation Leaders — with real deployment evidence: the original baseline, trade-offs made, exception rates, and verified business outcomes.
               </p>
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#3D4F69]">
+              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#334A63]">
                 As Edition 1 of the World AI Show Series in India, Mumbai 2027 prioritises operational ownership and measurable business value over technology demonstrations across five content pillars.
               </p>
 
               {/* Value Highlights Card */}
-              <div className="mt-8 rounded-[10px] border border-[#DCE4EE] bg-[#F7F8FA] p-6 sm:p-7">
-                <strong className="block text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0052A8]">
+              <div className="mt-8 rounded-[10px] border border-[#CCE1F1] bg-[#F7F9FC] p-6 sm:p-7">
+                <strong className="block text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0069B8]">
                   Why join the Enterprise Speakers in Mumbai:
                 </strong>
                 <ul className="mt-5 space-y-4">
-                  <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#D2E4F8] bg-[#EBF5FE]">
+                  <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334A63]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#CCE1F1] bg-[#E5F0F8]">
                       <img
                         src={assetUrl('/images/agenda/icon-global.webp')}
                         alt=""
@@ -665,11 +666,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                       />
                     </span>
                     <span>
-                      <strong className="text-[#071224]">India Series Launch Authority:</strong> Shape the inaugural Mumbai edition of the World AI Show Series in India, backed by 46 global editions of proven authority.
+                      <strong className="text-[#08121E]">India Series Launch Authority:</strong> Shape the inaugural Mumbai edition of the World AI Show Series in India, backed by 46 global editions of proven authority.
                     </span>
                   </li>
-                  <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#D2E4F8] bg-[#EBF5FE]">
+                  <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334A63]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#CCE1F1] bg-[#E5F0F8]">
                       <img
                         src={assetUrl('/images/agenda/icon-speaker.webp')}
                         alt=""
@@ -677,11 +678,11 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                       />
                     </span>
                     <span>
-                      <strong className="text-[#071224]">300+ Qualified CXOs in the Room:</strong> Engage directly with the cross-functional enterprise buying unit across technology, data, operations, and risk.
+                      <strong className="text-[#08121E]">300+ Qualified CXOs in the Room:</strong> Engage directly with the cross-functional enterprise buying unit across technology, data, operations, and risk.
                     </span>
                   </li>
-                  <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334155]">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#D2E4F8] bg-[#EBF5FE]">
+                  <li className="flex items-start gap-3.5 text-[14.5px] leading-relaxed text-[#334A63]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#CCE1F1] bg-[#E5F0F8]">
                       <img
                         src={assetUrl('/images/agenda/icon-lightning.webp')}
                         alt=""
@@ -689,7 +690,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                       />
                     </span>
                     <span>
-                      <strong className="text-[#071224]">Verified Operational Rigor:</strong> Interrogate real enterprise baselines, workflow redesigns, and boardroom ROI metrics alongside peers.
+                      <strong className="text-[#08121E]">Verified Operational Rigor:</strong> Interrogate real enterprise baselines, workflow redesigns, and boardroom ROI metrics alongside peers.
                     </span>
                   </li>
                 </ul>
@@ -698,7 +699,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
               <div className="mt-8">
                 <AppLink
                   to="/speaker-enquiry"
-                  className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-8 text-[14.5px] font-semibold text-[#071224] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+                  className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-8 text-[14.5px] font-semibold text-white shadow-[0_12px_32px_rgba(241,89,40,0.32)] transition-all hover:bg-[#C14720] active:scale-[0.98]"
                 >
                   <span>Apply to speak</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -707,14 +708,14 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
             </ScrollReveal>
 
             <ScrollReveal y={30} delay={0.08} className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-[#071224] shadow-[0_24px_60px_rgba(7,18,36,0.16)]">
+              <div className="overflow-hidden rounded-[10px] border border-[#CCE1F1] bg-[#08121E] shadow-[0_24px_60px_rgba(8,18,30,0.16)]">
                 <img
                   src={assetUrl('/images/agenda/Mumbai-take-the-stage.jpg')}
                   alt="Speaker presenting on stage at World AI Show"
                   loading="lazy"
                   className="h-[340px] sm:h-[420px] w-full object-cover object-[48%_35%]"
                 />
-                <div className="h-[3px] w-full bg-[#F4C542]" />
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#0069B8] to-[#009EAD]" />
               </div>
             </ScrollReveal>
           </div>
@@ -722,8 +723,9 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
       </section>
 
       {/* Growing Alumni of Enterprise Speakers Band */}
-      <section className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-10 sm:py-12 lg:py-14 text-white">
+      <section className="relative overflow-hidden border-t border-[#0069B8]/40 bg-[#08121E] py-10 sm:py-12 lg:py-14 text-white">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="brand-micro-texture-dark absolute inset-0 opacity-50" />
           <AnimatedVortex
             theme="dark"
             speed={1.4}
@@ -735,7 +737,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
           <ScrollReveal y={24} className="mb-12 text-center">
             <h2 className="type-h2 text-white">
               Join Our Growing Alumni of{' '}
-              <span className="text-[#F4C542]">Enterprise Speakers at World AI Show</span>
+              <span className="text-[#33B1BD]">Enterprise Speakers at World AI Show</span>
             </h2>
           </ScrollReveal>
 
@@ -743,20 +745,20 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
             {alumniPreview.map((speaker) => (
               <article
                 key={speaker.id}
-                className="group flex flex-col overflow-hidden rounded-[8px] border border-white/18 bg-[#041436]/90 transition-all duration-300 hover:-translate-y-1 hover:border-[#F4C542]"
+                className="group flex flex-col overflow-hidden rounded-[8px] border border-[#0069B8]/40 bg-[#002A4A]/65 transition-all duration-300 hover:-translate-y-1 hover:border-[#009EAD]"
               >
                 <div
                   className="relative aspect-[4/4.3] w-full overflow-hidden"
                   style={{
                     background:
-                      'radial-gradient(120% 95% at 50% 42%, #FFFFFF 0%, #EEF9FF 36%, #9EE3FF 68%, #F4C542 100%)',
+                      'radial-gradient(120% 95% at 50% 40%, #FFFFFF 0%, #F2F7FB 36%, #99C3E3 72%, #0069B8 100%)',
                   }}
                 >
                   <SmartImage
                     src={speaker.image}
                     alt={`${speaker.name}, ${speaker.company}`}
                     fallbackText={speaker.initials}
-                    fallbackClassName="absolute inset-0 flex items-center justify-center font-display text-3xl font-bold text-[#093275]/45"
+                    fallbackClassName="absolute inset-0 flex items-center justify-center font-display text-3xl font-bold text-[#003F6E]/45"
                     className="absolute bottom-0 left-1/2 h-auto w-[104%] max-w-none -translate-x-1/2 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -764,10 +766,10 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
                   <h3 className="font-display text-[17px] font-bold leading-snug text-white">
                     {speaker.name}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-[#C4DBF8]">
+                  <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-[#CCE1F1]">
                     {speaker.designation}
                   </p>
-                  <div className="mt-auto pt-2.5 font-company text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#F4C542]">
+                  <div className="mt-auto pt-2.5 font-display text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#33B1BD]">
                     {speaker.company}
                   </div>
                 </div>
@@ -778,14 +780,14 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <AppLink
               to="/speakers"
-              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#06183D] transition-all hover:bg-[#FAD364]"
+              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#0069B8] px-7 text-[14.5px] font-semibold text-white transition-all hover:bg-[#005493]"
             >
               <span>Explore All 28 Past Speakers</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </AppLink>
             <AppLink
               to="/speaker-enquiry"
-              className="inline-flex h-12 items-center gap-2 rounded-[4px] border border-white/26 bg-white/[0.06] px-7 text-[14.5px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+              className="inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F15928] px-7 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#C14720]"
             >
               <span>Apply to Speak</span>
             </AppLink>

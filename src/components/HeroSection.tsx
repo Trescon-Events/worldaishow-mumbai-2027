@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, MapPin, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
+import { DigitalPulseRings, IsometricDataVortex } from './BrandElements';
 
 interface HeroSectionProps {
   videoSrc?: string;
@@ -87,11 +88,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#030814] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between text-white"
+      className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#08121E] pt-[72px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between text-white"
     >
-      {/* ================= FULL-BLEED VIBRANT AI TECHNOLOGY VIDEO BACKGROUND ================= */}
+      {/* ================= FULL-BLEED AI TECHNOLOGY VIDEO + BRAND BOOK OVERLAYS ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Layer 1: Full-bleed vibrant sapphire & gold AI technology video */}
+        {/* Layer 1: Full-bleed Sovereign Blue & Signal Teal AI technology video */}
         <motion.div
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 h-full w-full will-change-transform isolate"
@@ -119,10 +120,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="hero-brand-duotone absolute inset-0" />
         </motion.div>
 
-        {/* Layer 2: Directional Midnight Obsidian Readability Scrim */}
+        {/* Layer 2: Directional Midnight Core Readability Scrim (Brand Book p. 45 Overlays) */}
         <div className="hero-cinema-scrim absolute inset-0" />
 
-        {/* Layer 3: Subtle Film Grain */}
+        {/* Layer 3: Subtle Micro-Linear Texture + Isometric Data Vortex Accent */}
+        <div className="brand-micro-texture-dark absolute inset-0 opacity-45" />
+        <IsometricDataVortex
+          theme="dark"
+          className="hidden lg:block absolute -right-12 top-1/2 w-[540px] -translate-y-1/2 opacity-60"
+        />
+        <DigitalPulseRings
+          theme="dark"
+          className="hidden md:block absolute -left-24 -bottom-24 w-[340px] opacity-35"
+        />
+
+        {/* Layer 4: Subtle Film Grain */}
         <div className="hero-cinema-grain absolute inset-0" />
       </div>
 
@@ -144,39 +156,39 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="w-full max-w-[270px] h-auto sm:w-auto sm:max-w-none sm:h-[clamp(86px,14.5vh,148px)] object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
               />
               <div className="mt-3 sm:mt-3.5">
-                <span className="inline-flex items-center gap-2.5 rounded-[6px] border border-[#F4C542]/55 bg-[#030814]/65 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-white backdrop-blur-md">
+                <span className="inline-flex items-center gap-2.5 rounded-[4px] border border-[#009EAD]/55 bg-[#08121E]/75 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-white backdrop-blur-md">
                   <span>50th Global Edition</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F4C542]" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#009EAD]" aria-hidden="true" />
                   <span>India</span>
                 </span>
               </div>
             </div>
 
-            {/* Proportional 2-Line Editorial Tagline */}
-            <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),48px)] font-bold leading-[1.22] sm:leading-[1.18] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            {/* Proportional 2-Line Editorial Tagline (Space Grotesk + Signal Teal highlight) */}
+            <h1 className="font-display text-[24px] sm:text-[clamp(24px,min(3.35vw,5vh),52px)] font-bold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               <span className="block sm:whitespace-nowrap">
                 The World&apos;s Longest Running
               </span>
               <span className="block sm:whitespace-nowrap">
                 AI Show Series{' '}
-                <span className="whitespace-nowrap text-[#F4C542]">comes back to India</span>
+                <span className="whitespace-nowrap text-[#33B1BD]">comes back to India</span>
               </span>
             </h1>
 
-            {/* Highlighted Date & Venue — Clean Minimal Scale + Icons */}
+            {/* Highlighted Date & Venue — Brand Book Pulse Orange Accent Indicators */}
             <div className="mt-4 sm:mt-[clamp(18px,3.2vh,34px)] flex flex-wrap items-center gap-x-4 sm:gap-x-8 gap-y-2">
               <span className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-                <Calendar className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
+                <Calendar className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F15928]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-                <MapPin className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
+                <MapPin className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F15928]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
 
             {/* Concise Executive Description */}
-            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14px] sm:text-[clamp(14.5px,min(1.4vw,2.1vh),18px)] leading-[1.6] sm:leading-[1.68] text-[#DCE7F6] drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
+            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14px] sm:text-[clamp(14.5px,min(1.4vw,2.1vh),18px)] leading-[1.55] sm:leading-[1.6] text-[#CCE1F1] drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
               {SITE_META.subheadline}
             </p>
 
@@ -187,7 +199,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   href={OFFICIAL_LINKS.sponsor}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-11 sm:h-[clamp(46px,6vh,56px)] items-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#F4C542] px-5 sm:px-8 text-[14px] sm:text-[16px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.32)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                  className="group inline-flex h-11 sm:h-[clamp(46px,6vh,56px)] items-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#F15928] px-5 sm:px-8 text-[14px] sm:text-[16px] font-semibold text-white shadow-[0_12px_32px_rgba(241,89,40,0.34)] transition-all hover:bg-[#C14720] active:scale-[0.98]"
                 >
                   <span>Enquire for Sponsorship</span>
                   <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -197,7 +209,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   href={OFFICIAL_LINKS.delegate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                  className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#33B1BD] hover:text-[#33B1BD]"
                 >
                   <span>Book Tickets</span>
                   <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -208,9 +220,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <a
                   href="#aftermovie"
                   onClick={scrollToAftermovie}
-                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-white/28 bg-[#030814]/65 px-5 text-[13px] sm:text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#030814]/85 active:scale-[0.98]"
+                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-[#009EAD]/45 bg-[#08121E]/75 px-5 text-[13px] sm:text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#33B1BD] hover:bg-[#002A4A]/90 active:scale-[0.98]"
                 >
-                  <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#F4C542]" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#33B1BD]" aria-hidden="true" />
                   <span>Watch Aftermovie</span>
                 </a>
 
@@ -219,10 +231,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onClick={toggleVideo}
                   aria-label={isVideoPaused ? 'Play background video' : 'Pause background video'}
                   aria-pressed={isVideoPaused}
-                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-white/28 bg-[#030814]/65 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#030814]/85 hover:text-[#F4C542] active:scale-[0.98]"
+                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#009EAD]/45 bg-[#08121E]/75 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#33B1BD] hover:bg-[#002A4A]/90 hover:text-[#33B1BD] active:scale-[0.98]"
                 >
                   {isVideoPaused ? (
-                    <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
+                    <Play className="h-3.5 w-3.5 fill-current text-[#33B1BD]" aria-hidden="true" />
                   ) : (
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
@@ -233,22 +245,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* ================= FULL-BLEED LIGHT-BLUE EVENT STATS BAR ================= */}
-      <div className="relative z-10 shrink-0 border-t border-[#BFDFF9] bg-[#E2F2FE]">
+      {/* ================= FULL-BLEED SOVEREIGN BLUE TINT EVENT STATS BAR ================= */}
+      <div className="relative z-10 shrink-0 border-t border-[#CCE1F1] bg-[#E5F0F8]">
         <div className="mx-auto max-w-[1320px] px-0 sm:px-8 lg:px-10">
           <div
             aria-label="Event key statistics"
-            className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#BFDFF9]"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#CCE1F1]"
           >
             {HERO_EVENT_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-baseline gap-x-3 gap-y-1 bg-[#E2F2FE] px-4 py-3.5 sm:px-6 sm:py-[clamp(12px,1.9vh,22px)] lg:first:pl-0"
+                className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-baseline gap-x-3 gap-y-1 bg-[#E5F0F8] px-4 py-3.5 sm:px-6 sm:py-[clamp(12px,1.9vh,22px)] lg:first:pl-0"
               >
-                <span className="font-display text-[clamp(22px,min(2.6vw,3.4vh),36px)] font-bold leading-none tracking-tight text-[#071224] tabular-nums">
+                <span className="font-display text-[clamp(22px,min(2.6vw,3.4vh),36px)] font-bold leading-none tracking-tight text-[#0069B8] tabular-nums">
                   {stat.value}
                 </span>
-                <span className="text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-medium leading-snug text-[#2C4766]">
+                <span className="text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-medium leading-snug text-[#08121E]">
                   {stat.label}
                 </span>
               </div>
