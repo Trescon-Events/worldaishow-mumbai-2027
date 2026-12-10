@@ -12,7 +12,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  videoSrc = '/videos/hero-ai-network-4k.mp4',
+  videoSrc = '/videos/hero-ai-network-cinema-hd.mp4',
   videoWebmSrc,
   posterSrc = '/images/hero-ai-tech-poster.jpg',
 }) => {
@@ -43,6 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
     video.muted = true;
     video.defaultMuted = true;
+    video.playbackRate = 0.85;
     if (!isVideoPausedRef.current) {
       video.play().catch(() => {});
     }
@@ -115,6 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               if (!isVideoPausedRef.current) {
                 const v = e.currentTarget;
                 v.muted = true;
+                v.playbackRate = 0.85;
                 v.play().catch(() => {});
               }
             }}
