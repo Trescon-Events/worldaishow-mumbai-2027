@@ -52,6 +52,7 @@ export const TestimonialsSection: React.FC = () => {
 
   const shouldReduceMotion = useReducedMotion();
   const logoWallRef = useRef<HTMLDivElement>(null);
+  const sponsorsBgVideoRef = useRef<HTMLVideoElement>(null);
   const partnerVideoSectionRef = useRef<HTMLDivElement>(null);
   const partnerBgVideoRef = useRef<HTMLVideoElement>(null);
   const pointerStartX = useRef<number | null>(null);
@@ -73,6 +74,17 @@ export const TestimonialsSection: React.FC = () => {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Auto-play/pause the Past Series Sponsors AI data-stream background video based on viewport visibility
+  useEffect(() => {
+    const video = sponsorsBgVideoRef.current;
+    if (!video || shouldReduceMotion) return;
+    if (isLogoWallInView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isLogoWallInView, shouldReduceMotion]);
 
   // Auto-play/pause the "What our partners say" conference background video based on viewport visibility
   useEffect(() => {
@@ -160,15 +172,22 @@ export const TestimonialsSection: React.FC = () => {
     >
       {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
       <div className="relative overflow-hidden">
-        {/* Bespoke AI Chip & Orbital Network Background Image */}
+        {/* Logo-Blue & Gold Graded AI Data Stream Video Background */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <img
-            src={assetUrl('/images/sponsors/past-sponsors-ai-bg.jpg')}
-            alt=""
-            loading="lazy"
+          <video
+            key="past-sponsors-ai-stream"
+            ref={sponsorsBgVideoRef}
+            autoPlay={!shouldReduceMotion}
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={assetUrl('/images/sponsors/past-sponsors-ai-bg.jpg')}
             className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#021028]/60 via-[#021433]/42 to-[#021028]/68" />
+          >
+            <source src={assetUrl('/videos/past-sponsors-ai-stream.mp4')} type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#021028]/58 via-[#021433]/38 to-[#021028]/65" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">
