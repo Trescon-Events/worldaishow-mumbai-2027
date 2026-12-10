@@ -5,7 +5,7 @@ import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
-import { DigitalPulseRings, VortexElement } from './BrandElements';
+import { DigitalPulseRings } from './BrandElements';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
 
@@ -203,10 +203,6 @@ export const SpeakersSection: React.FC = () => {
         <DigitalPulseRings
           theme="dark"
           className="absolute -left-24 -top-24 w-[360px] opacity-[0.16]"
-        />
-        <VortexElement
-          theme="dark"
-          className="hidden sm:block absolute -right-28 -top-24 w-[480px] lg:w-[580px] opacity-[0.18]"
         />
 
         {/* Soft bottom radial stage floor illumination */}
