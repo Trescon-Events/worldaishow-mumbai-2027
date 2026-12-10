@@ -49,6 +49,8 @@ export const TestimonialsSection: React.FC = () => {
   const [isLogoWallInView, setIsLogoWallInView] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadSponsorsVideo, setShouldLoadSponsorsVideo] = useState(false);
+  const [shouldLoadPartnerVideo, setShouldLoadPartnerVideo] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
   const logoWallRef = useRef<HTMLDivElement>(null);
@@ -76,33 +78,33 @@ export const TestimonialsSection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Reliably auto-play/pause the Past Series Sponsors AI data-stream video when near viewport
+  // Lazy-load & auto-play/pause the Past Series Sponsors AI data-stream video when near viewport
   useEffect(() => {
     const container = sponsorsSectionRef.current;
-    const video = sponsorsBgVideoRef.current;
-    if (!container || !video) return;
-
-    video.muted = true;
-    video.defaultMuted = true;
-    video.play().catch(() => {});
+    if (!container) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        const video = sponsorsBgVideoRef.current;
         if (entry.isIntersecting) {
-          video.muted = true;
-          video.play().catch(() => {});
-        } else {
+          setShouldLoadSponsorsVideo(true);
+          if (video) {
+            video.muted = true;
+            video.defaultMuted = true;
+            video.play().catch(() => {});
+          }
+        } else if (video) {
           video.pause();
         }
       },
-      { threshold: 0.01, rootMargin: '200px 0px' }
+      { threshold: 0.01, rootMargin: '350px 0px' }
     );
 
     observer.observe(container);
     return () => observer.disconnect();
   }, []);
 
-  // Auto-play/pause the "What our partners say" conference background video based on viewport visibility
+  // Lazy-load & auto-play/pause the "What our partners say" conference background video when near viewport
   useEffect(() => {
     const container = partnerVideoSectionRef.current;
     if (!container || shouldReduceMotion) return;
@@ -110,14 +112,17 @@ export const TestimonialsSection: React.FC = () => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         const video = partnerBgVideoRef.current;
-        if (!video) return;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
-          video.play().catch(() => {});
-        } else {
+        if (entry.isIntersecting) {
+          setShouldLoadPartnerVideo(true);
+          if (video) {
+            video.muted = true;
+            video.play().catch(() => {});
+          }
+        } else if (video) {
           video.pause();
         }
       },
-      { threshold: [0, 0.1, 0.3] }
+      { threshold: 0.01, rootMargin: '350px 0px' }
     );
 
     observer.observe(container);
@@ -193,11 +198,11 @@ export const TestimonialsSection: React.FC = () => {
           <video
             key="past-sponsors-ai-stream"
             ref={sponsorsBgVideoRef}
-            autoPlay
+            autoPlay={shouldLoadSponsorsVideo}
             loop
             muted
             playsInline
-            preload="auto"
+            preload={shouldLoadSponsorsVideo ? 'auto' : 'none'}
             poster={assetUrl('/images/sponsors/past-sponsors-ai-bg.jpg')}
             onCanPlay={(e) => {
               const v = e.currentTarget;
@@ -206,7 +211,9 @@ export const TestimonialsSection: React.FC = () => {
             }}
             className="h-full w-full object-cover object-center"
           >
-            <source src={assetUrl('/videos/past-sponsors-ai-stream.mp4')} type="video/mp4" />
+            {shouldLoadSponsorsVideo && (
+              <source src={assetUrl('/videos/past-sponsors-ai-stream.mp4')} type="video/mp4" />
+            )}
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#021028]/58 via-[#021433]/38 to-[#021028]/65" />
         </div>
@@ -382,19 +389,30 @@ export const TestimonialsSection: React.FC = () => {
           <video
             key="partners-say-conference-bg"
             ref={partnerBgVideoRef}
-            autoPlay={!shouldReduceMotion}
+            autoPlay={!shouldReduceMotion && shouldLoadPartnerVideo}
             loop
             muted
             playsInline
-            preload="auto"
+            preload={shouldLoadPartnerVideo ? 'auto' : 'none'}
             poster={assetUrl('/images/mumbai-stage-cinema.jpg')}
+            onCanPlay={(e) => {
+              if (!shouldReduceMotion) {
+                const v = e.currentTarget;
+                v.muted = true;
+                v.play().catch(() => {});
+              }
+            }}
             className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.08] contrast-[1.02] saturate-[0.85]"
           >
-            <source src={assetUrl('/videos/wais-mumbai-hero-banner.mp4')} type="video/mp4" />
-            <source
-              src="https://worldaishow.com/mumbai/enterprise/videos/wais-mumbai-hero-banner.mp4"
-              type="video/mp4"
-            />
+            {shouldLoadPartnerVideo && (
+              <>
+                <source src={assetUrl('/videos/wais-mumbai-hero-banner.mp4')} type="video/mp4" />
+                <source
+                  src="https://worldaishow.com/mumbai/enterprise/videos/wais-mumbai-hero-banner.mp4"
+                  type="video/mp4"
+                />
+              </>
+            )}
           </video>
 
           {/* Soft Frosted Sky-Blue Wash keeping footage visible while preserving crisp dark typography */}

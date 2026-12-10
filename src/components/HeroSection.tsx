@@ -11,7 +11,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  videoSrc = '/videos/hero-ai-network-qhd.mp4',
+  videoSrc = '/videos/hero-ai-network-fast.mp4',
   posterSrc = '/images/hero-ai-tech-poster.jpg',
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -29,17 +29,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
 
-  // Pause hero background video automatically when scrolled out of view; resume on return unless user paused
+  // Start immediately when ready and auto-pause off-screen to preserve GPU/battery
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+    const video = videoRef.current;
+    if (!section || !video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    if (!isVideoPausedRef.current) {
+      video.play().catch(() => {});
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const video = videoRef.current;
-        if (!video) return;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
           if (!isVideoPausedRef.current) {
+            video.muted = true;
             video.play().catch(() => {});
           }
         } else {
@@ -51,7 +57,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
     observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [videoSrc]);
 
   const toggleVideo = () => {
     const nextPaused = !isVideoPaused;
@@ -99,6 +105,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             playsInline
             preload="auto"
             poster={assetUrl(posterSrc)}
+            onCanPlay={(e) => {
+              if (!isVideoPausedRef.current) {
+                const v = e.currentTarget;
+                v.muted = true;
+                v.play().catch(() => {});
+              }
+            }}
             className="hero-video-grade h-full w-full object-cover object-center"
           >
             <source src={assetUrl(videoSrc)} type="video/mp4" />

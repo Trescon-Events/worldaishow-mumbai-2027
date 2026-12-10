@@ -35,6 +35,7 @@ export const SpeakersSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(2); // CP Gurnani / balanced center start
   const [hoveredRel, setHoveredRel] = useState<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [tier, setTier] = useState<StageTier>(() =>
     typeof window !== 'undefined' ? getStageTier(window.innerWidth) : 'desktop'
   );
@@ -45,7 +46,7 @@ export const SpeakersSection: React.FC = () => {
   const pointerStartX = useRef<number | null>(null);
   const total = PAST_SPEAKERS.length;
 
-  // Pause background AI processor video when scrolled offscreen or under reduced motion
+  // Lazy-load & play/pause background AI processor video only when near viewport (keeps Hero bandwidth 100% free)
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -53,14 +54,17 @@ export const SpeakersSection: React.FC = () => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         const video = bgVideoRef.current;
-        if (!video) return;
-        if (entry.isIntersecting && !shouldReduceMotion) {
-          video.play().catch(() => {});
-        } else {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          if (video && !shouldReduceMotion) {
+            video.muted = true;
+            video.play().catch(() => {});
+          }
+        } else if (video) {
           video.pause();
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.01, rootMargin: '350px 0px' }
     );
 
     observer.observe(section);
@@ -170,14 +174,24 @@ export const SpeakersSection: React.FC = () => {
         <video
           key="speakers-ai-processor-bg"
           ref={bgVideoRef}
-          autoPlay={!shouldReduceMotion}
+          autoPlay={!shouldReduceMotion && shouldLoadVideo}
           loop
           muted
           playsInline
+          preload={shouldLoadVideo ? 'auto' : 'none'}
           poster={assetUrl('/images/speakers-ai-processor-bg.jpg')}
+          onCanPlay={(e) => {
+            if (!shouldReduceMotion) {
+              const v = e.currentTarget;
+              v.muted = true;
+              v.play().catch(() => {});
+            }
+          }}
           className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.48] contrast-[1.08] saturate-[1.15]"
         >
-          <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
+          {shouldLoadVideo && (
+            <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
+          )}
         </video>
 
         {/* Royal Cobalt Sapphire Stage Glaze — preserves blue-and-gold AI silicon glow while keeping portraits & text razor crisp */}
