@@ -63,7 +63,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/networking/photo-gallery': 'Photo Gallery | Networking | World AI Show: Mumbai 2027',
   '/agenda-display': 'Agenda TV Display | World AI Show: Mumbai 2027',
   '/session-tracker': 'Session Tracker | World AI Show: Mumbai 2027',
-  '/home-v2': 'World AI Show: The Enterprise Edition | Mumbai 2027 (Hero Preview)',
+  '/home-v2': 'World AI Show: The Enterprise Edition | Mumbai 2027 (Hero Preview V2)',
+  '/home-v3': 'World AI Show: The Enterprise Edition | Mumbai 2027 (Hero Preview V3)',
 };
 
 /** Exact, untouched existing Home Page */
@@ -168,6 +169,13 @@ const AppRoutes: React.FC = () => {
           <HomePageContent
             heroVideoSrc="/videos/hero-circuit-board-qhd.mp4"
             heroPosterSrc="/images/hero-circuit-board-poster.jpg"
+          />
+        );
+      case '/home-v3':
+        return (
+          <HomePageContent
+            heroVideoSrc="/videos/hero-ai-agent-qhd.mp4"
+            heroPosterSrc="/images/hero-ai-agent-poster.jpg"
           />
         );
 

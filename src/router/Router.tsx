@@ -20,6 +20,7 @@ const KNOWN_ROUTE_PREFIXES = [
   '/association-partner-onboarding',
   '/session-tracker',
   '/home-v2',
+  '/home-v3',
 ];
 
 const OFFICIAL_SITE_RE = /^https?:\/\/(?:www\.)?worldaishow\.com\/mumbai\/enterprise(\/.*)?$/i;
