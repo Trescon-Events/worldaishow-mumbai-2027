@@ -174,7 +174,7 @@ const AppRoutes: React.FC = () => {
       case '/home-v3':
         return (
           <HomePageContent
-            heroVideoSrc="/videos/hero-ai-agent-qhd.mp4"
+            heroVideoSrc="/videos/hero-ai-agent-gold-qhd.mp4"
             heroPosterSrc="/images/hero-ai-agent-poster.jpg"
           />
         );
