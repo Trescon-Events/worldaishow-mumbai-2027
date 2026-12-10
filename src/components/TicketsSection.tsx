@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
-import { DigitalPulsePatternBg, DigitalPulseRings, VortexElement } from './BrandElements';
+import { DigitalPulsePatternBg, DigitalPulseRings } from './BrandElements';
 
 const PASS_DETAILS = [
   { label: 'Dates', value: '20–21 April 2027 (Two Days)' },
@@ -35,10 +35,6 @@ export const TicketsSection: React.FC = () => {
         <DigitalPulseRings
           theme="dark"
           className="hidden md:block absolute -left-24 -top-24 w-[360px] opacity-[0.16]"
-        />
-        <VortexElement
-          theme="dark"
-          className="hidden lg:block absolute -right-28 -bottom-28 w-[460px] opacity-[0.16]"
         />
       </div>
 
