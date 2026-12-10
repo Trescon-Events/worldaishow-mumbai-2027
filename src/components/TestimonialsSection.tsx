@@ -52,6 +52,7 @@ export const TestimonialsSection: React.FC = () => {
 
   const shouldReduceMotion = useReducedMotion();
   const logoWallRef = useRef<HTMLDivElement>(null);
+  const sponsorsSectionRef = useRef<HTMLDivElement>(null);
   const sponsorsBgVideoRef = useRef<HTMLVideoElement>(null);
   const partnerVideoSectionRef = useRef<HTMLDivElement>(null);
   const partnerBgVideoRef = useRef<HTMLVideoElement>(null);
@@ -75,16 +76,31 @@ export const TestimonialsSection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Auto-play/pause the Past Series Sponsors AI data-stream background video based on viewport visibility
+  // Reliably auto-play/pause the Past Series Sponsors AI data-stream video when near viewport
   useEffect(() => {
+    const container = sponsorsSectionRef.current;
     const video = sponsorsBgVideoRef.current;
-    if (!video || shouldReduceMotion) return;
-    if (isLogoWallInView) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [isLogoWallInView, shouldReduceMotion]);
+    if (!container || !video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.play().catch(() => {});
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.muted = true;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.01, rootMargin: '200px 0px' }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   // Auto-play/pause the "What our partners say" conference background video based on viewport visibility
   useEffect(() => {
@@ -171,18 +187,23 @@ export const TestimonialsSection: React.FC = () => {
       className="relative overflow-hidden border-t border-[#1A4B9C]/45 bg-[#02122B]"
     >
       {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
-      <div className="relative overflow-hidden">
+      <div ref={sponsorsSectionRef} className="relative overflow-hidden">
         {/* Logo-Blue & Gold Graded AI Data Stream Video Background */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <video
             key="past-sponsors-ai-stream"
             ref={sponsorsBgVideoRef}
-            autoPlay={!shouldReduceMotion}
+            autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={assetUrl('/images/sponsors/past-sponsors-ai-bg.jpg')}
+            onCanPlay={(e) => {
+              const v = e.currentTarget;
+              v.muted = true;
+              v.play().catch(() => {});
+            }}
             className="h-full w-full object-cover object-center"
           >
             <source src={assetUrl('/videos/past-sponsors-ai-stream.mp4')} type="video/mp4" />
