@@ -19,7 +19,7 @@ import {
 } from '../components/inner/InnerPageShell';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SmartImage } from '../components/SmartImage';
-import { VortexElement } from '../components/BrandElements';
+import { DarkBrandBackdrop } from '../components/BrandElements';
 import { AppLink } from '../router/Router';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -724,13 +724,7 @@ export const AgendaCallForSpeakersPage: React.FC = () => {
 
       {/* Growing Alumni of Enterprise Speakers Band */}
       <section className="relative overflow-hidden border-t border-[#0069B8]/40 bg-[#08121E] py-10 sm:py-12 lg:py-14 text-white">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="brand-micro-texture-dark absolute inset-0 opacity-40" />
-          <VortexElement
-            theme="dark"
-            className="hidden sm:block absolute -right-24 -top-20 w-[460px] lg:w-[540px] opacity-[0.16]"
-          />
-        </div>
+        <DarkBrandBackdrop />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <ScrollReveal y={24} className="mb-12 text-center">

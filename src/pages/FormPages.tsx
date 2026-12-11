@@ -2,33 +2,14 @@ import React from 'react';
 import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
 import type { FormPageConfig } from '../data/innerPagesData';
 import { HubspotFormCard } from '../components/inner/HubspotFormCard';
-import { DigitalPulsePatternBg, VortexExtended } from '../components/BrandElements';
+import { DarkBrandBackdrop } from '../components/BrandElements';
 import { AppLink } from '../router/Router';
 
 export const EnquiryOrOnboardingPage: React.FC<{ config: FormPageConfig }> = ({ config }) => {
   return (
     <section className="relative min-h-screen w-full overflow-x-clip bg-[#08121E] text-white">
-      {/* Subtle Ambient Backdrop + Official Digital Pulse Pattern & Vortex-Extended Sweep */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <DigitalPulsePatternBg theme="dark" className="opacity-[0.11]" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(880px circle at 14% 12%, rgba(0, 105, 184, 0.22), transparent 62%), radial-gradient(760px circle at 88% 22%, rgba(0, 158, 173, 0.14), transparent 64%)',
-          }}
-        />
-        <VortexExtended
-          theme="dark"
-          className="hidden md:block absolute -right-[8%] top-8 w-[82%] max-w-[1160px] opacity-[0.18]"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(115deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,1) 100%)',
-            maskImage:
-              'linear-gradient(115deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,1) 100%)',
-          }}
-        />
-      </div>
+      {/* Unified Midnight Core + Digital Pulse Dark Backdrop */}
+      <DarkBrandBackdrop />
 
       {/* Centered Container Page Content — Clean Borderless In-Page Flow */}
       <div className="relative z-10 mx-auto w-full max-w-[1080px] px-5 sm:px-8 lg:px-10 pt-[96px] sm:pt-[112px] lg:pt-[120px] pb-16 sm:pb-24">

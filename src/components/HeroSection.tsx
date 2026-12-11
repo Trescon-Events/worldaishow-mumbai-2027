@@ -161,26 +161,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-5 sm:px-8 lg:px-10 py-7 sm:py-[clamp(16px,3vh,44px)]">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-12">
-            {/* Official Hero Banner White Logo + 50th Global Edition • India Pill */}
-            <div className="mb-5 sm:mb-[clamp(20px,3.6vh,38px)]">
+            {/* Official Hero Banner White Logo (Includes Integrated 50th Global Edition • India Pill) */}
+            <div className="mb-5 sm:mb-[clamp(20px,3.4vh,36px)]">
               <SmartImage
-                src={SITE_META.logos.heroWhite}
-                fallbackSrc={SITE_META.logos.remoteHeroWhite}
-                alt="World AI Show: The Enterprise Edition — Mumbai 2027 (50th Global Edition • India)"
+                src={SITE_META.logos.heroBannerWhite}
+                fallbackSrc={SITE_META.logos.remoteHeroBannerWhite}
+                alt="World AI Show: Government & Enterprise AI — 50th Global Edition • India"
                 fallbackText="WORLD AI SHOW MUMBAI 2027"
                 fallbackClassName="font-display text-2xl font-bold text-white"
-                width={420}
-                height={145}
+                width={965}
+                height={427}
                 loading="eager"
-                className="w-full max-w-[270px] h-auto sm:w-auto sm:max-w-none sm:h-[clamp(86px,14.5vh,148px)] object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
+                className="w-full max-w-[300px] h-auto sm:w-auto sm:max-w-none sm:h-[clamp(112px,18vh,184px)] object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
               />
-              <div className="mt-3 sm:mt-3.5">
-                <span className="inline-flex items-center gap-2.5 rounded-[4px] border border-[#33B1BD]/65 bg-[#08121E]/88 px-3.5 py-1.5 text-[12px] sm:text-[13.5px] font-semibold tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                  <span>50th Global Edition</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#33B1BD]" aria-hidden="true" />
-                  <span>India</span>
-                </span>
-              </div>
             </div>
 
             {/* Proportional 2-Line Editorial Tagline (Space Grotesk + Signal Teal #33B1BD highlight) */}

@@ -10,7 +10,7 @@ import {
 import { assetUrl } from '../utils/assetUrl';
 import { SmartImage } from './SmartImage';
 import { ScrollReveal } from './ScrollReveal';
-import { DigitalPulseRings, VortexExtended } from './BrandElements';
+import { DigitalPulsePatternBg, DigitalPulseRings } from './BrandElements';
 
 const LOGO_WALL_AUTO_MS = 7000;
 const SLOW_GLIDE_EASE: [number, number, number, number] = [0.25, 0.85, 0.3, 1];
@@ -217,21 +217,7 @@ export const TestimonialsSection: React.FC = () => {
             )}
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#08121E]/68 via-[#002A4A]/48 to-[#08121E]/78" />
-          <div className="brand-micro-texture-dark absolute inset-0 opacity-40" />
-          <VortexExtended
-            theme="dark"
-            className="hidden md:block absolute -right-[8%] -top-10 w-[86%] max-w-[1280px] opacity-[0.18]"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(120deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,1) 100%)',
-              maskImage:
-                'linear-gradient(120deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,1) 100%)',
-            }}
-          />
-          <DigitalPulseRings
-            theme="dark"
-            className="hidden lg:block absolute -left-24 -bottom-24 w-[360px] opacity-[0.15]"
-          />
+          <DigitalPulsePatternBg theme="dark" className="opacity-[0.12]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 lg:pt-14 pb-9 sm:pb-11 lg:pb-12">

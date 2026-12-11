@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
-import { DigitalPulsePatternBg } from './BrandElements';
+import { DarkBrandBackdrop } from './BrandElements';
 
 const PASS_DETAILS = [
   { label: 'Dates', value: '20–21 April 2027 (Two Days)' },
@@ -22,17 +22,8 @@ export const TicketsSection: React.FC = () => {
       id="tickets"
       className="relative overflow-hidden border-t border-[#0069B8]/35 bg-[#08121E] py-10 sm:py-12 lg:py-14"
     >
-      {/* Official Digital Pulse Pattern + Digital-Pulse & Vortex-Element Accents */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <DigitalPulsePatternBg theme="dark" className="opacity-[0.14]" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(65% 70% at 88% 18%, rgba(0, 105, 184, 0.24), transparent 68%), radial-gradient(45% 55% at 12% 85%, rgba(0, 158, 173, 0.14), transparent 64%)',
-          }}
-        />
-      </div>
+      {/* Unified Midnight Core + Digital Pulse Dark Backdrop */}
+      <DarkBrandBackdrop />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">

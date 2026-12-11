@@ -5,7 +5,7 @@ import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
-import { DigitalPulseRings } from './BrandElements';
+import { DigitalPulsePatternBg } from './BrandElements';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
 
@@ -199,11 +199,7 @@ export const SpeakersSection: React.FC = () => {
           }}
         />
 
-        <div className="brand-micro-texture-dark absolute inset-0 opacity-50" />
-        <DigitalPulseRings
-          theme="dark"
-          className="absolute -left-24 -top-24 w-[360px] opacity-[0.16]"
-        />
+        <DigitalPulsePatternBg theme="dark" className="opacity-[0.14]" />
 
         {/* Soft bottom radial stage floor illumination */}
         <div

@@ -4,6 +4,7 @@ import { AppLink, useRouter } from '../../router/Router';
 import { assetUrl } from '../../utils/assetUrl';
 import { ScrollReveal } from '../ScrollReveal';
 import {
+  DarkBrandBackdrop,
   DataVortexTileBg,
   DigitalPulseRings,
   VortexElement,
@@ -223,7 +224,8 @@ export const InnerSplitSection: React.FC<InnerSplitSectionProps> = ({
 
   return (
     <section id={id} className={`relative overflow-hidden py-10 sm:py-12 lg:py-14 ${bgClass}`}>
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+      {isDark && <DarkBrandBackdrop />}
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Copy Column */}
           <ScrollReveal y={26} className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
@@ -319,6 +321,7 @@ export const NumberedFeatureGrid: React.FC<NumberedFeatureGridProps> = ({
 
   return (
     <section id={id} className={`relative overflow-hidden py-10 sm:py-12 lg:py-14 ${bgClass}`}>
+      {isDark && <DarkBrandBackdrop />}
       {theme === 'offwhite' && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <DataVortexTileBg theme="light" className="opacity-[0.08]" />

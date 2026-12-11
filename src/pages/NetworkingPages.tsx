@@ -17,6 +17,7 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { AppLink } from '../router/Router';
 import { OFFICIAL_LINKS } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
+import { DarkBrandBackdrop } from '../components/BrandElements';
 
 /* ================= 1. /networking — NETWORKING OVERVIEW ================= */
 
@@ -682,8 +683,7 @@ export const PhotoGalleryPage: React.FC = () => {
             style={{ backgroundImage: `url("${assetUrl('/images/agenda/Mumbai-agenda-overview-banner.jpg')}")` }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#08121E]/92 via-[#002A4A]/86 to-[#08121E]" />
-          <div className="brand-micro-texture-dark absolute inset-0 opacity-40" />
-          <div className="hero-cinema-grain absolute inset-0" />
+          <DarkBrandBackdrop />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">

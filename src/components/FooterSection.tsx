@@ -4,6 +4,7 @@ import { FOOTER_LINKS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { ScrollToTopButton } from './ScrollToTopButton';
+import { DarkBrandBackdrop } from './BrandElements';
 import { useRouter } from '../router/Router';
 
 const FOOTER_EVENT_ROUTES = [
@@ -47,9 +48,10 @@ export const FooterSection: React.FC = () => {
     <>
       <footer
         id="footer"
-        className="relative border-t border-[#009EAD]/35 bg-[#08121E] pt-10 sm:pt-11 pb-14 lg:pb-10 text-[#CCE1F1]"
+        className="relative overflow-hidden border-t border-[#009EAD]/35 bg-[#08121E] pt-10 sm:pt-11 pb-14 lg:pb-10 text-[#CCE1F1]"
       >
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        <DarkBrandBackdrop />
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Top Footer Bar: Brand Bio + Stacked Horizontal Navigation Rows */}
           <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-8 xl:gap-12">
             {/* Brand Bio */}

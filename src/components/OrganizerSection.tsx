@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SITE_META } from '../data/siteData';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
-import { DigitalPulsePatternBg, DigitalPulseRings } from './BrandElements';
+import { DarkBrandBackdrop } from './BrandElements';
 
 export const OrganizerSection: React.FC = () => {
   return (
@@ -11,13 +11,7 @@ export const OrganizerSection: React.FC = () => {
       id="organizer"
       className="relative overflow-hidden border-t border-[#0069B8]/35 bg-[#08121E] py-9 sm:py-11 lg:py-12"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <DigitalPulsePatternBg theme="dark" className="opacity-[0.12]" />
-        <DigitalPulseRings
-          theme="dark"
-          className="hidden md:block absolute -right-24 -bottom-24 w-[320px] opacity-[0.16]"
-        />
-      </div>
+      <DarkBrandBackdrop />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">

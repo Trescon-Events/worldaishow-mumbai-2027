@@ -165,6 +165,23 @@ export const DigitalPulsePatternBg: React.FC<BrandElementProps> = ({
 );
 
 /**
+ * Unified Dark Section Backdrop (Midnight Core #08121E + Digital Pulse Rings + Sovereign/Teal Ambient Glow)
+ * Shared across Tickets, Organizer, Footer, Form Pages, and all dark inner page bands.
+ */
+export const DarkBrandBackdrop: React.FC = () => (
+  <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <DigitalPulsePatternBg theme="dark" className="opacity-[0.14]" />
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          'radial-gradient(65% 70% at 88% 18%, rgba(0, 105, 184, 0.24), transparent 68%), radial-gradient(45% 55% at 12% 85%, rgba(0, 158, 173, 0.14), transparent 64%)',
+      }}
+    />
+  </div>
+);
+
+/**
  * Motion-Blurred Ambient Streak (Brand Book p. 40, p. 66)
  */
 export const MotionBlurStreak: React.FC<{ className?: string }> = ({ className = '' }) => (
