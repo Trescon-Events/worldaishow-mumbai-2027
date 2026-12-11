@@ -60,21 +60,21 @@ export const OrganizerSection: React.FC = () => {
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <a
-                href="https://www.tresconglobal.com/"
+                href="https://worldaishow.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#0069B8] px-5 text-[13.5px] font-semibold text-white transition-all hover:bg-[#005493]"
               >
-                <span>Learn more about Trescon</span>
+                <span>Learn more about World AI Show</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
               <a
-                href="https://worldaishow.com/"
+                href="https://www.tresconglobal.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex h-11 items-center gap-1.5 rounded-[4px] border border-[#66A5D4]/35 bg-[#002A4A]/45 px-5 text-[13.5px] font-medium text-[#CCE1F1] transition-colors hover:border-[#33B1BD] hover:text-[#33B1BD]"
               >
-                <span>Learn more about World AI Show</span>
+                <span>Learn more about Trescon</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
