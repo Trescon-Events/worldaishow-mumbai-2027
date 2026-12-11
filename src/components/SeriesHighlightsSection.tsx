@@ -138,6 +138,19 @@ export const SeriesHighlightsSection: React.FC = () => {
       <span id="our-reach" className="sr-only" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        {/* Prominent Executive Positioning Statement Above Series Highlights */}
+        <ScrollReveal
+          y={20}
+          className="mb-7 sm:mb-9 border-b border-[#CCE1F1] pb-7 sm:pb-9"
+        >
+          <p className="max-w-[1120px] border-l-[3px] border-[#0069B8] pl-4 sm:pl-6 font-display text-[21px] sm:text-[27px] lg:text-[33px] xl:text-[36px] font-semibold leading-[1.3] tracking-[-0.022em] text-[#08121E]">
+            The premier cross-functional executive conference addressing{' '}
+            <span className="text-[#0069B8]">
+              enterprise AI strategy, production architecture, agentic governance, and verifiable ROI.
+            </span>
+          </p>
+        </ScrollReveal>
+
         {/* Masked Upward-Slide Header (Zero Layout Shift) + Segmented Tab Switcher */}
         <ScrollReveal
           y={24}
