@@ -193,14 +193,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </h1>
 
-            {/* Highlighted Date & Venue — Brand Book Pulse Orange Accent Indicators */}
-            <div className="mt-4 sm:mt-[clamp(18px,3.2vh,34px)] flex flex-wrap items-center gap-x-4 sm:gap-x-8 gap-y-2">
-              <span className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_3px_18px_rgba(8,18,30,0.9)]">
-                <Calendar className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F15928]" aria-hidden="true" />
+            {/* Understated Date & Venue Metadata — Brand Book Secondary Font (Plus Jakarta Sans) */}
+            <div className="mt-4 sm:mt-[clamp(16px,2.6vh,28px)] flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
+              <span className="inline-flex items-center gap-2 font-sans text-[15px] sm:text-[17px] lg:text-[19px] font-medium leading-none tracking-[0.01em] text-[#E5F0F8] drop-shadow-[0_2px_12px_rgba(8,18,30,0.85)] tabular-nums">
+                <Calendar className="h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 text-[#33B1BD]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[18px] sm:text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white drop-shadow-[0_3px_18px_rgba(8,18,30,0.9)]">
-                <MapPin className="h-[18px] w-[18px] sm:h-[clamp(20px,2.8vh,28px)] sm:w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F15928]" aria-hidden="true" />
+              <span className="hidden sm:inline-block h-4 w-px bg-white/25" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-sans text-[15px] sm:text-[17px] lg:text-[19px] font-medium leading-none tracking-[0.01em] text-[#E5F0F8] drop-shadow-[0_2px_12px_rgba(8,18,30,0.85)]">
+                <MapPin className="h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 text-[#33B1BD]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
