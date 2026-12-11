@@ -142,8 +142,8 @@ body {
 
 .hero-cinema-scrim {
   background:
-    radial-gradient(64% 76% at 28% 54%, rgba(8, 18, 30, 0.68) 0%, rgba(8, 18, 30, 0.34) 54%, rgba(8, 18, 30, 0) 100%),
-    linear-gradient(92deg, rgba(8, 18, 30, 0.94) 0%, rgba(8, 18, 30, 0.88) 38%, rgba(8, 18, 30, 0.72) 56%, rgba(8, 18, 30, 0.34) 74%, rgba(8, 18, 30, 0.08) 100%),
+    radial-gradient(68% 76% at 32% 54%, rgba(8, 18, 30, 0.68) 0%, rgba(8, 18, 30, 0.34) 56%, rgba(8, 18, 30, 0) 100%),
+    linear-gradient(92deg, rgba(8, 18, 30, 0.94) 0%, rgba(8, 18, 30, 0.88) 42%, rgba(8, 18, 30, 0.68) 64%, rgba(8, 18, 30, 0.34) 80%, rgba(8, 18, 30, 0.10) 100%),
     linear-gradient(180deg, rgba(8, 18, 30, 0.42) 0%, rgba(8, 18, 30, 0) 20%, rgba(8, 18, 30, 0) 76%, rgba(8, 18, 30, 0.56) 100%);
 }
 
