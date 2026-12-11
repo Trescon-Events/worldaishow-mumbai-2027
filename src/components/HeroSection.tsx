@@ -193,15 +193,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </h1>
 
-            {/* Understated Date & Venue Metadata — Brand Book Secondary Font (Plus Jakarta Sans) */}
+            {/* Understated Date & Venue Metadata — Plus Jakarta Sans Regular (400) */}
             <div className="mt-4 sm:mt-[clamp(16px,2.6vh,28px)] flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-2 font-sans text-[15px] sm:text-[17px] lg:text-[19px] font-medium leading-none tracking-[0.01em] text-[#E5F0F8] drop-shadow-[0_2px_12px_rgba(8,18,30,0.85)] tabular-nums">
-                <Calendar className="h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 text-[#33B1BD]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-sans text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-relaxed tracking-normal text-[#E5F0F8] drop-shadow-[0_2px_12px_rgba(8,18,30,0.85)] tabular-nums">
+                <Calendar className="h-4 w-4 shrink-0 text-[#33B1BD]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
               <span className="hidden sm:inline-block h-4 w-px bg-white/25" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5 font-sans text-[15px] sm:text-[17px] lg:text-[19px] font-medium leading-none tracking-[0.01em] text-[#E5F0F8] drop-shadow-[0_2px_12px_rgba(8,18,30,0.85)]">
-                <MapPin className="h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 text-[#33B1BD]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-sans text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-relaxed tracking-normal text-[#E5F0F8] drop-shadow-[0_2px_12px_rgba(8,18,30,0.85)]">
+                <MapPin className="h-4 w-4 shrink-0 text-[#33B1BD]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
