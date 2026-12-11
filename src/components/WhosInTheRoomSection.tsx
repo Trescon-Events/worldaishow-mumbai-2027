@@ -54,7 +54,7 @@ export const WhosInTheRoomSection: React.FC = () => {
     >
       <DigitalPulsePatternBg
         theme="light"
-        className="opacity-[0.12]"
+        className="opacity-[0.045]"
         style={{
           WebkitMaskImage:
             'radial-gradient(85% 85% at 88% 14%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%)',
