@@ -89,7 +89,7 @@ export const WhosInTheRoomSection: React.FC = () => {
             rel="noopener noreferrer"
             className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#0069B8] px-6 text-[14px] font-semibold text-white transition-all hover:bg-[#005493] active:scale-[0.98]"
           >
-            <span>Enquire for Sponsorship</span>
+            <span>Get more details</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </motion.div>
