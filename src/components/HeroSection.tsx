@@ -269,7 +269,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {HERO_EVENT_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-baseline gap-x-3 gap-y-1 bg-[#E5F0F8] px-4 py-3.5 sm:px-6 sm:py-[clamp(12px,1.9vh,22px)] lg:first:pl-0"
+                className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-3 gap-y-1 bg-[#E5F0F8] px-4 py-3.5 sm:px-6 sm:py-[clamp(12px,1.9vh,22px)] lg:first:pl-0"
               >
                 <span className="font-display text-[clamp(22px,min(2.6vw,3.4vh),36px)] font-bold leading-none tracking-tight text-[#0069B8] tabular-nums">
                   {stat.value}
