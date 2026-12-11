@@ -206,13 +206,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </div>
 
-            {/* Concise Executive Description */}
-            <p className="mt-4 sm:mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[14.5px] sm:text-[clamp(15px,min(1.4vw,2.1vh),18.5px)] font-medium leading-[1.58] sm:leading-[1.62] text-[#F2F7FB] drop-shadow-[0_2px_16px_rgba(8,18,30,0.95)]">
-              {SITE_META.subheadline}
-            </p>
-
             {/* Primary & Secondary Event CTAs + Bottom-Right Watch Aftermovie Trigger */}
-            <div className="mt-6 sm:mt-[clamp(22px,3.8vh,40px)] flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <div className="mt-7 sm:mt-[clamp(26px,4.2vh,46px)] flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-9">
                 <a
                   href={OFFICIAL_LINKS.sponsor}
