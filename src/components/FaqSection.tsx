@@ -13,10 +13,10 @@ export const FaqSection: React.FC = () => {
       id="faq"
       className="relative overflow-hidden border-t border-[#CCE1F1] bg-[#F7F9FC] py-10 sm:py-12 lg:py-14"
     >
-      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+      <div className="brand-micro-texture-light pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
       <DigitalPulsePatternBg
         theme="light"
-        className="opacity-[0.13]"
+        className="opacity-[0.045]"
         style={{
           WebkitMaskImage:
             'radial-gradient(90% 90% at 15% 20%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.08) 100%)',
